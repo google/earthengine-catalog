@@ -38,7 +38,7 @@ var typologyVis = {
     '8f63a8',  // 23 Salt and soda lake
     'e8ddf0',  // 24 Saltpan
     '5fa8d3',  // 25 Lake
-    '4f66b2',  // 26 Coastal river delta and estuary
+    '4f66b2',  // 26 Estuary and bay
     '1f3f7a',  // 27 Ocean
     '6a8fd9',  // 28 River and stream
     'c7dbf2',  // 29 Floodplain
