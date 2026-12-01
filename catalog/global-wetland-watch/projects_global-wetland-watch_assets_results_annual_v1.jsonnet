@@ -26,7 +26,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     the pixel is a wetland. The collection is tiled by region; use the `year`
     and `region` image properties to select images.
 
-    Full methods will be described in a forthcoming publication.
+    Full methods are described in
+    [Druce et al. (2026)](https://doi.org/10.5281/zenodo.24711986).
 
     **Possible Uses:**
 

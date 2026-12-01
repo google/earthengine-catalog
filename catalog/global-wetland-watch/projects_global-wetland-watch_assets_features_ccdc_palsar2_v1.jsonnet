@@ -159,7 +159,6 @@ local pol_bands(pol) = [
       {name: 'maxIter', description: 'CCDC maxIterations', type: ee_const.var_type.int},
     ],
   },
-  'sci:citation': gww.citation,
   'gee:terms_of_use': |||
     This dataset is licensed under
     [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) and requires the
@@ -179,7 +178,6 @@ local pol_bands(pol) = [
   stac_version: ee_const.stac_version,
   stac_extensions: [
     ee_const.ext_eo,
-    ee_const.ext_sci,
     ee_const.ext_ver,
   ],
 }

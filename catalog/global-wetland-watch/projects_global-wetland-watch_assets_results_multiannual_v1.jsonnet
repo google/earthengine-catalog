@@ -34,7 +34,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     2017&ndash;2021, 2019&ndash;2023 and 2021&ndash;2025. Filter on `period`
     before mosaicking so that overlapping windows are not mixed.
 
-    Full methods will be described in a forthcoming publication.
+    Full methods are described in
+    [Druce et al. (2026)](https://doi.org/10.5281/zenodo.24711986).
 
     **Possible Uses:**
 

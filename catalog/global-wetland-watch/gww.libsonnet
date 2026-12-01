@@ -51,8 +51,13 @@ local ee = import 'earthengine.libsonnet';
     'bdbdbd',                                          // 31
   ],
 
+  // Pre-print describing the GWW products (all entries except PALSAR-2 CCDC).
   citation: |||
-    DHI, UNEP-DHI, UNEP (2026). Global Wetland Watch, version 1.
-    [https://map.globalwetlandwatch.org/](https://map.globalwetlandwatch.org/)
+    Druce, D., Zhang, P., Kruger, G., Crane, S., Emslie-Smith, M., Heichen, A.,
+    Rai, A., O'Neil Fisher, M., Bondo, T. and Tøttrup, C. (2026). A global 10 m
+    map of wetland types to support implementation of the Convention on
+    Wetlands, the Sustainable Development Goals and the Global Biodiversity
+    Framework. Preprint, Zenodo.
+    [doi:10.5281/zenodo.24711986](https://doi.org/10.5281/zenodo.24711986)
   |||,
 }
