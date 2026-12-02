@@ -71,6 +71,11 @@ local s2_band(name, desc, wl) = {
     * **Coastal domain:** Only the coastal zone is covered, defined as coastal river
       basins, areas within 100 km of the coast or below 50 m elevation, and a
       15 km offshore buffer.
+    * **Comparing periods:** The tides and seasons sampled differ between
+      periods, so differences between periods can reflect sampling as well
+      as change on the ground and have not been validated as change. Areas
+      with only the 6-year 2017&ndash;2022 composite have no periods to
+      compare.
     * **Coverage:** Global coastlines, excluding Antarctica.
   |||,
   'gee:categories': ['satellite-imagery', 'oceans'],
@@ -172,6 +177,17 @@ local s2_band(name, desc, wl) = {
     interval: 3,
   },
   'sci:citation': gww.citation,
+  'sci:publications': [
+    {
+      citation: |||
+        Roberts, D., Mueller, N. and McIntyre, A. (2017). High-dimensional
+        pixel composites from Earth observation time series. IEEE Transactions
+        on Geoscience and Remote Sensing, 55(11), 6254&ndash;6264.
+        [doi:10.1109/TGRS.2017.2723896](https://doi.org/10.1109/TGRS.2017.2723896)
+      |||,
+      doi: '10.1109/TGRS.2017.2723896',
+    },
+  ],
   'gee:terms_of_use': |||
     This dataset is licensed under
     [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) and requires the

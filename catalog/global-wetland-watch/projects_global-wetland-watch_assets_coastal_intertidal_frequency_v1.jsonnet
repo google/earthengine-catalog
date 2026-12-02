@@ -63,7 +63,16 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     * **Coastal wetland mask:** Values are provided only within the mapped
       coastal wetland extent plus a 100 m buffer, so omissions in the
       typology also limit this product.
-    * **Coverage:** Global coastlines, excluding Antarctica.
+    * **Seasonal effects:** `low-tide` observations can fall in different
+      seasons from the rest, so differences between the `low-tide` and
+      `all-tide` variants may partly reflect seasonal changes rather than
+      tides.
+    * **Comparing periods:** The tides and seasons sampled differ between
+      periods, so differences between periods can reflect sampling as well
+      as change on the ground and have not been validated as change. Areas
+      with only the 6-year 2017&ndash;2022 period have no periods to compare.
+    * **Coverage:** Global coastlines, excluding Antarctica, Greenland and
+      the other territories not covered by the wetland typology.
   |||,
   'gee:categories': ['oceans', 'surface-ground-water'],
   keywords: [
