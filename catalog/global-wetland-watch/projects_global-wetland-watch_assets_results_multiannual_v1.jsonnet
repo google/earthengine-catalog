@@ -33,29 +33,11 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     2020&ndash;2022 and 2023&ndash;2025; the 5-year windows are
     2017&ndash;2021, 2019&ndash;2023 and 2021&ndash;2025. Filter on `period`
     before mosaicking so that overlapping windows are not mixed.
-
-    Full methods are described in
-    [Druce et al. (2026)](https://doi.org/10.5281/zenodo.24711986).
-
-    This dataset was produced using these third-party datasets: the
-    AlphaEarth Foundations Satellite Embedding dataset ("The AlphaEarth
-    Foundations Satellite Embedding
-    [dataset](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL)
-    is produced by Google and Google DeepMind."); modified Copernicus Sentinel
-    data (2017&ndash;2025); the Copernicus DEM GLO-30 water body mask
-    (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus
-    Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
-    Union and ESA; all rights reserved); CORINE Land Cover 2018 (contains
-    modified Copernicus Land Monitoring Service information); and OSM Water
-    Layer v2.0 (data © OpenStreetMap contributors). The full list of datasets
-    used for training labels and seed regions is given in Supplementary Table
-    S1 of Druce et al. (2026).
+  ||| + '\n' + gww.typology_methods('The underlying annual maps') + '\n' + gww.typology_third_party_datasets + |||
 
     **Possible Uses:**
 
-    * **Reporting under multilateral environmental agreements:** For example,
-      national wetland inventories for the Ramsar Convention, the Convention
-      on Biological Diversity and Sustainable Development Goal 6.
+  ||| + gww.typology_mea_possible_use + |||
     * **Choosing a period:** Selecting the windows that suit a wetland type
       or reporting cycle, with less influence from single wet or dry years.
     * **Wetland persistence:** Separating permanent wetlands from
@@ -67,7 +49,10 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       the extent includes wetlands expressed only in wet years.
     * **Temporal aggregation:** The dominant class hides changes within a
       window; use the annual typology for individual years.
-    * **Accuracy:** Accuracy varies by wetland type.
+  ||| + gww.typology_shared_limitations(
+    '5-year product',
+    ' (coastal, inland palustrine, inland open water and artificial; listed per class in the `mode_class` band table)',
+  ) + |||
     * **Change detection:** Differences between periods should not be
       equated with wetland loss, and the periods compared should be chosen
       with care. Only the 2021&ndash;2025 5-year product has been validated,
@@ -88,7 +73,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     * **Pyramiding:** `class_frequency` and `wetland_frequency` use mode
       pyramiding: at scales coarser than 10 m, values are the most common
       number of years.
-    * **Coverage:** Global, excluding Antarctica and Greenland.
+    * **Coverage:** Global, excluding Antarctica, Greenland and 38 other
+      territories, mostly small islands.
   |||,
   'gee:categories': ['ecosystems', 'surface-ground-water'],
   keywords: [
@@ -109,7 +95,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     'eo:bands': [
       {
         name: 'mode_class',
-        description: 'Most frequent wetland ecosystem type over the window.',
+        description: 'Most frequent wetland ecosystem type over the window. Ties are broken by the highest mean predicted probability.',
         'gee:classes': gww.typology_classes,
       },
       {
@@ -129,8 +115,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       },
     ],
     mean_prob: {minimum: 0, maximum: 100, 'gee:estimated_range': false},
-    class_frequency: {minimum: 0, maximum: 5, 'gee:estimated_range': false},
-    wetland_frequency: {minimum: 0, maximum: 5, 'gee:estimated_range': false},
+    class_frequency: {minimum: 1, maximum: 5, 'gee:estimated_range': false},
+    wetland_frequency: {minimum: 1, maximum: 5, 'gee:estimated_range': false},
     'gee:visualizations': [
       {
         display_name: 'Dominant wetland type (2023-2025)',
@@ -184,17 +170,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       },
     ],
   },
-  'gee:interval': {
-    type: 'cadence',
-    unit: 'year',
-    interval: 3,
-  },
   'sci:citation': gww.citation,
-  'gee:terms_of_use': |||
-    This dataset is licensed under
-    [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) and requires the
-    following attribution: "Global Wetland Watch (DHI, UNEP-DHI, UNEP), 2026".
-  |||,
+  'gee:terms_of_use': gww.typology_terms_of_use,
   'gee:status': 'beta',
   'gee:type': ee_const.gee_type.image_collection,
   license: license.id,

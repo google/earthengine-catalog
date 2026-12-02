@@ -31,14 +31,15 @@ local hand_band(threshold, label, scale) = {
     close in height to the drainage network, which is therefore more likely
     to be wet or flooded.
 
-    HAND is derived from FABDEM V1-0 (Forest And Buildings removed Copernicus DEM;
+    HAND is derived from FABDEM V1-2 (Forest And Buildings removed Copernicus DEM;
+    [Neal and Hawker, 2023](https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn);
     [Hawker et al., 2022](https://doi.org/10.1088/1748-9326/ac4d4f)),
     a version of the Copernicus GLO-30 digital elevation model (DEM)
     ([European Space Agency, 2022](https://doi.org/10.5270/ESA-c5d3d65)) with
     forests and buildings removed. Where FABDEM is not available, the
     Copernicus GLO-30 DEM is used directly north of 80&deg;N and around the
     antimeridian between 55&deg;N and 75&deg;N (produced using Copernicus
-    WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH
+    WorldDEM-30 &copy; DLR e.V. 2010-2014 and &copy; Airbus Defence and Space GmbH
     2014-2018 provided under COPERNICUS by the European Union and ESA; all
     rights reserved), and the SRTM DEM (1 arc-second) is used in Armenia and
     Azerbaijan, where GLO-30 is not publicly available.
@@ -91,7 +92,8 @@ local hand_band(threshold, label, scale) = {
   // Static layer: the temporal extent is the acquisition period of the
   // underlying Copernicus GLO-30 DEM (via FABDEM), matching the catalog entry
   // for COPERNICUS/DEM/GLO30.
-  extent: ee.extent_global('2010-12-01T00:00:00Z', '2015-01-31T00:00:00Z'),
+  extent: ee.extent(-180.0, -65.0, 180.0, 85.0,
+                    '2010-12-01T00:00:00Z', '2015-01-31T00:00:00Z'),
   summaries: {
     gsd: [30.0],
     'eo:bands': [
@@ -143,6 +145,14 @@ local hand_band(threshold, label, scale) = {
       |||,
       doi: '10.1088/1748-9326/ac4d4f',
     },
+    {
+      citation: |||
+        Nobre, A. D., Cuartas, L. A., Hodnett, M., et al. (2011). Height Above
+        the Nearest Drainage &ndash; a hydrologically relevant new terrain
+        model. Journal of Hydrology, 404(1&ndash;2), 13&ndash;29.
+        [doi:10.1016/j.jhydrol.2011.03.051](https://doi.org/10.1016/j.jhydrol.2011.03.051)
+      |||,
+    },
   ],
   'gee:terms_of_use': |||
     This dataset is licensed under
@@ -150,11 +160,13 @@ local hand_band(threshold, label, scale) = {
     requires the following attribution: "Global Wetland Watch (DHI, UNEP-DHI,
     UNEP), 2026".
 
-    It is derived from FABDEM V1-0
-    ([Hawker et al., 2022](https://doi.org/10.1088/1748-9326/ac4d4f)), which is
+    It is derived from FABDEM V1-2
+    ([Neal and Hawker, 2023](https://doi.org/10.5523/bris.s5hqmjcdj8yo2ibzi9b4ew3sn),
+    University of Bristol;
+    [Hawker et al., 2022](https://doi.org/10.1088/1748-9326/ac4d4f)), which is
     licensed under CC BY-NC-SA 4.0. Please credit FABDEM in any publication
     using this dataset.
-  |||,
+  ||| + '\n' + gww.copernicus_worlddem_disclaimer,
   'gee:unusual_terms_of_use': true,
   'gee:status': 'beta',
   'gee:type': ee_const.gee_type.image_collection,

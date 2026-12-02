@@ -71,6 +71,11 @@ local s2_band(name, desc, wl) = {
     * **Coastal domain:** Only the coastal zone is covered, defined as coastal river
       basins, areas within 100 km of the coast or below 50 m elevation, and a
       15 km offshore buffer.
+    * **Comparing periods:** The tides and seasons sampled differ between
+      periods, so differences between periods can reflect sampling as well
+      as change on the ground and have not been validated as change. Areas
+      with only the 6-year 2017&ndash;2022 composite have no periods to
+      compare.
     * **Coverage:** Global coastlines, excluding Antarctica.
   |||,
   'gee:categories': ['satellite-imagery', 'oceans'],
