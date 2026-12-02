@@ -65,5 +65,13 @@ var SITES = {
 var site = SITES[SITE];
 
 Map.setCenter(site[0], site[1], site[2]);
+
+// Ocean (class 27) is not a wetland. Wetland pixels are those where the class
+// band is unmasked and is not 27; use this mask when computing wetland extent.
+var wetlandOnly = typology.updateMask(
+    typology.select('wetland_classification').neq(27));
+Map.addLayer(wetlandOnly, typologyVis,
+             'Wetlands only, Ocean masked (' + YEAR + ')', false);
+
 Map.addLayer(typology, probabilityVis, 'Wetland probability (' + YEAR + ')', false);
 Map.addLayer(typology, typologyVis, 'Wetland typology (' + YEAR + ')');

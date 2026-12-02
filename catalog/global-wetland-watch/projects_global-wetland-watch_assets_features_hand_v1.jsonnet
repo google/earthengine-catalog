@@ -35,9 +35,13 @@ local hand_band(threshold, label, scale) = {
     [Hawker et al., 2022](https://doi.org/10.1088/1748-9326/ac4d4f)),
     a version of the Copernicus GLO-30 digital elevation model (DEM)
     ([European Space Agency, 2022](https://doi.org/10.5270/ESA-c5d3d65)) with
-    forests and buildings removed. Where FABDEM is not available (north of
-    80&deg;N and in parts of the Caucasus, e.g. Armenia and Azerbaijan), the
-    Copernicus GLO-30 DEM is used directly.
+    forests and buildings removed. Where FABDEM is not available, the
+    Copernicus GLO-30 DEM is used directly north of 80&deg;N and around the
+    antimeridian between 55&deg;N and 75&deg;N (produced using Copernicus
+    WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH
+    2014-2018 provided under COPERNICUS by the European Union and ESA; all
+    rights reserved), and the SRTM DEM (1 arc-second) is used in Armenia and
+    Azerbaijan, where GLO-30 is not publicly available.
 
     Each image has three bands, one per drainage network: `hand_100` (small
     streams), `hand_1000` (medium rivers) and `hand_100000` (major rivers),
@@ -68,7 +72,7 @@ local hand_band(threshold, label, scale) = {
       regions or on highly permeable soils).
     * **DEM quality:** HAND inherits errors from the input DEM, including
       residual vegetation and building artifacts (more pronounced where
-      GLO-30 is used without FABDEM corrections), and is less accurate in very
+      GLO-30 or SRTM is used without FABDEM corrections), and is less accurate in very
       flat terrain, where small elevation errors change drainage paths.
     * **Coverage:** Global, excluding Antarctica.
   |||,
@@ -118,7 +122,7 @@ local hand_band(threshold, label, scale) = {
       },
       {
         name: 'dem',
-        description: 'Source DEM(s) of the basins in the tile: FABDEM, COP30 (Copernicus GLO-30) or both, e.g. COP30,FABDEM',
+        description: 'Source DEM(s) of the basins in the tile: FABDEM, COP30 (Copernicus GLO-30), SRTM, or a combination, e.g. COP30,FABDEM',
         type: ee_const.var_type.string,
       },
       {

@@ -31,7 +31,7 @@ local ee = import 'earthengine.libsonnet';
     {value: 24, color: 'e8ddf0', description: 'Saltpan'},
     {value: 25, color: '5fa8d3', description: 'Lake (GET F2 Lakes)'},
     {value: 26, color: '4f66b2', description: 'Estuary and bay (GET FM1.2 Permanently open riverine estuaries and bays)'},
-    {value: 27, color: '1f3f7a', description: 'Ocean'},
+    {value: 27, color: '1f3f7a', description: 'Ocean (not a wetland; exclude it when computing wetland extent)'},
     {value: 28, color: '6a8fd9', description: 'River and stream (GET F1 Rivers and streams)'},
     {value: 29, color: 'c7dbf2', description: 'Floodplain (GET TF1.5 Episodic arid floodplains; not restricted to arid environments)'},
     {value: 30, color: '3b86b3', description: 'Lagoon'},
