@@ -124,6 +124,10 @@ local bands = [
     predecessor, the ERA-Interim reanalysis.
 
     This dataset contains 3D parameters at 37 pressure levels.
+
+    In Earth Engine, this dataset is available from 2026-06-03 onward;
+    historical data back to 1940 are available at select pressure levels in
+    [ECMWF/ERA5/HOURLY](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY).
   |||,
   license: license.id,
   links: ee.standardLinks(subdir, id),
@@ -149,7 +153,7 @@ local bands = [
     ),
     ee.host_provider(self_ee_catalog_url),
   ],
-  extent: ee.extent_global('1940-01-01T00:00:00Z', null),
+  extent: ee.extent_global('2026-06-03T00:00:00Z', null),
   summaries: {
     'gee:schema': [
       {
