@@ -14,6 +14,8 @@ acquired during the ISS hibernation period from March 17, 2023, to April 24,
 Product         | Description
 :-------------- | :------------------------------------------------------------
 L2A Vector      | [LARSE/GEDI/GEDI02_A_003](LARSE_GEDI_GEDI02_A_003)
+L2A Monthly raster | Coming in Q1 2027
 L2A table index | [LARSE/GEDI/GEDI02_A_003_INDEX](LARSE_GEDI_GEDI02_A_003_INDEX)
 L2B Vector      | [LARSE/GEDI/GEDI02_B_003](LARSE_GEDI_GEDI02_B_003)
+L2B Monthly raster | Coming in Q1 2027
 L2B table index | [LARSE/GEDI/GEDI02_B_003_INDEX](LARSE_GEDI_GEDI02_B_003_INDEX)

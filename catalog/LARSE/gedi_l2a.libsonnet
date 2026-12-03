@@ -4,6 +4,14 @@ local spdx = import 'spdx.libsonnet';
 local units = import 'units.libsonnet';
 
 {
+  versions: [
+    {'2': 'LARSE/GEDI/GEDI02_A_002'},
+    {'3': 'LARSE/GEDI/GEDI02_A_003'},
+  ],
+  index_versions: [
+    {'2': 'LARSE/GEDI/GEDI02_A_002_INDEX'},
+    {'3': 'LARSE/GEDI/GEDI02_A_003_INDEX'},
+  ],
   description: |||
     GEDI's Level 2A Geolocated Elevation and Height Metrics Product (GEDI02_A)
     is primarily composed of 100 Relative Height (RH) metrics, which

@@ -35,6 +35,14 @@ local l2b_v3_overrides = {
 };
 
 {
+  versions: [
+    {'2': 'LARSE/GEDI/GEDI02_B_002'},
+    {'3': 'LARSE/GEDI/GEDI02_B_003'},
+  ],
+  index_versions: [
+    {'2': 'LARSE/GEDI/GEDI02_B_002_INDEX'},
+    {'3': 'LARSE/GEDI/GEDI02_B_003_INDEX'},
+  ],
   description: |||
     GEDI Level 2B Canopy Cover and Vertical Profile Metrics product (GEDI02_B)
     extracts biophysical metrics from each GEDI waveform. These metrics

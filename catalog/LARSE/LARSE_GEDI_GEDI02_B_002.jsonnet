@@ -5,7 +5,11 @@ local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local gedi_l2a = import 'gedi_l2a.libsonnet';
 local gedi_l2b = import 'gedi_l2b.libsonnet';
+local versions = import 'versions.libsonnet';
 local gedi = importstr 'gedi.md';
+
+local version_config = versions(subdir, gedi_l2b.versions, id);
+local version = version_config.version;
 
 local basename = std.strReplace(id, '/', '_');
 local base_filename = basename + '.json';
@@ -19,8 +23,11 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     ee_const.ext_ver,
   ],
   id: id,
-  title: 'GEDI L2B Vector Canopy Cover Vertical Profile Metrics (Version 2)',
-  version: '2',
+  title:
+    'GEDI L2B Vector Canopy Cover Vertical Profile Metrics (Version 2) ' +
+    '[deprecated]',
+  version: version,
+  'gee:status': 'deprecated',
   'gee:type': ee_const.gee_type.folder,
   description: gedi_l2b.description +
   |||
@@ -31,7 +38,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     for more information.
   ||| + gedi,
   license: gedi_l2a.license,
-  links: ee.standardLinks(subdir, id),
+  links: ee.standardLinks(subdir, id) + version_config.version_links,
   'gee:categories': ['forest-biomass'],
   keywords: gedi_l2a.keywords,
   // Because Google is not changing vector data, the first parameter should be empty.

@@ -5,7 +5,11 @@ local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local gedi_l2a = import 'gedi_l2a.libsonnet';
 local gedi_l2b = import 'gedi_l2b.libsonnet';
+local versions = import 'versions.libsonnet';
 local gedi = importstr 'gedi_v3.md';
+
+local version_config = versions(subdir, gedi_l2b.index_versions, id);
+local version = version_config.version;
 
 local basename = std.strReplace(id, '/', '_');
 local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
@@ -19,8 +23,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   ],
   id: id,
   title: 'GEDI L2B Table Index (Version 3)',
-  version: '3',
-  'gee:status': 'beta',
+  version: version,
   'gee:type': ee_const.gee_type.table,
   description: |||
     This is a feature collection created from the geometries of L2B tables in
@@ -33,7 +36,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     for more information.
   ||| + gedi,
   license: gedi_l2a.license,
-  links: ee.standardLinks(subdir, id),
+  links: ee.standardLinks(subdir, id) + version_config.version_links,
   'gee:categories': ['forest-biomass'],
   keywords: gedi_l2a.keywords,
   providers: gedi_l2a.providers(
