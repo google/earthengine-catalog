@@ -27,7 +27,6 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   ],
   id: id,
   title: 'TIGER: US Census 5-digit ZIP Code Tabulation Areas 2020',
-  'gee:status': 'beta',
   version: version,
   'gee:type': ee_const.gee_type.table,
   description: |||
