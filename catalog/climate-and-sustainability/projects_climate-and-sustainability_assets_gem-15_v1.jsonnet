@@ -1,14 +1,17 @@
 local id = 'projects/climate-and-sustainability/assets/gem-15_v1';
+local versions = import 'versions.libsonnet';
+local version_table = import 'templates/gem_15_versions.libsonnet';
+
 local subdir = 'climate-and-sustainability';
 
 local ee = import 'earthengine.libsonnet';
 local ee_const = import 'earthengine_const.libsonnet';
 local spdx = import 'spdx.libsonnet';
 local units = import 'units.libsonnet';
+local version_config = versions(subdir, version_table, id);
+local version = version_config.version;
 
 local license = spdx.cc_by_4_0;
-local basename = std.strReplace(id, '/', '_');
-local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
 
 {
   stac_version: ee_const.stac_version,
@@ -19,8 +22,9 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     ee_const.ext_ver,
   ],
   id: id,
-  title: 'GEM-15: Near-Global Surface and Terrain Elevation Models (15m) (Experimental)',
-  version: '1.0',
+  title: 'GEM-15 v1.0: Near-Global Surface and Terrain Elevation Models (15m) (Experimental) [deprecated]',
+  'gee:status': 'deprecated',
+  version: version,
   'gee:type': ee_const.gee_type.image_collection,
   description: |||
     Google's Near-Global Elevation Models at 15m (GEM-15) is an experimental
@@ -90,7 +94,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       debias against local control.
   |||,
   license: license.id,
-  links: ee.standardLinks(subdir, id),
+  links: ee.standardLinks(subdir, id) + version_config.version_links,
   'gee:categories': ['elevation-topography'],
   keywords: [
     'dem',
@@ -102,7 +106,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   ],
   providers: [
     ee.producer_provider('Google Research', 'https://research.google/'),
-    ee.host_provider(self_ee_catalog_url),
+    ee.host_provider(version_config.ee_catalog_url),
   ],
   extent: ee.extent(-179.0,
                     -61.0,
