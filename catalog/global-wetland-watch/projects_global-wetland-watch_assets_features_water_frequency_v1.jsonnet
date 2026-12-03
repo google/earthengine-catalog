@@ -52,6 +52,10 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     * **Commission errors:** False detections can occur over dark volcanic
       or arid sandy and rocky surfaces, mine sites, saturated organic soils,
       snow and ice, terrain shadow, and residual cloud or cloud shadow.
+    * **Wetland probability mask:** Detections are removed where the
+      wetland probability of the wetland typology never exceeded a low
+      threshold. Real open water in such areas is removed too, so errors in
+      that probability carry over to this product.
     * **Observation density:** Clouds, low winter light at high latitudes and
       image quality issues reduce the number of valid months (`count`), and
       frequencies based on few observations are less reliable.
@@ -74,8 +78,9 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       (`count_pyramiding`), so at scales coarser than 10 m values are the
       most common count, not the average, and may not reflect the underlying
       data.
-    * **Coverage:** Global, excluding Antarctica, Greenland, Russia and parts
-      of the Canadian Arctic.
+    * **Coverage:** Global, excluding Antarctica, Greenland, Russia, parts of
+      the Canadian Arctic and the other territories not covered by the
+      wetland typology.
   |||,
   'gee:categories': ['surface-ground-water'],
   keywords: [
@@ -172,6 +177,27 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     interval: 1,
   },
   'sci:citation': gww.citation,
+  'sci:publications': [
+    {
+      citation: |||
+        Druce, D., Tong, X., Lei, X., et al. (2021). An optical and SAR based
+        fusion approach for mapping surface water dynamics over mainland
+        China. Remote Sensing, 13(9), 1663.
+        [doi:10.3390/rs13091663](https://doi.org/10.3390/rs13091663)
+      |||,
+      doi: '10.3390/rs13091663',
+    },
+    {
+      citation: |||
+        T&oslash;ttrup, C., Druce, D., Meyer, R. P., et al. (2022). Surface
+        water dynamics from space: a round robin intercomparison of using
+        optical and SAR high-resolution satellite observations for regional
+        surface water detection. Remote Sensing, 14(10), 2410.
+        [doi:10.3390/rs14102410](https://doi.org/10.3390/rs14102410)
+      |||,
+      doi: '10.3390/rs14102410',
+    },
+  ],
   'gee:terms_of_use': |||
     This dataset is licensed under
     [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) and requires the
