@@ -1,6 +1,9 @@
 local units = import 'units.libsonnet';
 
 {
+  // Collection 6/6.1 use 'Salt pan'; Collection 5 used
+  // 'BRDF correction performed data'.
+  state_qa_bit14_description:: 'Salt pan',
   summaries: {
     gsd: [
       500.0,
@@ -660,7 +663,7 @@ local units = import 'units.libsonnet';
               ],
             },
             {
-              description: 'BRDF correction performed data',
+              description: $.state_qa_bit14_description,
               first_bit: 14,
               bit_count: 1,
               values: [

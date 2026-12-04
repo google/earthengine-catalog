@@ -10,7 +10,9 @@ local spdx = import 'spdx.libsonnet';
 local version_config = versions(subdir, version_table, id);
 local version = version_config.version;
 local license = spdx.proprietary;
-local template = import 'templates/MODIS_006_MOD09GA.libsonnet';
+local template = (import 'templates/MODIS_006_MOD09GA.libsonnet') {
+  state_qa_bit14_description:: 'BRDF correction performed data',
+};
 
 {
   stac_version: ee_const.stac_version,
