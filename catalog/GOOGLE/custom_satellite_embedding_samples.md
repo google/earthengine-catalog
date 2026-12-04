@@ -1,7 +1,7 @@
 This dataset folder contains the Custom Satellite Embeddings sample suite, a
 curated set of analysis-ready sub-annual geospatial embeddings produced by
 AlphaEarth Foundations for specific regions and use cases. While the
-[global annual Satellite Embedding dataset](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL#description)
+[global annual Satellite Embedding dataset](/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL#description)
 summarizes surface conditions over a full calendar year, Custom Satellite
 Embeddings are generated for custom sub-annual time windows such as monthly,
 seasonal, non-calendar-year-annual, or event-specific intervals.
@@ -16,7 +16,7 @@ Note that time intervals in the table use an inclusive start time and an
 exclusive end time. The underlying Cloud-Optimized GeoTIFFs and manifest files
 are also available in Google Cloud Storage at
 `gs://alphaearth_foundations_custom/custom_satellite_embedding/v1/`. Read more
-in the [README](https://developers.google.com/earth-engine/guides/custom_embedding_samples_on_gcs_readme).
+in the [README](/maps/documentation/custom-satellite-embeddings/custom_embedding_samples_on_gcs_readme).
 
 | Sample Dataset | Earth Engine ImageCollection ID | Description and Temporal Coverage |
 | :--- | :--- | :--- |
