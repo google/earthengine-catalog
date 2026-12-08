@@ -24,6 +24,10 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   version: '2.0',
   'gee:type': ee_const.gee_type.image_collection,
   description: |||
+    The Climate Hazards Center will end production of CHIRPS v2 after
+    December 2026 and encourages users to transition to CHIRPS v3, available as
+    [UCSB-CHC/CHIRPS/V3/PENTAD](https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHC_CHIRPS_V3_PENTAD).
+
     Climate Hazards Center InfraRed Precipitation with Station data (CHIRPS)
     is a 30+ year quasi-global rainfall dataset. CHIRPS incorporates
     0.05° resolution satellite imagery with in-situ station data
