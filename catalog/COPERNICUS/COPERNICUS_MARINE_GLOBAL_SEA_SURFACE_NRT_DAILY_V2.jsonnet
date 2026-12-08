@@ -27,9 +27,6 @@ local self_ee_catalog_url = version_config.ee_catalog_url;
   id: id,
   version: version,
   title: 'Multi Observation Global Ocean Sea Surface Salinity and Sea Surface Density : Daily, Near Real Time V2',
-  // TODO(b/567239281): Remove once the sample and thumbnail images are
-  // generated, and deprecate NRT_DAILY at the same time.
-  'gee:status': 'beta',
   'gee:type': ee_const.gee_type.image_collection,
   description: template.description + template.nrt_daily_description +
                template.nrt_daily_v2_description + template.documentation,
