@@ -31,8 +31,12 @@ local self_url = base_url + base_filename;
     ee.link.child_collection('TIGER_2020_TABBLOCK20', base_url),
     ee.link.child_collection('TIGER_2020_TRACT', base_url),
     ee.link.child_collection('TIGER_2020_ZCTA5', base_url),
+    ee.link.child_collection('TIGER_2026_BG', base_url),
     ee.link.child_collection('TIGER_2026_Counties', base_url),
+    ee.link.child_collection('TIGER_2026_Roads', base_url),
     ee.link.child_collection('TIGER_2026_States', base_url),
+    ee.link.child_collection('TIGER_2026_TABBLOCK20', base_url),
+    ee.link.child_collection('TIGER_2026_TRACT', base_url),
     ee.link.child_collection('TIGER_2026_ZCTA5', base_url),
   ],
 }
