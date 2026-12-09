@@ -26,7 +26,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     ee_const.ext_ver,
   ],
   id: id,
-  title: 'TIGER: US Census 5-digit ZIP Code Tabulation Areas 2020',
+  title: 'TIGER: US Census 5-digit ZIP Code Tabulation Areas 2020 [deprecated]',
+  'gee:status': 'deprecated',
   version: version,
   'gee:type': ee_const.gee_type.table,
   description: |||
