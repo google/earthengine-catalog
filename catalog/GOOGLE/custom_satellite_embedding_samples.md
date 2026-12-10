@@ -16,7 +16,7 @@ Note that time intervals in the table use an inclusive start time and an
 exclusive end time. The underlying Cloud-Optimized GeoTIFFs and manifest files
 are also available in Google Cloud Storage at
 `gs://alphaearth_foundations_custom/custom_satellite_embedding/v1/`. Read more
-in the [README](https://developers.google.com/earth-engine/guides/custom_embedding_samples_on_gcs_readme).
+in the [README](https://developers.google.com/maps/documentation/custom-satellite-embeddings/custom_embedding_samples_on_gcs_readme).
 
 | Sample Dataset | Earth Engine ImageCollection ID | Description and Temporal Coverage |
 | :--- | :--- | :--- |
