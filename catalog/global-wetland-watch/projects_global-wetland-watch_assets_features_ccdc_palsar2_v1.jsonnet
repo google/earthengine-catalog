@@ -159,6 +159,17 @@ local pol_bands(pol) = [
       {name: 'maxIter', description: 'CCDC maxIterations', type: ee_const.var_type.int},
     ],
   },
+  'sci:publications': [
+    {
+      citation: |||
+        CCDC algorithm reference: Zhu, Z. and Woodcock, C. E. (2014).
+        Continuous change detection and classification of land cover using all
+        available Landsat data. Remote Sensing of Environment, 144,
+        152&ndash;171.
+        [doi:10.1016/j.rse.2014.01.011](https://doi.org/10.1016/j.rse.2014.01.011)
+      |||,
+    },
+  ],
   'gee:terms_of_use': |||
     This dataset is licensed under
     [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) and requires the
@@ -178,6 +189,7 @@ local pol_bands(pol) = [
   stac_version: ee_const.stac_version,
   stac_extensions: [
     ee_const.ext_eo,
+    ee_const.ext_sci,
     ee_const.ext_ver,
   ],
 }

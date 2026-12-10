@@ -17,37 +17,24 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   title: 'Global Wetland Watch Annual Wetland Typology v' + version,
   version: version,
   description: |||
-    The annual wetland typology maps 20+ wetland types, aligned with the International Union for Conservation of
+    The annual wetland typology maps 21 wetland types, aligned with the International Union for Conservation of
     Nature (IUCN) [Global Ecosystem Typology](https://global-ecosystems.org/)
-    (GET), for each year from 2017 to 2025 at 10 m resolution.
+    (GET), for each year from 2017 to 2025 at 10 m resolution. The types are
+    grouped into four reporting categories: coastal (classes 1&ndash;5, 26
+    and 30), inland palustrine (10&ndash;12, 14, 15 and 29), inland open
+    water (23&ndash;25 and 28) and artificial (13, 16, 21 and 22).
+    Unclassified water (31) counts as inland open water but is not one of the
+    21 types, and Ocean (27) is not a wetland.
 
     Alongside the typology (`wetland_classification`), the
     `wetland_probability` band gives the model's confidence, in percent, that
     the pixel is a wetland. The collection is tiled by region; use the `year`
     and `region` image properties to select images.
-
-    Full methods are described in
-    [Druce et al. (2026)](https://doi.org/10.5281/zenodo.24711986).
-
-    This dataset was produced using these third-party datasets: the
-    AlphaEarth Foundations Satellite Embedding dataset ("The AlphaEarth
-    Foundations Satellite Embedding
-    [dataset](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL)
-    is produced by Google and Google DeepMind."); modified Copernicus Sentinel
-    data (2017&ndash;2025); the Copernicus DEM GLO-30 water body mask
-    (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus
-    Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
-    Union and ESA; all rights reserved); CORINE Land Cover 2018 (contains
-    modified Copernicus Land Monitoring Service information); and OSM Water
-    Layer v2.0 (data © OpenStreetMap contributors). The full list of datasets
-    used for training labels and seed regions is given in Supplementary Table
-    S1 of Druce et al. (2026).
+  ||| + '\n' + gww.typology_methods('The maps') + '\n' + gww.typology_third_party_datasets + |||
 
     **Possible Uses:**
 
-    * **Reporting under multilateral environmental agreements:** For example,
-      national wetland inventories for the Ramsar Convention, the Convention
-      on Biological Diversity and Sustainable Development Goal 6.
+  ||| + gww.typology_mea_possible_use + |||
     * **Choosing a year or period:** Selecting the years that suit a wetland
       type or reporting cycle, since water regimes vary from year to year.
 
@@ -55,7 +42,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
 
     * **Year-specific expression:** Wetlands that are dry in a given year
       may not be mapped in that year.
-    * **Accuracy:** Accuracy varies by wetland type.
+  ||| + gww.typology_shared_limitations('5-year multiannual product', '') + |||
     * **Change detection:** Differences between annual maps should not be
       equated with wetland loss: they can reflect year-to-year variation in
       inundation as well as map errors. Only the 2021&ndash;2025 5-year
@@ -76,7 +63,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     * **Probability band:** `wetland_probability` is produced for all
       analysed pixels; the mapped wetland extent is defined by the class band,
       not by a probability threshold.
-    * **Coverage:** Global, excluding Antarctica and Greenland.
+    * **Coverage:** Global, excluding Antarctica, Greenland and 38 other
+      territories, mostly small islands.
   |||,
   'gee:categories': ['ecosystems', 'surface-ground-water'],
   keywords: [
@@ -141,11 +129,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     interval: 1,
   },
   'sci:citation': gww.citation,
-  'gee:terms_of_use': |||
-    This dataset is licensed under
-    [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) and requires the
-    following attribution: "Global Wetland Watch (DHI, UNEP-DHI, UNEP), 2026".
-  |||,
+  'gee:terms_of_use': gww.typology_terms_of_use,
   'gee:status': 'beta',
   'gee:type': ee_const.gee_type.image_collection,
   license: license.id,
