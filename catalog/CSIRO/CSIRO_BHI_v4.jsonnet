@@ -32,10 +32,13 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     in biodiversity protection, expected persistence, and resilience in the face of
     climate change.
 
-    A complementary static global weighting surface is available as a standalone image
-    at CSIRO/BHI/v4_weights. It represents summed compositional similarity across
-    terrestrial pixels, which is used for calculating regional and global geometric
-    aggregations of the biodiversity indicators.
+    Two complementary static global weighting surfaces are available as a standalone
+    image at CSIRO/BHI/v4_weights. The first band "summed-similarity" represents
+    summed compositional similarity across terrestrial pixels, which is used for
+    calculating regional and global geometric aggregations of the BHI, BERI, and
+    PARC-representativeness indicators. For global geometric aggregations of
+    PARC-connectedness, the second band "proportion-protected" weighting surface
+    should be used.
 
     For more detailed explanations of the indicators and how they are derived, see
     [CSIRO Biodiversity Modelling](https://research.csiro.au/biodiversitymodelling/indicators-tracking-progress-for-biodiversity/).
