@@ -1,4 +1,7 @@
 local id = 'TIGER/2016/Roads';
+local versions = import 'versions.libsonnet';
+local version_table = import 'TIGER_Roads_versions.libsonnet';
+
 local subdir = 'TIGER';
 
 local ee_const = import 'earthengine_const.libsonnet';
@@ -6,6 +9,9 @@ local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
 
 local license = spdx.proprietary;
+
+local version_config = versions(subdir, version_table, id);
+local version = version_config.version;
 
 local basename = std.strReplace(id, '/', '_');
 local base_filename = basename + '.json';
@@ -19,8 +25,9 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     ee_const.ext_ver,
   ],
   id: id,
-  title: 'TIGER: US Census Roads',
-  version: '2016',
+  title: 'TIGER: US Census Roads 2016 [deprecated]',
+  'gee:status': 'deprecated',
+  version: version,
   'gee:type': ee_const.gee_type.table,
   description: |||
     This United States Census Bureau TIGER dataset contains all road segments
@@ -40,7 +47,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       rel: ee_const.rel.source,
       href: 'ftp://ftp2.census.gov/geo/tiger/TIGER2016/ROADS/',
     },
-  ],
+  ] + version_config.version_links,
   'gee:categories': ['infrastructure-boundaries'],
   keywords: [
     'census',
