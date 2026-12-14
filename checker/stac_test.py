@@ -2,8 +2,10 @@
 
 import pathlib
 
-from checker import stac
+from absl.testing import parameterized
+
 from absl.testing import absltest
+from checker import stac
 
 CATALOG = stac.StacType.CATALOG
 COLLECTION = stac.StacType.COLLECTION
@@ -176,6 +178,98 @@ class CaseMismatchTest(absltest.TestCase):
     self.assertTrue(stac.equal_strings('OpenET', 'openet'))
     self.assertFalse(stac.equal_strings('USGS', 'usgs'))
     self.assertFalse(stac.equal_strings('OpenET', 'other'))
+
+
+class DisplayTextTest(parameterized.TestCase):
+
+  @parameterized.named_parameters(
+      dict(testcase_name='ascii', text='WeatherNext 3', punctuation=' '),
+      dict(
+          testcase_name='utf8_symbols',
+          text='Température 0.05° (m²)',
+          punctuation=' .()°',
+      ),
+      dict(
+          testcase_name='nfd_combining_mark',
+          text='Cafe\u0301',
+          punctuation='',
+      ),
+      dict(
+          testcase_name='mc_combining_mark',
+          text='हिन्दी',
+          punctuation='',
+      ),
+  )
+  def test_valid_display_text(self, text: str, punctuation: str):
+    self.assertTrue(stac.is_valid_display_text(text, frozenset(punctuation)))
+
+  @parameterized.named_parameters(
+      dict(
+          testcase_name='empty',
+          text='',
+          min_length=1,
+          max_length=10,
+          require_upper_start=False,
+      ),
+      dict(
+          testcase_name='too_short',
+          text='A',
+          min_length=2,
+          max_length=10,
+          require_upper_start=False,
+      ),
+      dict(
+          testcase_name='too_long',
+          text='Abcd',
+          min_length=1,
+          max_length=3,
+          require_upper_start=False,
+      ),
+      dict(
+          testcase_name='non_letter_start',
+          text='1abc',
+          min_length=1,
+          max_length=10,
+          require_upper_start=False,
+      ),
+      dict(
+          testcase_name='lowercase_unicode_start',
+          text='école',
+          min_length=1,
+          max_length=10,
+          require_upper_start=True,
+      ),
+      dict(
+          testcase_name='disallowed_char',
+          text='Bad$text',
+          min_length=1,
+          max_length=10,
+          require_upper_start=False,
+      ),
+  )
+  def test_invalid_display_text(
+      self,
+      text: str,
+      min_length: int,
+      max_length: int,
+      require_upper_start: bool,
+  ):
+    self.assertFalse(
+        stac.is_valid_display_text(
+            text,
+            frozenset(' '),
+            min_length=min_length,
+            max_length=max_length,
+            require_upper_start=require_upper_start,
+        )
+    )
+
+  def test_require_upper_start_allows_unicode_uppercase(self):
+    self.assertTrue(
+        stac.is_valid_display_text(
+            'École', frozenset(), require_upper_start=True
+        )
+    )
 
 
 if __name__ == '__main__':

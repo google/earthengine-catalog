@@ -45,10 +45,13 @@ Notes:
   must have this section.
 """
 
-import re
 from typing import Any, Iterator, Optional
 
 from checker import stac
+
+ALLOWED_DISPLAY_NAME_PUNCTUATION = frozenset('-_ .,:()%"/[]<^\'°–—−×’')
+MIN_DISPLAY_NAME_LEN = 3
+MAX_DISPLAY_NAME_LEN = 71
 
 SUMMARIES = 'summaries'
 EO_BANDS = 'eo:bands'
@@ -148,8 +151,12 @@ class Check(stac.NodeCheck):
         display_name = visualization[DISPLAY_NAME]
         if not isinstance(display_name, str):
           yield cls.new_issue(node, f'{DISPLAY_NAME} must be a str')
-        elif not re.fullmatch(r'[a-zA-Z][-_a-zA-Z0-9 .,:()%"/\[\]²<^\']{2,70}',
-                              display_name):
+        elif not stac.is_valid_display_text(
+            display_name,
+            ALLOWED_DISPLAY_NAME_PUNCTUATION,
+            min_length=MIN_DISPLAY_NAME_LEN,
+            max_length=MAX_DISPLAY_NAME_LEN,
+        ):
           yield cls.new_issue(node, f'Invalid {DISPLAY_NAME}: "{display_name}"')
 
       if VISUALIZE_AS not in visualization:

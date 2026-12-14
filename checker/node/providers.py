@@ -13,8 +13,8 @@ The rules for providers:
 - 'providers' is a list of dictionaries
 - There must be at least 2 providers with the last one being the Google host
 - Each provider dictionary has 3 required fields: 'name', 'roles', and 'url'
-- The name is a string that starts with a capital letter, is 2 to 181 letters
-  long, and can contain ASCII letters, numbers, and characters in " -_ '.,:"
+- The name is a string that starts with a capital letter, is 2 to 181 characters
+  long, and can contain letters, numbers, and allowed punctuation/symbols
 - The roles section is a list of one more of these strings:
   host, licensor, processor, and producer
 - The roles for each provider must be sorted and there cannot be duplicates
@@ -46,14 +46,18 @@ Example in JSON:
       }, {
          "name": "Google Earth Engine",
          "roles": ["host"],
-         "url": "https://developers.google.com/earth-engine/datasets/catalog/ORG_THING"
+         "url":
+         "https://developers.google.com/earth-engine/datasets/catalog/ORG_THING"
       }],
 """
 
-import re
 from typing import Iterator
 
 from checker import stac
+
+ALLOWED_NAME_PUNCTUATION = frozenset("-_ '.,:()/&–—’")
+MIN_NAME_LEN = 2
+MAX_NAME_LEN = 181
 
 BASE_URL = 'https://developers.google.com/earth-engine/datasets/catalog/'
 EARTH_ENGINE = 'Google Earth Engine'
@@ -124,16 +128,18 @@ class Check(stac.NodeCheck):
       else:
         if not isinstance(name, str):
           yield cls.new_issue(node, f'"{NAME}" must be a str')
-        # iSDA, LANDFIRE, and DLR/WSF are currently the only exceptions to the
-        # naming rules.  Please try to avoid making more exceptions.
-        elif (
-            name not in ['iSDA', 'iNaturalist']
-            and 'LANDFIRE' not in node.id
-            and 'DLR/WSF' not in node.id
-        ):
+        # iSDA, iNaturalist, and LANDFIRE are currently the only exceptions to
+        # the naming rules.  Please try to avoid making more exceptions.
+        elif name not in ['iSDA', 'iNaturalist'] and 'LANDFIRE' not in node.id:
           # Restrict the validnames to start with capital letter.
           # Then letters, numbers, and a few more characters
-          if not re.fullmatch(r'[A-Z][-_ \'.,:a-zA-Z0-9\(\)/]{1,180}', name):
+          if not stac.is_valid_display_text(
+              name,
+              ALLOWED_NAME_PUNCTUATION,
+              min_length=MIN_NAME_LEN,
+              max_length=MAX_NAME_LEN,
+              require_upper_start=True,
+          ):
             yield cls.new_issue(node, f'Invalid {NAME}: "{name}"')
 
       if ROLES not in provider:

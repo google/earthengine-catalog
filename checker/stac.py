@@ -3,12 +3,14 @@
 NOTE: FIRMS catalog and FIRMS collection have the same id.
 """
 
+from collections.abc import Collection
 import dataclasses
 import enum
 import json
 import pathlib
 import sys
 from typing import Iterator, Optional
+import unicodedata
 
 import os
 
@@ -254,3 +256,45 @@ def equal_strings(s1: str, s2: str) -> bool:
   if should_allow_case_mismatch(s1) or should_allow_case_mismatch(s2):
     return s1.lower() == s2.lower()
   return s1 == s2
+
+
+def is_valid_display_text(
+    text: str,
+    allowed_punctuation: Collection[str],
+    min_length: int = 1,
+    max_length: Optional[int] = None,
+    require_upper_start: bool = False,
+) -> bool:
+  """Returns True if text starts with a letter and uses allowed characters.
+
+  Args:
+    text: String to validate.
+    allowed_punctuation: Permitted characters after the leading letter, in
+      addition to letters, numbers, and combining marks.
+    min_length: Minimum inclusive length in Unicode code points.
+    max_length: Maximum inclusive length in Unicode code points, or None for no
+      upper limit.
+    require_upper_start: If True, requires the leading character to satisfy
+      str.isupper().
+
+  Returns:
+    True if text meets the length bounds, begins with an alphabetic character
+    (str.isalpha()) respecting require_upper_start, and every remaining
+    character satisfies str.isalnum(), has Unicode category 'Mn' (nonspacing
+    mark) or 'Mc' (spacing combining mark), or is in allowed_punctuation.
+  """
+  if not text or len(text) < min_length:
+    return False
+  if max_length is not None and len(text) > max_length:
+    return False
+  first = text[0]
+  if not first.isalpha():
+    return False
+  if require_upper_start and not first.isupper():
+    return False
+  return all(
+      ch.isalnum()
+      or unicodedata.category(ch) in ('Mn', 'Mc')
+      or ch in allowed_punctuation
+      for ch in text[1:]
+  )

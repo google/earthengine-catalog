@@ -354,7 +354,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       {
         name: 'nflh',
         description: 'Normalized fluorescence line height',
-        'gee:units': 'mW cm-2 &mu;m-1 sr-1',
+        'gee:units': 'mW cm-2 µm-1 sr-1',
       },
       {
         name: 'poc',

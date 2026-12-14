@@ -1,9 +1,11 @@
 """Tests for eo_extension."""
 
+from absl.testing import parameterized
+
+from absl.testing import absltest
 from checker import stac
 from checker import test_utils
 from checker.node import eo_extension
-from absl.testing import absltest
 
 TABLE = stac.GeeType.TABLE
 TABLE_COLLECTION = stac.GeeType.TABLE_COLLECTION
@@ -74,6 +76,67 @@ class ValidEoExtensionTest(test_utils.NodeTest):
         'stac_extensions': [EO_URL], 'summaries': {
             'BAI': {'minimum': 3, 'maximum': 3, 'gee:estimated_range': True},
             'eo:bands': MINIMUM_BANDS}})
+
+
+class Utf8UnitsEoExtensionTest(parameterized.TestCase, test_utils.NodeTest):
+
+  def setUp(self):
+    super().setUp()
+    self.check = eo_extension.Check  # pyrefly: ignore[bad-assignment]
+
+  @parameterized.named_parameters(
+      dict(testcase_name='celsius', units='°C'),
+      dict(testcase_name='fahrenheit', units='°F'),
+      dict(testcase_name='micrometer', units='µm'),
+      dict(testcase_name='ug_per_m3', units='µg/m^3'),
+      dict(testcase_name='radiance_sr_um', units='W m^-2 sr^-1 µm^-1'),
+      dict(testcase_name='radiance_hyperion', units='W/m^2 SRµm'),
+      dict(testcase_name='radiance_mw', units='mW cm-2 µm-1 sr-1'),
+  )
+  def test_utf8_units_valid(self, units: str):
+    self.assert_collection({
+        'stac_extensions': [EO_URL],
+        'summaries': {
+            'eo:bands': [{
+                'description': 'abc',
+                'name': 'a_name',
+                'gee:units': units,
+                'gsd': 10,
+            }]
+        },
+    })
+
+  @parameterized.named_parameters(
+      dict(testcase_name='entity_celsius', units='&deg;C'),
+      dict(testcase_name='entity_fahrenheit', units='&deg;F'),
+      dict(testcase_name='entity_micrometer', units='&micro;m'),
+      dict(testcase_name='entity_ug_per_m3', units='&mu;g/m&sup3'),
+      dict(testcase_name='entity_mumeter', units='&mu;m'),
+      dict(
+          testcase_name='entity_radiance_sr_um',
+          units='W m^-2 sr^-1 &micro;m^-1',
+      ),
+      dict(testcase_name='entity_radiance_hyperion', units='W/m^2 SR&mu;m'),
+      dict(
+          testcase_name='entity_radiance_mw',
+          units='mW cm-2 &mu;m-1 sr-1',
+      ),
+  )
+  def test_character_code_unit_entities_rejected(self, units: str):
+    self.assert_collection(
+        {
+            'stac_extensions': [EO_URL],
+            'summaries': {
+                'eo:bands': [{
+                    'description': 'abc',
+                    'name': 'a_name',
+                    'gee:units': units,
+                    'gsd': 10,
+                }]
+            },
+        },
+        f'a_name gee:units not known: {units}',
+    )
 
 
 class ErrorEoExtensionTest(test_utils.NodeTest):

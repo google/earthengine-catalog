@@ -1,9 +1,11 @@
 """Tests for visualizations."""
 
+from absl.testing import parameterized
+
+from absl.testing import absltest
 from checker import stac
 from checker import test_utils
 from checker.node import visualizations
-from absl.testing import absltest
 
 TABLE = stac.GeeType.TABLE
 
@@ -415,6 +417,35 @@ class ErrorsVisualizationsTest(test_utils.NodeTest):
         '\'polygon_visualization\', \'table_visualization\'] - '
         'found: [\'bogus\', \'table_visualization\']',
         gee_type=TABLE)
+
+
+class Utf8VisualizationsTest(parameterized.TestCase, test_utils.NodeTest):
+
+  def setUp(self):
+    super().setUp()
+    self.check = visualizations.Check  # pyrefly: ignore[bad-assignment]
+
+  @parameterized.named_parameters(
+      dict(testcase_name='celsius', display_name='Temperature (°C)'),
+      dict(
+          testcase_name='accented_and_cubic',
+          display_name='Forêt classifiée (m³/ha)',
+      ),
+      dict(
+          testcase_name='micro_and_square',
+          display_name='Radiance (W/m²/sr/µm)',
+      ),
+  )
+  def test_valid_utf8_display_name(self, display_name: str):
+    self.assert_collection({
+        'summaries': {
+            'gee:visualizations': [{
+                'display_name': display_name,
+                'image_visualization': {},
+                'lookat': {'lat': 1, 'lon': 2, 'zoom': 3},
+            }]
+        }
+    })
 
 
 if __name__ == '__main__':

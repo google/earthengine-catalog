@@ -1,5 +1,7 @@
 """Tests for title."""
 
+from absl.testing import parameterized
+
 from absl.testing import absltest
 from checker import stac
 from checker import test_utils
@@ -137,6 +139,29 @@ class CollectionTest(test_utils.NodeTest):
     self.assert_collection(
         {TITLE: 'My old dataset v1.0 (deprecated) [deprecated]'},
         '"title" must contain "deprecated" at most once, found 2 times',
+    )
+
+
+class Utf8TitleTest(parameterized.TestCase, test_utils.NodeTest):
+
+  def setUp(self):
+    super().setUp()
+    self.check = title.Check  # pyrefly: ignore[bad-assignment]
+
+  @parameterized.named_parameters(
+      dict(testcase_name='degree_symbol', title_text='WeatherNext 3 (0.05°)'),
+      dict(
+          testcase_name='unicode_start_and_superscript',
+          title_text='École & Forêt 10–20 m²',
+      ),
+  )
+  def test_valid_utf8_title(self, title_text: str):
+    self.assert_collection({TITLE: title_text})
+
+  def test_invalid_leading_symbol(self):
+    self.assert_collection(
+        {TITLE: '°Celsius'},
+        'Collection title has invalid characters: "°Celsius"',
     )
 
 
