@@ -34,10 +34,24 @@ class ValidVisualizationsTableTest(test_utils.NodeTest):
             'table_visualization': {'color': '489734'}}]}},
         gee_type=TABLE)
 
+  def test_color_hex_with_opacity(self):
+    self.assert_collection(
+        {'summaries': {'gee:visualizations': [
+            {'table_visualization': {'color': 'FF000088'}},
+            {'table_visualization': {'color': '0000ff88'}},
+        ]}},
+        gee_type=TABLE)
+
   def test_fill_color(self):
     self.assert_collection(
         {'summaries': {'gee:visualizations': [{
             'table_visualization': {'fill_color': 'red'}}]}},
+        gee_type=TABLE)
+
+  def test_fill_color_hex_with_opacity(self):
+    self.assert_collection(
+        {'summaries': {'gee:visualizations': [{
+            'table_visualization': {'fill_color': 'FF000088'}}]}},
         gee_type=TABLE)
 
   def test_point_shape(self):
@@ -161,7 +175,22 @@ class ErrorVisualizationsTableTest(test_utils.NodeTest):
         {'summaries': {
             'eo:bands': [{'name': 'B1'}], 'gee:visualizations': [{
                 'table_visualization': {'color': 'fff'}}]}},
-        'color must be a 6 character hex or color name - found "fff"',
+        'color must be a 6 (or 8) character hex or color name - found "fff"',
+        gee_type=TABLE)
+
+  def test_color_bad_length(self):
+    self.assert_collection(
+        {'summaries': {'gee:visualizations': [{
+            'table_visualization': {'color': '1234567'}}]}},
+        'color must be a 6 (or 8) character hex or color name - found "1234567"',
+        gee_type=TABLE)
+
+  def test_color_bad_prefix(self):
+    self.assert_collection(
+        {'summaries': {'gee:visualizations': [{
+            'table_visualization': {'color': '#FF000088'}}]}},
+        'color must be a 6 (or 8) character hex or color name - '
+        'found "#FF000088"',
         gee_type=TABLE)
 
   def test_fill_color_not_str(self):

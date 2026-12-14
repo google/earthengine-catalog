@@ -125,30 +125,20 @@ class Check(stac.NodeCheck):
         yield cls.new_issue(node, f'{TABLE_VISUALIZATION} must be a dict')
         continue
 
-      if COLOR in table_visualization:
-        color = table_visualization[COLOR]
-        if not isinstance(color, str):
-          yield cls.new_issue(node, f'{COLOR} must be a str')
-        else:
-          if not re.fullmatch(r'[0-9a-f]{6}', color):
-            if color not in COLOR_NAMES:
-              yield cls.new_issue(
-                  node,
-                  f'{COLOR} must be a 6 character hex or color name - ' +
-                  f'found "{color}"')
-
-      if FILL_COLOR in table_visualization:
-        fill_color = table_visualization[FILL_COLOR]
-        if not isinstance(fill_color, str):
-          yield cls.new_issue(node, f'{FILL_COLOR} must be a str')
-        else:
-          # TODO(schwehr): Does transparency work?
-          if not re.fullmatch(r'[0-9a-fA-F]{6}([0-9a-fA-F]{2})?', fill_color):
-            if fill_color not in COLOR_NAMES:
-              yield cls.new_issue(
-                  node, f'{FILL_COLOR} ' +
-                  'must be a 6 (or 8) character hex or color name - ' +
-                  f'found "{fill_color}"')
+      for field in (COLOR, FILL_COLOR):
+        if field in table_visualization:
+          value = table_visualization[field]
+          if not isinstance(value, str):
+            yield cls.new_issue(node, f'{field} must be a str')
+          elif (
+              not re.fullmatch(r'[0-9a-fA-F]{6}([0-9a-fA-F]{2})?', value)
+              and value not in COLOR_NAMES
+          ):
+            yield cls.new_issue(
+                node,
+                f'{field} must be a 6 (or 8) character hex or color name - '
+                f'found "{value}"',
+            )
 
       if POINT_SIZE in table_visualization:
         point_size = table_visualization[POINT_SIZE]
