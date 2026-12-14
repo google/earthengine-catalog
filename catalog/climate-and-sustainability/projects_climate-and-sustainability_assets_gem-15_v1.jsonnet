@@ -30,9 +30,9 @@ local license = spdx.cc_by_4_0;
     Google's Near-Global Elevation Models at 15m (GEM-15) is an experimental
     (under review) near-global elevation dataset at 15m grid spacing derived
     from sub-meter optical stereo satellite imagery. The dataset is built from
-    optical stereo imagery acquired through 2024 (primarily 2022&ndash;2024
-    30cm Pl&eacute;iades Neo imagery, supplemented by WorldView-2/3/4,
-    GeoEye-1, Pl&eacute;iades 1A/1B, and 1.5m SPOT stereo imagery), aggregating
+    optical stereo imagery acquired through 2024 (primarily 2022–2024
+    30cm Pléiades Neo imagery, supplemented by WorldView-2/3/4,
+    GeoEye-1, Pléiades 1A/1B, and 1.5m SPOT stereo imagery), aggregating
     native 0.5m DSM reconstructions and 1.0m DTM predictions to 15m resolution.
 
     Alongside the primary 15m Digital Surface Model (`dsm`), GEM-15 includes
@@ -72,17 +72,17 @@ local license = spdx.cc_by_4_0;
     **Limitations:**
 
     * **Multi-temporal imagery:** Tiles are constructed from multi-view imagery
-      across three sensor tiers: 63.2% of mapped tiles use 2022&ndash;2024 30cm
-      Pl&eacute;iades Neo imagery, 24.4% use other sub-meter sensors
-      (WorldView-2/3/4, GeoEye-1, Pl&eacute;iades 1A/1B), and 12.4% use 1.5m
+      across three sensor tiers: 63.2% of mapped tiles use 2022–2024 30cm
+      Pléiades Neo imagery, 24.4% use other sub-meter sensors
+      (WorldView-2/3/4, GeoEye-1, Pléiades 1A/1B), and 12.4% use 1.5m
       SPOT imagery. Temporal transitions can appear along acquisition
       boundaries.
-    * **Coverage exclusions:** Coverage spans latitudes 60&deg;S to 84&deg;N and
+    * **Coverage exclusions:** Coverage spans latitudes 60°S to 84°N and
       excludes Russia, China, Mongolia, Greenland, and Antarctica. India data is
       offset (with the offsets tapering off outside India's border over tens of
       kilometers) to comply with India Geospatial regulations.
     * **Water masking and voids:** Water bodies (plus a 9m buffer), snow/ice,
-      salt pans, and other low-texture surfaces (~1&ndash;3% of cells), and
+      salt pans, and other low-texture surfaces (~1–3% of cells), and
       pixels differing by more than 50m from Copernicus GLO-30 are masked as
       no-data.
     * **Dense forest canopy:** Because the elevations are derived from optical

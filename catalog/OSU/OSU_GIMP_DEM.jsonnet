@@ -28,7 +28,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     This Digital Elevation Model (DEM) is constructed from a combination
     of ASTER and SPOT-5 DEM's for the ice sheet periphery and margin
     (i.e. below the equilbrium line elevation) south of
-    approximately 82.5&deg;N and AVHRR photoclinometry in the ice sheet
+    approximately 82.5°N and AVHRR photoclinometry in the ice sheet
     interior and far north (Scambos and Haran, 2002).
 
     SPOT-5 DEM's were produced and distributed as part of the Spot5
@@ -43,7 +43,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     to average ICESat elevations for the 2003-2009 time period, and
     therefore the DEM has a nominal date of 2007, although care must
     be taken when using the DEM in areas of rapid change, such as
-    major outlet glaciers south of 70&deg;0N.
+    major outlet glaciers south of 70°0N.
     *   The DEM has a resolution of 30 m, although the \"true\" resolution of the
     DEM will vary from 40 m in areas of SPOT-5 coverage
     (see Korona et al. 2009) to 500 m in areas of photoclinometry.

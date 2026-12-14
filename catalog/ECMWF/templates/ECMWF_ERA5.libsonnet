@@ -949,7 +949,7 @@ local units = import 'units.libsonnet';
         electromagnetic spectrum emitted by the Sun that has
         wavelengths shorter than visible light. In the ECMWF
         Integrated Forecasting system (IFS) it is defined as
-        radiation with a wavelength of 0.20-0.44 &micro;m (microns, 1
+        radiation with a wavelength of 0.20-0.44 µm (microns, 1
         millionth of a metre). Small amounts of UV are essential for
         living organisms, but overexposure may result in cell
         damage; in humans this includes acute and chronic health
@@ -1348,7 +1348,7 @@ local units = import 'units.libsonnet';
         electromagnetic spectrum emitted by the Sun that has
         wavelengths shorter than visible light. In the ECMWF
         Integrated Forecasting system (IFS) it is defined as
-        radiation with a wavelength of 0.20-0.44 &micro;m (microns, 1
+        radiation with a wavelength of 0.20-0.44 µm (microns, 1
         millionth of a metre). Small amounts of UV are essential for
         living organisms, but overexposure may result in cell
         damage; in humans this includes acute and chronic health
@@ -1409,12 +1409,12 @@ local units = import 'units.libsonnet';
       description: |||
         Albedo is a measure of the reflectivity of the Earth's
         surface. This parameter is the fraction of diffuse solar
-        (shortwave) radiation with wavelengths between 0.7 and 4 &micro;m
+        (shortwave) radiation with wavelengths between 0.7 and 4 µm
         (microns, 1 millionth of a metre) reflected by the Earth's
         surface (for snow-free land surfaces only). Values of this
         parameter vary between 0 and 1. In the ECMWF Integrated
         Forecasting System (IFS) albedo is dealt with separately for
-        solar radiation with wavelengths greater/less than 0.7&micro;m and
+        solar radiation with wavelengths greater/less than 0.7µm and
         for direct and diffuse solar radiation (giving 4 components
         to albedo). Solar radiation at the surface can be direct or
         diffuse. Solar radiation can be scattered in all directions
@@ -1433,12 +1433,12 @@ local units = import 'units.libsonnet';
       description: |||
         Albedo is a measure of the reflectivity of the Earth's
         surface. This parameter is the fraction of direct solar
-        (shortwave) radiation with wavelengths between 0.7 and 4 &micro;m
+        (shortwave) radiation with wavelengths between 0.7 and 4 µm
         (microns, 1 millionth of a metre) reflected by the Earth's
         surface (for snow-free land surfaces only). Values of this
         parameter vary between 0 and 1. In the ECMWF Integrated
         Forecasting System (IFS) albedo is dealt with separately for
-        solar radiation with wavelengths greater/less than 0.7&micro;m and
+        solar radiation with wavelengths greater/less than 0.7µm and
         for direct and diffuse solar radiation (giving 4 components
         to albedo). Solar radiation at the surface can be direct or
         diffuse. Solar radiation can be scattered in all directions
@@ -1880,11 +1880,11 @@ local units = import 'units.libsonnet';
         Albedo is a measure of the reflectivity of the Earth's
         surface. This parameter is the fraction of diffuse solar
         (shortwave) radiation with wavelengths between 0.3 and 0.7
-        &micro;m (microns, 1 millionth of a metre) reflected by the
+        µm (microns, 1 millionth of a metre) reflected by the
         Earth's surface (for snow-free land surfaces only). In the
         ECMWF Integrated Forecasting System (IFS) albedo is dealt
         with separately for solar radiation with wavelengths
-        greater/less than 0.7&micro;m and for direct and diffuse solar
+        greater/less than 0.7µm and for direct and diffuse solar
         radiation (giving 4 components to albedo). Solar radiation
         at the surface can be direct or diffuse. Solar radiation can
         be scattered in all directions by particles in the
@@ -1904,11 +1904,11 @@ local units = import 'units.libsonnet';
         Albedo is a measure of the reflectivity of the Earth's
         surface. This parameter is the fraction of direct solar
         (shortwave) radiation with wavelengths between 0.3 and 0.7
-        &micro;m (microns, 1 millionth of a metre) reflected by the
+        µm (microns, 1 millionth of a metre) reflected by the
         Earth's surface (for snow-free land surfaces only). In the
         ECMWF Integrated Forecasting System (IFS) albedo is dealt
         with separately for solar radiation with wavelengths
-        greater/less than 0.7&micro;m and for direct and diffuse solar
+        greater/less than 0.7µm and for direct and diffuse solar
         radiation (giving 4 components to albedo). Solar radiation
         at the surface can be direct or diffuse. Solar radiation can
         be scattered in all directions by particles in the
@@ -5380,7 +5380,7 @@ local units = import 'units.libsonnet';
         one warm layer is encountered, then the zero degree level
         corresponds to the top of the second atmospheric layer. This
         parameter is set to zero when the temperature in the whole
-        atmosphere is below 0&deg;C.
+        atmosphere is below 0°C.
       |||,
     },
     {

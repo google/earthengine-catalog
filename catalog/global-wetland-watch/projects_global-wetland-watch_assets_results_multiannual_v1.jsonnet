@@ -29,9 +29,9 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     window.
 
     Each image covers one window, identified by the `period` image property
-    (e.g. `'2023-2025'`). The 3-year windows are 2017&ndash;2019,
-    2020&ndash;2022 and 2023&ndash;2025; the 5-year windows are
-    2017&ndash;2021, 2019&ndash;2023 and 2021&ndash;2025. Filter on `period`
+    (e.g. `'2023-2025'`). The 3-year windows are 2017–2019,
+    2020–2022 and 2023–2025; the 5-year windows are
+    2017–2021, 2019–2023 and 2021–2025. Filter on `period`
     before mosaicking so that overlapping windows are not mixed.
 
     Full methods are described in
@@ -42,7 +42,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     Foundations Satellite Embedding
     [dataset](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_SATELLITE_EMBEDDING_V1_ANNUAL)
     is produced by Google and Google DeepMind."); modified Copernicus Sentinel
-    data (2017&ndash;2025); the Copernicus DEM GLO-30 water body mask
+    data (2017–2025); the Copernicus DEM GLO-30 water body mask
     (produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus
     Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European
     Union and ESA; all rights reserved); CORINE Land Cover 2018 (contains
@@ -70,7 +70,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     * **Accuracy:** Accuracy varies by wetland type.
     * **Change detection:** Differences between periods should not be
       equated with wetland loss, and the periods compared should be chosen
-      with care. Only the 2021&ndash;2025 5-year product has been validated,
+      with care. Only the 2021–2025 5-year product has been validated,
       and errors in each map can exceed real change, so change estimates need
       their own validation.
     * **Coastal classes:** Coastal classes depend partly on 3-year high- and

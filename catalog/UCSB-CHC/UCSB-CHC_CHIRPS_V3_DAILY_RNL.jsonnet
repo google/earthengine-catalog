@@ -27,9 +27,9 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   description: |||
     The Climate Hazards Center Infrared Precipitation with Stations (CHIRPS v3)
     is a 40+ year, high-resolution quasi-global rainfall dataset. It spans
-    60&deg;N to 60&deg;S and covers all longitudes, providing data from 1981 to
+    60°N to 60°S and covers all longitudes, providing data from 1981 to
     near-present. CHIRPS v3 combines satellite-based thermal infrared rainfall
-    estimates with in-situ station observations to produce a 0.05&deg; gridded
+    estimates with in-situ station observations to produce a 0.05° gridded
     rainfall time series over land. This is version 3.0 of the dataset, for more
     information see [the CHC page](https://www.chc.ucsb.edu/data/chirps3).
 

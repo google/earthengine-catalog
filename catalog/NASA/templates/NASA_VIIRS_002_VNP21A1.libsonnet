@@ -125,7 +125,7 @@ local units = import 'units.libsonnet';
               bit_count: 2,
               values: [
                 {
-                  description: '&ge;3 (Warm, humid air; or cold land)',
+                  description: '≥3 (Warm, humid air; or cold land)',
                   value: 0,
                 },
                 {

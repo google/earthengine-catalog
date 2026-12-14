@@ -10,7 +10,7 @@ local units = import 'units.libsonnet';
         name: 'Optical_Depth_047',
         description: |||
           Aerosol optical depth over land retrieved in the MODIS Blue band (0.47
-          &mu;m). AOD is not received at high altitude (greater than 4.2 km)
+          µm). AOD is not received at high altitude (greater than 4.2 km)
           except when smoke or dust is detected; rather, we report a static
           value of 0.02 used for atmospheric correction.
         |||,
@@ -22,7 +22,7 @@ local units = import 'units.libsonnet';
         name: 'Optical_Depth_055',
         description: |||
           Aerosol optical depth over land retrieved in the MODIS Green band
-          (0.55 &mu;m).
+          (0.55 µm).
         |||,
         gsd: 1000.0,
         'gee:scale': 0.001,
@@ -45,7 +45,7 @@ local units = import 'units.libsonnet';
         name: 'Column_WV',
         description: |||
           Column water vapor over land, retrieved from MODIS near-IR bands at
-          0.94 &mu;m. When reported for cloudy pixels, it represents water vapor
+          0.94 µm. When reported for cloudy pixels, it represents water vapor
           above the cloud.
         |||,
         'gee:units': units.centimeter,
@@ -223,7 +223,7 @@ local units = import 'units.libsonnet';
                 },
                 {
                   value: 1,
-                  description: 'Glint (glint angle < 40&deg;)',
+                  description: 'Glint (glint angle < 40°)',
                 },
               ],
             },

@@ -35,7 +35,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     The VNP43IA2 product provides information regarding band quality and days
     of valid observation within a 16-day period for the VIIRS imagery bands.
     The VNP43 data products are designed to promote the continuity of
-    NASA&apos;s Moderate Resolution Imaging Spectroradiometer (MODIS)
+    NASA's Moderate Resolution Imaging Spectroradiometer (MODIS)
     BRDF/Albedo data product suite.
 
     Documentation:
@@ -98,11 +98,11 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           },
           {
             value: 2,
-            description: 'Magnitude inversion (numobs &ge; 7)',
+            description: 'Magnitude inversion (numobs ≥ 7)',
           },
           {
             value: 3,
-            description: 'Magnitude inversion (numobs &ge; 2 &amp; 7)',
+            description: 'Magnitude inversion (numobs ≥ 2 & 7)',
           },
         ],
       }

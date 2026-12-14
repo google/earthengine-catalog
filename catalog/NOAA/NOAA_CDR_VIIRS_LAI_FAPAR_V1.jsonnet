@@ -32,7 +32,7 @@ local license = spdx.proprietary;
     applications. LAI tracks the one-sided green leaf area per unit of ground
     surface area, while FAPAR quantifies the solar radiation absorbed by plants
     within the photosynthetically active radiation (PAR) spectral region.
-    The LAI/FAPAR CDR generates a daily product on a .05&deg; by .05&deg; grid.
+    The LAI/FAPAR CDR generates a daily product on a .05° by .05° grid.
     The data is generated from the Visible Infrared Imaging Radiometer Suite
     (VIIRS) sensors from 2014 onward.
 

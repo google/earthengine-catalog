@@ -382,7 +382,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         Chan, S., R. Bindlish, P. O'Neill, T. Jackson, E. Njoku, S. Dunbar,
         J. Chaubell, J. Piepmeier, S. Yueh, D. Entekhabi, A. Colliander,
         F. Chen, M. Cosh, T. Caldwell, J. Walker, A. Berg, H. McNairn,
-        M. Thibeault, J. Mart&iacute;nez-Fern&aacute;ndez, F. Uldall,
+        M. Thibeault, J. Martínez-Fernández, F. Uldall,
         M. Seyfried, D. Bosch, P. Starks, C. Holifield Collins, J. Prueger,
         R. van der Velde, J. Asanuma, M. Palecki, E. Small, M. Zreda, J. Calvet,
         W. Crow, and Y. Kerr. 2018.  "Development and assessment of the SMAP

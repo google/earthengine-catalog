@@ -29,9 +29,9 @@ local license = spdx.cc_by_4_0;
     Google's Near-Global Elevation Models at 15m (GEM-15) is an experimental
     (under review) near-global elevation dataset at 15m grid spacing derived
     from sub-meter optical stereo satellite imagery. The dataset is built from
-    optical stereo imagery acquired through 2024 (primarily 2022&ndash;2024
-    30cm Pl&eacute;iades Neo imagery, supplemented by WorldView-2/3/4,
-    GeoEye-1, Pl&eacute;iades 1A/1B, and 1.5m SPOT stereo imagery), aggregating
+    optical stereo imagery acquired through 2024 (primarily 2022–2024
+    30cm Pléiades Neo imagery, supplemented by WorldView-2/3/4,
+    GeoEye-1, Pléiades 1A/1B, and 1.5m SPOT stereo imagery), aggregating
     native 0.5m DSM reconstructions and bare-earth DTM predictions to 15m
     resolution.
 
@@ -43,9 +43,9 @@ local license = spdx.cc_by_4_0;
     **Key Changes in v1.1 (from v1.0):**
 
     * **Multi-sensor 15m DTM model:** Uses Sentinel-1 C-band and NISAR L-band
-      SAR data (2025&ndash;2026 backscatter and incidence angles) along with
-      GEDI L2A spaceborne LiDAR (2019&ndash;2025, covering ~51.6&deg;S to
-      51.6&deg;N), RGB imagery, and GEM-15 v1 elevations as inputs to an ML
+      SAR data (2025–2026 backscatter and incidence angles) along with
+      GEDI L2A spaceborne LiDAR (2019–2025, covering ~51.6°S to
+      51.6°N), RGB imagery, and GEM-15 v1 elevations as inputs to an ML
       model predicting the bare-earth `dtm` layer. This reduces striping
       artifacts across dense forests and residual building footprints.
     * **Updated DSM layers:** Recomputes the `dsm` and DSM percentile bands
@@ -111,15 +111,15 @@ local license = spdx.cc_by_4_0;
     **Limitations:**
 
     * **Multi-temporal imagery:** Tiles are constructed from multi-view imagery
-      across three sensor tiers: 63.2% of mapped tiles use 2022&ndash;2024 30cm
-      Pl&eacute;iades Neo imagery, 24.4% use other sub-meter sensors
-      (WorldView-2/3/4, GeoEye-1, Pl&eacute;iades 1A/1B), and 12.4% use 1.5m
+      across three sensor tiers: 63.2% of mapped tiles use 2022–2024 30cm
+      Pléiades Neo imagery, 24.4% use other sub-meter sensors
+      (WorldView-2/3/4, GeoEye-1, Pléiades 1A/1B), and 12.4% use 1.5m
       SPOT imagery. Temporal transitions can appear along acquisition
       boundaries.
-    * **Coverage exclusions:** Coverage spans latitudes 60&deg;S to 84&deg;N and
+    * **Coverage exclusions:** Coverage spans latitudes 60°S to 84°N and
       excludes Russia, China, Mongolia, Greenland, and Antarctica.
     * **Water masking and voids:** Water bodies (plus a 9m buffer), snow/ice,
-      salt pans, and other low-texture surfaces (~1&ndash;3% of cells) are
+      salt pans, and other low-texture surfaces (~1–3% of cells) are
       masked as no-data. A 50m maximum-difference filter against Copernicus
       GLO-30 is also applied during initial native DSM aggregation (final 15m
       pixels can still differ by more than 50m from GLO-30 in steep terrain or

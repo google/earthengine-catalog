@@ -116,7 +116,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     {
       citation: |||
         Bourgoin, C., Verhegghen, A., Carboni, S., Ameztoy, I.,
-        Degr&egrave;ve, L., Fritz, S., Herold, M., Tsendbazar, N., Lesiv, M.,
+        Degrève, L., Fritz, S., Herold, M., Tsendbazar, N., Lesiv, M.,
         Achard, F., and Colditz, R.: GFC2020: A Global Map of Forest Land Use
         for year 2020 to Support the EU Deforestation Regulation, Earth
         Syst. Sci. Data Discuss.
@@ -136,9 +136,9 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     },
     {
       citation: |||
-        Bourgoin, C., Verhegghen, A., Carboni, S., Degr&egrave;ve, L.,
+        Bourgoin, C., Verhegghen, A., Carboni, S., Degrève, L.,
         Ameztoy Aramendi, I. et al., Global forest maps for the year 2020 to
-        support the EU regulation on deforestation-free supply chains &ndash;
+        support the EU regulation on deforestation-free supply chains –
         Improved map of global forest cover (GFC2020) and preliminary map of
         global forest types (GFT2020), Publications Office of the European
         Union, 2025,
@@ -147,7 +147,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     },
     {
       citation: |||
-        Bourgoin, C., Ameztoy, I., Verhegghen, A., Descl&eacute;e, B.,
+        Bourgoin, C., Ameztoy, I., Verhegghen, A., Desclée, B.,
         Carboni, S. et al., Mapping global forest cover of the year 2020 to
         support the EU regulation on deforestation-free supply chains,
         Publications Office of the European Union, 2024,
@@ -157,8 +157,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     {
       citation: |||
         Colditz, R. R., Verhegghen, A., Carboni, S., Bourgoin, C.,
-        D&uuml;rauer, M. et al., Accuracy assessment of the global forest cover
-        map for the year 2020 &ndash; Assessment protocol and analysis,
+        Dürauer, M. et al., Accuracy assessment of the global forest cover
+        map for the year 2020 – Assessment protocol and analysis,
         Publications Office of the European Union, 2025,
         [https://data.europa.eu/doi/10.2760/7632707](https://data.europa.eu/doi/10.2760/7632707).
       |||,
