@@ -1,10 +1,13 @@
-Produced by the Land &#38; Carbon Lab’s Global Pasture Watch initiative, this dataset provides **median vegetation 
-height** values (50th percentile) globally at 30-m spatial resolution from 2000 onwards. The dataset is based on 
-**ICESat-2 ATL08** median height of vegetation returns and is modeled via machine learning (ensemble Gradient Boosted Trees) 
-using the [**GLAD Landsat ARD** (collection-2)](https://glad.umd.edu/ard/home) 
-aggregated every two months (see [Consoli et al., 2024](https://peerj.com/articles/18585/)) and combined with 
-additional covariates, including **terrain elevation** ([GEDTM30](https://doi.org/10.7717/peerj.19673)),
-**geometric mean temperature**, and **MODIS long-term temperature** and **water vapor**.
+Produced by the Land & Carbon Lab’s Global Pasture Watch initiative, this
+dataset provides **median vegetation height** values (50th percentile) globally
+at 30-m spatial resolution from 2000 onwards. The dataset is based on
+**ICESat-2 ATL08** median height of vegetation returns and is modeled via
+machine learning (ensemble Gradient Boosted Trees) using the
+[**GLAD Landsat ARD** (collection-2)](https://glad.umd.edu/ard/home) aggregated
+every two months (see [Consoli et al., 2024](https://peerj.com/articles/18585/))
+and combined with additional covariates, including **terrain elevation**
+([GEDTM30](https://doi.org/10.7717/peerj.19673)), **geometric mean
+temperature**, and **MODIS long-term temperature** and **water vapor**.
 
 Originally designed to support the monitoring of **open ecosystems** (grasslands, open shrublands, savannas, tundra), the 
 dataset offers wall-to-wall coverage of all terrestrial ecosystems. Thus, median height values of forest ecosystems 
