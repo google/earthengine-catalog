@@ -24,8 +24,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   version: '2010',
   'gee:type': ee_const.gee_type.table,
   description: |||
-    The United States Census Bureau regularly releases
-    a geodatabase named TIGER. This table contains the 2010 census
+    This table contains the 2010 census
     Demographic Profile 1 values aggregated by census tract. Tract
     areas vary tremendously, but in urban areas are roughly equivalent
     to a neighborhood. There are about 74,000 polygon features covering

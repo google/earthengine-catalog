@@ -1,4 +1,7 @@
 local id = 'TIGER/2020/TRACT';
+local versions = import 'versions.libsonnet';
+local version_table = import 'TIGER_TRACT_versions.libsonnet';
+
 local subdir = 'TIGER';
 
 local ee_const = import 'earthengine_const.libsonnet';
@@ -7,6 +10,9 @@ local spdx = import 'spdx.libsonnet';
 local units = import 'units.libsonnet';
 
 local license = spdx.proprietary;
+
+local version_config = versions(subdir, version_table, id);
+local version = version_config.version;
 
 local basename = std.strReplace(id, '/', '_');
 local base_filename = basename + '.json';
@@ -20,12 +26,12 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     ee_const.ext_ver,
   ],
   id: id,
-  title: 'TIGER: US Census Tracts',
-  version: '2020',
+  title: 'TIGER: US Census Tracts 2020 [deprecated]',
+  'gee:status': 'deprecated',
+  version: version,
   'gee:type': ee_const.gee_type.table,
   description: |||
-    The United States Census Bureau regularly releases
-    a geodatabase named TIGER. This dataset contains the 2020 census
+    This dataset contains the 2020 census
     tracts. Tract areas vary tremendously, but in urban areas are roughly
     equivalent to a neighborhood. There are just over
     85000 polygon features covering the United States, the District
@@ -38,7 +44,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   license: license.id,
   links: ee.standardLinks(subdir, id) + [
     ee.link.example(id, subdir, basename + '_FeatureView'),
-  ],
+  ] + version_config.version_links,
   'gee:categories': ['infrastructure-boundaries'],
   keywords: [
     'census',
@@ -86,12 +92,12 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       {
         name: 'INTPTLAT',
         description: 'Internal Point Latitude',
-        type: ee_const.var_type.double,
+        type: ee_const.var_type.string,
       },
       {
         name: 'INTPTLON',
         description: 'Internal Point Longitude',
-        type: ee_const.var_type.double,
+        type: ee_const.var_type.string,
       },
       {
         name: 'MTFCC',
