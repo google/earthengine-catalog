@@ -14,7 +14,7 @@ POINT_SHAPE_MESSAGE = (
     '\'hexagon\', \'hexagram\', \'pentagon\', \'pentagram\', \'plus\', '
     '\'square\', \'star5\', \'star6\', \'triangle\', \'triangle_down\', '
     '\'triangle_left\', \'triangle_right\', \'triangle_up\'] '
-    'or a character in "dhopsv+^<>"')
+    'or a character in "dhopsvx+^<>"')
 
 
 class ValidVisualizationsTableTest(test_utils.NodeTest):
@@ -58,6 +58,12 @@ class ValidVisualizationsTableTest(test_utils.NodeTest):
     self.assert_collection(
         {'summaries': {'gee:visualizations': [{
             'table_visualization': {'point_shape': 'triangle_left'}}]}},
+        gee_type=TABLE)
+
+  def test_point_shape_matlab_x(self):
+    self.assert_collection(
+        {'summaries': {'gee:visualizations': [{
+            'table_visualization': {'point_shape': 'x'}}]}},
         gee_type=TABLE)
 
   def test_point_size(self):
@@ -247,6 +253,14 @@ class ErrorVisualizationsTableTest(test_utils.NodeTest):
         {'summaries': {
             'eo:bands': [{'name': 'B1'}], 'gee:visualizations': [{
                 'table_visualization': {'point_shape': '`'}}]}},
+        POINT_SHAPE_MESSAGE,
+        gee_type=TABLE)
+
+  def test_point_shape_multiple_chars(self):
+    self.assert_collection(
+        {'summaries': {
+            'eo:bands': [{'name': 'B1'}], 'gee:visualizations': [{
+                'table_visualization': {'point_shape': 'xx'}}]}},
         POINT_SHAPE_MESSAGE,
         gee_type=TABLE)
 

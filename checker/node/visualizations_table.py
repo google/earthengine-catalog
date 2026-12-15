@@ -155,11 +155,11 @@ class Check(stac.NodeCheck):
         if not isinstance(point_shape, str):
           yield cls.new_issue(node, f'{POINT_SHAPE} must be a str')
         elif (point_shape not in SHAPES and
-              not re.fullmatch(r'[dhopsv+^<>]', point_shape)):
+              not re.fullmatch(r'[dhopsvx+^<>]', point_shape)):
           yield cls.new_issue(
               node,
               f'{POINT_SHAPE} must be one of {sorted(SHAPES)} or ' +
-              'a character in "dhopsv+^<>"'
+              'a character in "dhopsvx+^<>"'
           )
 
       if WIDTH in table_visualization:
