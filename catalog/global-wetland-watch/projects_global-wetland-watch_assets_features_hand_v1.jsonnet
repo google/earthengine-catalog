@@ -36,8 +36,8 @@ local hand_band(threshold, label, scale) = {
     a version of the Copernicus GLO-30 digital elevation model (DEM)
     ([European Space Agency, 2022](https://doi.org/10.5270/ESA-c5d3d65)) with
     forests and buildings removed. Where FABDEM is not available, the
-    Copernicus GLO-30 DEM is used directly north of 80°N and around the
-    antimeridian between 55°N and 75°N (produced using Copernicus
+    Copernicus GLO-30 DEM is used directly north of 80&deg;N and around the
+    antimeridian between 55&deg;N and 75&deg;N (produced using Copernicus
     WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH
     2014-2018 provided under COPERNICUS by the European Union and ESA; all
     rights reserved), and the SRTM DEM (1 arc-second) is used in Armenia and

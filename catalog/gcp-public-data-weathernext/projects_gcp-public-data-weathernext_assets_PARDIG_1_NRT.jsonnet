@@ -39,7 +39,7 @@ local license = spdx.cc_by_4_0;
     [SatWeave](https://developers.google.com/weathernext/guides/satweave), a
     global mosaic of geostationary satellite observations, as its inputs.
     PARDIG precipitation estimates are provided at a 15 minute cadence and
-    0.1° spatial resolution.
+    0.1&deg; spatial resolution.
 
     This image collection provides a historical archive of PARDIG-NRT
     (Near-Real-Time). Live operational near-real-time updates and the full
@@ -162,7 +162,7 @@ local license = spdx.cc_by_4_0;
   },
   'sci:citation': |||
     If you disclose findings arising from PARDIG, you must cite
-    "© 2026 Google LLC's machine learning models used to create the
+    "&copy; 2026 Google LLC's machine learning models used to create the
     experimental data made available at
     [https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_PARDIG_1_NRT](https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_PARDIG_1_NRT)
     under CC BY 4.0 licence terms. This data is intended for experimental

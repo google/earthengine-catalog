@@ -23,10 +23,10 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   description: |||
     The Global Land Survey (GLS) 1975 is a
     global collection of imagery from the Landsat Multispectral Scanner
-    (MSS).  Most scenes were acquired by Landsat 1–3 during the
-    years from 1972–1983.  A few gaps in the Landsat 1–3 data
-    have been filled with scenes acquired by Landsat 4–5 during the
-    years 1982–1987.
+    (MSS).  Most scenes were acquired by Landsat 1&ndash;3 during the
+    years from 1972&ndash;1983.  A few gaps in the Landsat 1&ndash;3 data
+    have been filled with scenes acquired by Landsat 4&ndash;5 during the
+    years 1982&ndash;1987.
 
     These data contain 4 spectral bands:
     Green, Red, an NIR band, and a SWIR band.  In the typical false-color
@@ -56,25 +56,25 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         name: '10',
         description: 'Green',
         center_wavelength: 0.55,
-        'gee:wavelength': '0.50 - 0.60 µm',
+        'gee:wavelength': '0.50 - 0.60 &mu;m',
       },
       {
         name: '20',
         description: 'Red',
         center_wavelength: 0.65,
-        'gee:wavelength': '600-700 µm',
+        'gee:wavelength': '600-700 &mu;m',
       },
       {
         name: '30',
         description: 'Near infrared',
         center_wavelength: 0.75,
-        'gee:wavelength': '0.70-0.80 µm',
+        'gee:wavelength': '0.70-0.80 &mu;m',
       },
       {
         name: '40',
         description: 'Short-wavelength infrared',
         center_wavelength: 0.95,
-        'gee:wavelength': '0.80-1.10 µm',
+        'gee:wavelength': '0.80-1.10 &mu;m',
       },
     ],
     'gee:visualizations': [

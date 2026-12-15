@@ -86,7 +86,7 @@ local license = spdx.proprietary {
         description: |||
           Height above sea level. Signed 16 bits (Little endian) raster data.
           Elevation (in meter) converted from the ellipsoidal height based on ITRF97
-          and GRS80, using EGM96†1 geoid model.
+          and GRS80, using EGM96&#8224;1 geoid model.
         |||,
       },
       {

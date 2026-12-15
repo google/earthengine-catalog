@@ -40,7 +40,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     digital elevation model. The DN values can be converted to sigma naught
     values in decibel unit (dB) using the following equation:
 
-    * σ<sub>0</sub> = 10*log<sub>10</sub>(DN<sup>2</sup>) - 83.0 dB
+    * &sigma;<sub>0</sub> = 10*log<sub>10</sub>(DN<sup>2</sup>) - 83.0 dB
 
   ||| + date_table,
   license: license.id,

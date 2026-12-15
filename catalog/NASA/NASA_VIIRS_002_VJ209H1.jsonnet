@@ -100,19 +100,19 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         name: 'SurfReflect_I1',
         description: '500m surface reflectance band I1',
         center_wavelength: 0.64,
-        'gee:wavelength': '0.600 - 0.680µm',
+        'gee:wavelength': '0.600 - 0.680&micro;m',
       },
       {
         name: 'SurfReflect_I2',
         description: '500m surface reflectance band I2',
         center_wavelength: 0.865,
-        'gee:wavelength': '0.850 - 0.880µm',
+        'gee:wavelength': '0.850 - 0.880&micro;m',
       },
       {
         name: 'SurfReflect_I3',
         description: '500m surface reflectance band I3',
         center_wavelength: 1.61,
-        'gee:wavelength': '1.580 - 1.640µm',
+        'gee:wavelength': '1.580 - 1.640&micro;m',
       },
       {
         name: 'SurfReflect_QC_500m',

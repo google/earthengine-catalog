@@ -33,7 +33,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     Penman-Monteith-Leuning Evapotranspiration V2 (PML_V2) products include
     evapotranspiration (ET), its three components, and
     gross primary production (GPP) at 500m and 8-day resolution during 2000-2023
-    and with spatial range from -60°S to 90°N. The major advantages of the
+    and with spatial range from -60&deg;S to 90&deg;N. The major advantages of the
     PML_V2 products are:
 
       1. Coupled estimates of transpiration and GPP via canopy

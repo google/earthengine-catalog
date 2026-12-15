@@ -200,7 +200,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     {
       citation: |||
         Sun, K., Zhu, L., Cady-Pereira, K., Chan Miller, C., Chance, K.,
-        Clarisse, L., Coheur, P.-F., González Abad, G., Huang, G., Liu,
+        Clarisse, L., Coheur, P.-F., Gonz&aacute;lez Abad, G., Huang, G., Liu,
         X., Van Damme, M., Yang, K., and Zondlo, M. 2018. A physics-based
         approach to oversample multi-satellite, multispecies observations to a
         common grid, Atmos. Meas. Tech., 11, 6679-6701.

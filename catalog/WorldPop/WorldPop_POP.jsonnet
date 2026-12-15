@@ -37,7 +37,7 @@ local license = spdx.cc_by_4_0;
     along with open access publications, are provided on the [WorldPop
     website](https://www.worldpop.org/). In brief, recent census-based
     population counts matched to their associated administrative units are
-    disaggregated to ≈100x100m grid cells through machine learning
+    disaggregated to &asymp;100x100m grid cells through machine learning
     approaches that exploit the relationships between population densities and a
     range of geospatial covariate layers. The datasets depict estimated number
     of people residing in each grid cell in 2010, 2015, and other years.

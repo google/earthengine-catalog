@@ -348,7 +348,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   },
   'sci:doi': '10.5067/VIIRS/VJ146A2.002',
   'sci:citation': |||
-    Román, M.O., Wang, Z., Sun, Q., Kalb, V., Miller, S.D., Molthan, A.,
+    Rom&aacute;n, M.O., Wang, Z., Sun, Q., Kalb, V., Miller, S.D., Molthan, A.,
     Schultz, L., Bell, J., Stokes, E.C., Pandey, B. and Seto, K.C., et al.
     (2018). NASA's Black Marble nighttime lights product suite.
     Remote Sensing of Environment 210, 113-143.

@@ -522,7 +522,7 @@ local license = spdx.proprietary;
     {
       citation: |||
         Buchhorn, M., Smets, B., Bertels, L., Roo, B. D., Lesiv, M., Tsendbazar,
-        N.-E., Herold, M., & Fritz, S. (2020). <i>Copernicus Global Land
+        N.-E., Herold, M., &amp; Fritz, S. (2020). <i>Copernicus Global Land
         Service: Land Cover 100m: collection 3: epoch 2017: Globe</i> (Version
         V3.0.1) [Data set]. Zenodo.
       |||,
@@ -531,7 +531,7 @@ local license = spdx.proprietary;
     {
       citation: |||
         Buchhorn, M., Smets, B., Bertels, L., Roo, B. D., Lesiv, M., Tsendbazar,
-        N.-E., Herold, M., & Fritz, S. (2020). <i>Copernicus Global Land
+        N.-E., Herold, M., &amp; Fritz, S. (2020). <i>Copernicus Global Land
         Service: Land Cover 100m: collection 3: epoch 2018: Globe</i> (Version
         V3.0.1) [Data set]. Zenodo.
       |||,
@@ -540,7 +540,7 @@ local license = spdx.proprietary;
     {
       citation: |||
         Buchhorn, M., Smets, B., Bertels, L., Roo, B. D., Lesiv, M., Tsendbazar,
-        N.-E., Herold, M., & Fritz, S. (2020). <i>Copernicus Global Land
+        N.-E., Herold, M., &amp; Fritz, S. (2020). <i>Copernicus Global Land
         Service: Land Cover 100m: collection 3: epoch 2015: Globe</i> (Version
         V3.0.1) [Data set]. Zenodo.
       |||,
@@ -549,7 +549,7 @@ local license = spdx.proprietary;
     {
       citation: |||
         Buchhorn, M., Smets, B., Bertels, L., Roo, B. D., Lesiv, M., Tsendbazar,
-        N.-E., Herold, M., & Fritz, S. (2020). <i>Copernicus Global Land
+        N.-E., Herold, M., &amp; Fritz, S. (2020). <i>Copernicus Global Land
         Service: Land Cover 100m: collection 3: epoch 2019: Globe</i> (Version
         V3.0.1) [Data set]. Zenodo.
       |||,

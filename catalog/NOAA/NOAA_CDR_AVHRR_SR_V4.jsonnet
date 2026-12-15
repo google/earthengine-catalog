@@ -110,7 +110,7 @@ local license = spdx.proprietary;
         description: 'Bidirectional surface reflectance',
         center_wavelength: 3.75,
         'gee:scale': 0.0001,
-        'gee:wavelength': '3.75µm',
+        'gee:wavelength': '3.75&micro;m',
       },
       {
         name: 'BT_CH3',
@@ -118,7 +118,7 @@ local license = spdx.proprietary;
         'gee:units': units.kelvin,
         center_wavelength: 3.75,
         'gee:scale': 0.1,
-        'gee:wavelength': '3.75µm',
+        'gee:wavelength': '3.75&micro;m',
       },
       {
         name: 'BT_CH4',
@@ -126,7 +126,7 @@ local license = spdx.proprietary;
         'gee:units': units.kelvin,
         center_wavelength: 11.0,
         'gee:scale': 0.1,
-        'gee:wavelength': '11.0µm',
+        'gee:wavelength': '11.0&micro;m',
       },
       {
         name: 'BT_CH5',
@@ -134,7 +134,7 @@ local license = spdx.proprietary;
         'gee:units': units.kelvin,
         center_wavelength: 12.0,
         'gee:scale': 0.1,
-        'gee:wavelength': '12.0µm',
+        'gee:wavelength': '12.0&micro;m',
       },
       {
         name: 'TIMEOFDAY',

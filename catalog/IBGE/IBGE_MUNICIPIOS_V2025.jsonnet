@@ -23,20 +23,20 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   version: '2025',
   'gee:type': ee_const.gee_type.table,
   description: |||
-    The Instituto Brasileiro de Geografia e Estatística (IBGE) provides official
+    The Instituto Brasileiro de Geografia e Estat&iacute;stica (IBGE) provides official
     cartographic representations of the Brazilian territorial structure. This
     dataset contains 5,573 spatial units representing the municipal mesh of
     Brazil for the reference year 2025 (Malha Territorial 2025).
 
     These 5,573 units comprise:
-    - 5,569 municipalities (including Boa Esperança do Norte, MT, installed in 2025)
-    - 1 Federal District (Brasília)
+    - 5,569 municipalities (including Boa Esperan&ccedil;a do Norte, MT, installed in 2025)
+    - 1 Federal District (Bras&iacute;lia)
     - 1 State District (Fernando de Noronha)
     - 2 state operational water bodies (Lagoa dos Patos and Lagoa Mirim)
 
-    Municipalities (municípios) are the smallest autonomous administrative
+    Municipalities (munic&iacute;pios) are the smallest autonomous administrative
     units in Brazil, each governed by a municipal administration (prefeitura and
-    câmara municipal).
+    c&acirc;mara municipal).
 
     Note: Users performing regional aggregations should use the pre-aggregated
     IBGE collections (e.g., `IBGE/IMEDIATAS/V2025`, `IBGE/INTERMEDIARIAS/V2025`,
@@ -174,7 +174,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   },
   'gee:terms_of_use': |||
     This dataset is made available by the Instituto Brasileiro de Geografia e
-    Estatística (IBGE) as open public data in accordance with Brazilian
+    Estat&iacute;stica (IBGE) as open public data in accordance with Brazilian
     Federal Law No. 12.527/2011 (Access to Information Law). Users are free to
     use, modify, and distribute the data for personal, educational, research,
     and commercial applications, with appropriate attribution to IBGE.

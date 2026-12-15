@@ -166,7 +166,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         center_wavelength: 0.56,  // in nm
         // Note that gee:wavelength is more expressive than 'center_wavelength',
         // as it allows value ranges and units.
-        'gee:wavelength': '0.520-0.600 µm',
+        'gee:wavelength': '0.520-0.600 &mu;m',
         // See here for predefined units and prefer those over using a custom
         // units string.
         // https://github.com/google/earthengine-catalog/blob/main/catalog/units.libsonnet

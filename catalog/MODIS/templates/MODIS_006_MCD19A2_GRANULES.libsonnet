@@ -8,13 +8,13 @@ local units = import 'units.libsonnet';
     'eo:bands': [
       {
         name: 'Optical_Depth_047',
-        description: 'Blue band (0.47 µm) aerosol optical depth over land',
+        description: 'Blue band (0.47 &mu;m) aerosol optical depth over land',
         gsd: 1000.0,
         'gee:scale': 0.001,
       },
       {
         name: 'Optical_Depth_055',
-        description: 'Green band (0.55 µm) aerosol optical depth over land',
+        description: 'Green band (0.55 &mu;m) aerosol optical depth over land',
         gsd: 1000.0,
         'gee:scale': 0.001,
       },
@@ -194,7 +194,7 @@ local units = import 'units.libsonnet';
                 },
                 {
                   value: 1,
-                  description: 'Glint (glint angle < 40°)',
+                  description: 'Glint (glint angle < 40&deg;)',
                 },
               ],
             },

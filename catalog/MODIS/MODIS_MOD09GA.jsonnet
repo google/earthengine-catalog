@@ -109,8 +109,8 @@ local template = (import 'templates/MODIS_006_MOD09GA.libsonnet') {
        - Bit 2-5: band 1 data quality four bit range
           - 0000 (0): highest quality
           - 1000 (8): dead detector; data interpolated in L1B
-          - 1001 (9): solar zenith ≥ 86 degrees
-          - 1010 (10): solar zenith ≥ 85 and < 86 degrees
+          - 1001 (9): solar zenith &ge; 86 degrees
+          - 1010 (10): solar zenith &ge; 85 and &lt; 86 degrees
           - 1011 (11): missing input
           - 1100 (12): internal constant used in place of climatological data for at least one atmospheric constant
           - 1101 (13): correction out of bounds pixel constrained to extreme allowable value

@@ -18,7 +18,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
 local description = |||
   The Copernicus DEM is a Digital Surface Model (DSM) which represents the
   surface of the Earth including buildings, infrastructure and vegetation.
-  This DEM is derived from an edited DSM named WorldDEM™, i.e., flattening of
+  This DEM is derived from an edited DSM named WorldDEM&trade;, i.e., flattening of
   water bodies and consistent flow of rivers has been included. Editing of
   shore- and coastlines, special features such as airports and implausible
   terrain structures has also been applied.

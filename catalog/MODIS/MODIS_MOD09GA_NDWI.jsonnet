@@ -25,7 +25,7 @@ local license = spdx.proprietary;
   description: |||
     The Normalized Difference Water Index (NDWI) is sensitive
     to changes in liquid water content of vegetation canopies.  It is
-    derived from the Near-IR band and a second IR band, ≈1.24µm when
+    derived from the Near-IR band and a second IR band, &approx;1.24&mu;m when
     available and the nearest available IR band otherwise.  It ranges in
     value from -1.0 to 1.0.  See
     [Gao (1996)](https://www.sciencedirect.com/science/article/pii/S0034425796000673)

@@ -37,7 +37,7 @@ local license = spdx.cc_by_4_0;
     NASA/JAXA Global Precipitation Measurement (GPM) Core Observatory.
     PARDIG-LR relies on ECMWF's ERA5, NOAA's GridSat-B1, and a global mosaic of
     polar-orbiting (LEO) microwave sounder observations as its inputs. PARDIG
-    precipitation estimates are provided at a 15 minute cadence and 0.1°
+    precipitation estimates are provided at a 15 minute cadence and 0.1&deg;
     spatial resolution.
 
     This image collection provides the full historical archive of PARDIG-LR
@@ -158,7 +158,7 @@ local license = spdx.cc_by_4_0;
   },
   'sci:citation': |||
     If you disclose findings arising from PARDIG, you must cite
-    "© 2026 Google LLC's machine learning models used to create the
+    "&copy; 2026 Google LLC's machine learning models used to create the
     experimental data made available at
     [https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_PARDIG_1_LR](https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_PARDIG_1_LR)
     under CC BY 4.0 licence terms. This data is intended for experimental

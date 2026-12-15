@@ -141,7 +141,7 @@ local band_ranges = {
     Brown, C. F., Kazmierski, M. R., Pasquarella, V. J., Rucklidge, W. J.,
     Samsikova, M., Zhang, C., Shelhamer, E., Lahera, E., Wiles, O.,
     Ilyushchenko, S., Gorelick, N., Zhang, L. L., Alj, S., Schechter, E.,
-    Askay, S., Guinan, O., Moore, R., Boukouvalas, A., & Kohli, P. (2025).
+    Askay, S., Guinan, O., Moore, R., Boukouvalas, A., &amp; Kohli, P. (2025).
     AlphaEarth Foundations: An embedding field model for accurate and
     efficient global mapping from sparse label data. arXiv preprint
     arXiv:2507.22291. [doi:10.48550/arXiv.2507.22291](https://doi.org/10.48550/arXiv.2507.22291)

@@ -94,7 +94,7 @@ local license = spdx.proprietary;
         center_wavelength: 0.412,
         gsd: 1000.0,
         'gee:scale': 0.0001,
-        'gee:wavelength': '0.402 - 0.422µm',
+        'gee:wavelength': '0.402 - 0.422&micro;m',
       },
       {
         name: 'M2',
@@ -102,7 +102,7 @@ local license = spdx.proprietary;
         center_wavelength: 0.445,
         gsd: 1000.0,
         'gee:scale': 0.0001,
-        'gee:wavelength': '0.436 - 0.454µm',
+        'gee:wavelength': '0.436 - 0.454&micro;m',
       },
       {
         name: 'M3',
@@ -110,7 +110,7 @@ local license = spdx.proprietary;
         center_wavelength: 0.483,
         gsd: 1000.0,
         'gee:scale': 0.0001,
-        'gee:wavelength': '0.478 - 0.488µm',
+        'gee:wavelength': '0.478 - 0.488&micro;m',
       },
       {
         name: 'M4',
@@ -118,7 +118,7 @@ local license = spdx.proprietary;
         center_wavelength: 0.555,
         gsd: 1000.0,
         'gee:scale': 0.0001,
-        'gee:wavelength': '0.545 - 0.565µm',
+        'gee:wavelength': '0.545 - 0.565&micro;m',
       },
       {
         name: 'M5',
@@ -126,7 +126,7 @@ local license = spdx.proprietary;
         center_wavelength: 0.672,
         gsd: 1000.0,
         'gee:scale': 0.0001,
-        'gee:wavelength': '0.662 - 0.682µm',
+        'gee:wavelength': '0.662 - 0.682&micro;m',
       },
       {
         name: 'M7',
@@ -134,7 +134,7 @@ local license = spdx.proprietary;
         center_wavelength: 0.866,
         gsd: 1000.0,
         'gee:scale': 0.0001,
-        'gee:wavelength': '0.846 - 0.885µm',
+        'gee:wavelength': '0.846 - 0.885&micro;m',
       },
       {
         name: 'M8',
@@ -142,7 +142,7 @@ local license = spdx.proprietary;
         center_wavelength: 1.24,
         gsd: 1000.0,
         'gee:scale': 0.0001,
-        'gee:wavelength': '1.230 - 1.250µm',
+        'gee:wavelength': '1.230 - 1.250&micro;m',
       },
       {
         name: 'M10',
@@ -150,7 +150,7 @@ local license = spdx.proprietary;
         center_wavelength: 1.61,
         gsd: 1000.0,
         'gee:scale': 0.0001,
-        'gee:wavelength': '1.580 - 1.640µm',
+        'gee:wavelength': '1.580 - 1.640&micro;m',
       },
       {
         name: 'M11',
@@ -158,7 +158,7 @@ local license = spdx.proprietary;
         center_wavelength: 2.25,
         gsd: 1000.0,
         'gee:scale': 0.0001,
-        'gee:wavelength': '2.230 - 2.280µm',
+        'gee:wavelength': '2.230 - 2.280&micro;m',
       },
       {
         name: 'I1',
@@ -166,7 +166,7 @@ local license = spdx.proprietary;
         center_wavelength: 0.64,
         gsd: 500.0,
         'gee:scale': 0.0001,
-        'gee:wavelength': '0.600 - 0.680µm',
+        'gee:wavelength': '0.600 - 0.680&micro;m',
       },
       {
         name: 'I2',
@@ -174,7 +174,7 @@ local license = spdx.proprietary;
         center_wavelength: 0.865,
         gsd: 500.0,
         'gee:scale': 0.0001,
-        'gee:wavelength': '0.850 - 0.880µm',
+        'gee:wavelength': '0.850 - 0.880&micro;m',
       },
       {
         name: 'I3',
@@ -182,7 +182,7 @@ local license = spdx.proprietary;
         center_wavelength: 1.61,
         gsd: 500.0,
         'gee:scale': 0.0001,
-        'gee:wavelength': '1.580 - 1.640µm',
+        'gee:wavelength': '1.580 - 1.640&micro;m',
       },
       {
         name: 'SensorAzimuth',

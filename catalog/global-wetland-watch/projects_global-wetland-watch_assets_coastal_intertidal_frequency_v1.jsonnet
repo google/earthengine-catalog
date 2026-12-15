@@ -33,8 +33,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     * `low-tide`: frequency computed only from observations acquired at
       relative low tide, as defined for the tidal composites.
 
-    Images cover the periods 2017–2019, 2020–2022 and
-    2023–2025, and a 6-year 2017–2022 period where clouds, low
+    Images cover the periods 2017&ndash;2019, 2020&ndash;2022 and
+    2023&ndash;2025, and a 6-year 2017&ndash;2022 period where clouds, low
     light or sea ice limit observations; some areas have both. Filter on
     `period` before mosaicking so that periods are not mixed.
 
@@ -150,7 +150,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     This dataset is licensed under
     [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) and requires the
     following attribution: "Global Wetland Watch (DHI, UNEP-DHI, UNEP), 2026". It contains modified
-    Copernicus Sentinel data (2017–2025).
+    Copernicus Sentinel data (2017&ndash;2025).
   |||,
   'gee:status': 'beta',
   'gee:type': ee_const.gee_type.image_collection,

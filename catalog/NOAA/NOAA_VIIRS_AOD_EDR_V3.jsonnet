@@ -63,67 +63,67 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         name: 'AOD_channel_M1',
         description: 'Retrieved aerosol optical depth in sensor channel M1',
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.412 µm',
+        'gee:wavelength': '0.412 &mu;m',
       },
       {
         name: 'AOD_channel_M2',
         description: 'Retrieved aerosol optical depth in sensor channel M2',
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.445 µm',
+        'gee:wavelength': '0.445 &mu;m',
       },
       {
         name: 'AOD_channel_M3',
         description: 'Retrieved aerosol optical depth in sensor channel M3',
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.488 µm',
+        'gee:wavelength': '0.488 &mu;m',
       },
       {
         name: 'AOD_channel_M4',
         description: 'Retrieved aerosol optical depth in sensor channel M4',
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.555 µm',
+        'gee:wavelength': '0.555 &mu;m',
       },
       {
         name: 'AOD_channel_M5',
         description: 'Retrieved aerosol optical depth in sensor channel M5',
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.672 µm',
+        'gee:wavelength': '0.672 &mu;m',
       },
       {
         name: 'AOD_channel_M6',
         description: 'Retrieved aerosol optical depth in sensor channel M6',
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.746 µm',
+        'gee:wavelength': '0.746 &mu;m',
       },
       {
         name: 'AOD_channel_M7',
         description: 'Retrieved aerosol optical depth in sensor channel M7',
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.865 µm',
+        'gee:wavelength': '0.865 &mu;m',
       },
       {
         name: 'AOD_channel_M8',
         description: 'Retrieved aerosol optical depth in sensor channel M8',
         'gee:units': units.dimensionless,
-        'gee:wavelength': '1.24 µm',
+        'gee:wavelength': '1.24 &mu;m',
       },
       {
         name: 'AOD_channel_M9',
         description: 'Retrieved aerosol optical depth in sensor channel M9',
         'gee:units': units.dimensionless,
-        'gee:wavelength': '1.378 µm',
+        'gee:wavelength': '1.378 &mu;m',
       },
       {
         name: 'AOD_channel_M10',
         description: 'Retrieved aerosol optical depth in sensor channel M10',
         'gee:units': units.dimensionless,
-        'gee:wavelength': '1.61 µm',
+        'gee:wavelength': '1.61 &mu;m',
       },
       {
         name: 'AOD_channel_M11',
         description: 'Retrieved aerosol optical depth in sensor channel M11',
         'gee:units': units.dimensionless,
-        'gee:wavelength': '2.25 µm',
+        'gee:wavelength': '2.25 &mu;m',
       },
       {
         name: 'AngsExp1',
@@ -146,7 +146,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Surface reflectance of land and ocean for sensor channel M1
         |||,
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.412 µm',
+        'gee:wavelength': '0.412 &mu;m',
       },
       {
         name: 'SfcRefl_M2',
@@ -154,7 +154,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Surface reflectance of land and ocean for sensor channel M2
         |||,
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.445 µm',
+        'gee:wavelength': '0.445 &mu;m',
       },
       {
         name: 'SfcRefl_M3',
@@ -162,7 +162,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Surface reflectance of land and ocean for sensor channel M3
         |||,
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.488 µm',
+        'gee:wavelength': '0.488 &mu;m',
       },
       {
         name: 'SfcRefl_M4',
@@ -170,7 +170,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Surface reflectance of land and ocean for sensor channel M4
         |||,
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.555 µm',
+        'gee:wavelength': '0.555 &mu;m',
       },
       {
         name: 'SfcRefl_M5',
@@ -178,7 +178,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Surface reflectance of land and ocean for sensor channel M5
         |||,
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.672 µm',
+        'gee:wavelength': '0.672 &mu;m',
       },
       {
         name: 'SfcRefl_M6',
@@ -186,7 +186,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Surface reflectance of land and ocean for sensor channel M6
         |||,
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.746 µm',
+        'gee:wavelength': '0.746 &mu;m',
       },
       {
         name: 'SfcRefl_M7',
@@ -194,7 +194,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Surface reflectance of land and ocean for sensor channel M7
         |||,
         'gee:units': units.dimensionless,
-        'gee:wavelength': '0.865 µm',
+        'gee:wavelength': '0.865 &mu;m',
       },
       {
         name: 'SfcRefl_M8',
@@ -202,7 +202,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Surface reflectance of land and ocean for sensor channel M8
         |||,
         'gee:units': units.dimensionless,
-        'gee:wavelength': '1.24 µm',
+        'gee:wavelength': '1.24 &mu;m',
       },
       {
         name: 'SfcRefl_M9',
@@ -210,7 +210,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Surface reflectance of land and ocean for sensor channel M9
         |||,
         'gee:units': units.dimensionless,
-        'gee:wavelength': '1.378 µm',
+        'gee:wavelength': '1.378 &mu;m',
       },
       {
         name: 'SfcRefl_M10',
@@ -218,7 +218,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Surface reflectance of land and ocean for sensor channel M10
         |||,
         'gee:units': units.dimensionless,
-        'gee:wavelength': '1.61 µm',
+        'gee:wavelength': '1.61 &mu;m',
       },
       {
         name: 'SfcRefl_M11',
@@ -226,7 +226,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Surface reflectance of land and ocean for sensor channel M11
         |||,
         'gee:units': units.dimensionless,
-        'gee:wavelength': '2.25 µm',
+        'gee:wavelength': '2.25 &mu;m',
       },
       {
         name: 'SpaStddev',

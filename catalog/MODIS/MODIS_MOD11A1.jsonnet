@@ -63,15 +63,15 @@ local template = import 'templates/MODIS_006_MOD11A1.libsonnet';
        - 10: TBD
        - 11: TBD
     - Bits 4-5: Emissivity Error Flag
-       - 00: Average emissivity error ≤ 0.01
-       - 01: Average emissivity error ≤ 0.02
-       - 10: Average emissivity error ≤ 0.04
-       - 11: Average emissivity error > 0.04
+       - 00: Average emissivity error &le; 0.01
+       - 01: Average emissivity error &le; 0.02
+       - 10: Average emissivity error &le; 0.04
+       - 11: Average emissivity error &gt; 0.04
     - Bits 6-7: LST Error Flag
-       - 00: Average LST error ≤ 1 K
-       - 01: Average LST error ≤ 2 K
-       - 10: Average LST error ≤ 3 K
-       - 11: Average LST error > 3 K
+       - 00: Average LST error &le; 1 K
+       - 01: Average LST error &le; 2 K
+       - 10: Average LST error &le; 3 K
+       - 11: Average LST error &gt; 3 K
 
     The V5 Terra/MODIS LST/E products, including MOD11A1, are validated to Stage-2
     through field campaigns and radiance-based validation studies.

@@ -41,7 +41,7 @@ local version = version_config.version;
 
     This dataset uses a-priori constraints in space and time to
     estimate global, monthly gravity fields in terms of equal-area
-    3°x3° spherical cap mass concentration (mascon) functions to minimize the
+    3&deg;x3&deg; spherical cap mass concentration (mascon) functions to minimize the
     effect of measurement errors. No additional empirical destriping
     filter has been applied to the data. This results in better S/N
     ratios of the mascon fields compared to the conventional

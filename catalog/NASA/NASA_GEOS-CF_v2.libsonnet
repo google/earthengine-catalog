@@ -15,7 +15,7 @@
     (PM<sub>10</sub>), and fine particulate matter (PM<sub>2.5</sub>). The
     chemistry module integrated in GEOS-CF is identical to the offline GEOS-Chem
     model and readily benefits from the innovations provided by the GEOS-Chem
-    community. Outputs are provided globally at 0.25° horizontal resolution. 
+    community. Outputs are provided globally at 0.25&deg; horizontal resolution. 
     Please refer to the [GEOS-CF Product Page](https://gmao.gsfc.nasa.gov/gmao-products/geos-cf/) for more details.
 
     In October 2025, a major update to the GEOS-CF system was introduced as 

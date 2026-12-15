@@ -72,7 +72,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Variance component 2 (V2)
 
           * If Mode of Inference = 1,
-            this is the uncertainty due to GEDI's sampling of the 1 km cell.
+            this is the uncertainty due to GEDI&apos;s sampling of the 1 km cell.
           * If Mode of Inference = 2,
             this is uncertainty owing to the model predicting biomass using
             wall-to-wall data, calibrated with the L4A footprint product.

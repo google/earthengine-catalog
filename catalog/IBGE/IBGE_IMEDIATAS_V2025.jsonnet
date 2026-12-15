@@ -23,10 +23,10 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   version: '2025',
   'gee:type': ee_const.gee_type.table,
   description: |||
-    The Instituto Brasileiro de Geografia e Estatística (IBGE) provides official
+    The Instituto Brasileiro de Geografia e Estat&iacute;stica (IBGE) provides official
     cartographic representations of the Brazilian territorial structure. This
     dataset contains the boundaries of the 510 Immediate Geographic Regions
-    (Regiões Geográficas Imediatas) of Brazil for the reference
+    (Regi&otilde;es Geogr&aacute;ficas Imediatas) of Brazil for the reference
     year 2025 (Malha Territorial 2025).
 
     Immediate Geographic Regions group municipalities around immediate urban
@@ -143,7 +143,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   },
   'gee:terms_of_use': |||
     This dataset is made available by the Instituto Brasileiro de Geografia e
-    Estatística (IBGE) as open public data in accordance with Brazilian
+    Estat&iacute;stica (IBGE) as open public data in accordance with Brazilian
     Federal Law No. 12.527/2011 (Access to Information Law). Users are free to
     use, modify, and distribute the data for personal, educational, research,
     and commercial applications, with appropriate attribution to IBGE.

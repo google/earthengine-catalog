@@ -335,7 +335,7 @@ local units = import 'units.libsonnet';
         center_wavelength: 0.443,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '0.435-0.451 µm',
+        'gee:wavelength': '0.435-0.451 &mu;m',
       },
       {
         name: 'SR_B2',
@@ -343,7 +343,7 @@ local units = import 'units.libsonnet';
         center_wavelength: 0.482,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '0.452-0.512 µm',
+        'gee:wavelength': '0.452-0.512 &mu;m',
       },
       {
         name: 'SR_B3',
@@ -351,7 +351,7 @@ local units = import 'units.libsonnet';
         center_wavelength: 0.562,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '0.533-0.590 µm',
+        'gee:wavelength': '0.533-0.590 &mu;m',
       },
       {
         name: 'SR_B4',
@@ -359,7 +359,7 @@ local units = import 'units.libsonnet';
         center_wavelength: 0.655,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '0.636-0.673 µm',
+        'gee:wavelength': '0.636-0.673 &mu;m',
       },
       {
         name: 'SR_B5',
@@ -367,7 +367,7 @@ local units = import 'units.libsonnet';
         center_wavelength: 0.865,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '0.851-0.879 µm',
+        'gee:wavelength': '0.851-0.879 &mu;m',
       },
       {
         name: 'SR_B6',
@@ -375,7 +375,7 @@ local units = import 'units.libsonnet';
         center_wavelength: 1.609,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '1.566-1.651 µm',
+        'gee:wavelength': '1.566-1.651 &mu;m',
       },
       {
         name: 'SR_B7',
@@ -383,7 +383,7 @@ local units = import 'units.libsonnet';
         center_wavelength: 2.201,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '2.107-2.294 µm',
+        'gee:wavelength': '2.107-2.294 &mu;m',
       },
       {
         name: 'SR_QA_AEROSOL',
@@ -454,7 +454,7 @@ local units = import 'units.libsonnet';
         center_wavelength: 10.895,
         'gee:scale': 0.00341802,
         'gee:offset': 149.0,
-        'gee:wavelength': '10.60-11.19 µm',
+        'gee:wavelength': '10.60-11.19 &mu;m',
       },
       {
         name: 'ST_ATRAN',

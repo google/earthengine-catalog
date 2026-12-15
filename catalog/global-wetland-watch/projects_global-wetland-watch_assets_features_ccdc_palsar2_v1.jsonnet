@@ -49,7 +49,7 @@ local pol_bands(pol) = [
     flooded grasslands.
 
     Models are fitted to gamma-nought backscatter in decibels
-    (γ0 = 10 log10(DN²) − 83.0 dB, where DN is the digital
+    (&gamma;0 = 10 log10(DN&sup2;) &minus; 83.0 dB, where DN is the digital
     number) without spatial speckle filtering, as the temporal modeling
     already suppresses speckle. Where orbit paths overlap, each pixel uses
     only observations from its most frequent path (the mode of the
@@ -68,9 +68,9 @@ local pol_bands(pol) = [
 
     Each pixel stores variable-length arrays with one element per segment.
     The `HH_coefs` and `HV_coefs` bands contain 2-D arrays with the 8 terms of the harmonic model
-    for each segment, in the order [offset, t, cos(ωt), sin(ωt),
-    cos(2ωt), sin(2ωt), cos(3ωt), sin(3ωt)], where
-    ω = 2π.
+    for each segment, in the order [offset, t, cos(&omega;t), sin(&omega;t),
+    cos(2&omega;t), sin(2&omega;t), cos(3&omega;t), sin(3&omega;t)], where
+    &omega; = 2&pi;.
 
     **Possible Uses:**
 

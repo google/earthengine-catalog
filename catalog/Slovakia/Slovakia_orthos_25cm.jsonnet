@@ -69,7 +69,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     as a base map, publish the Source Data in connection with other
     data/thematic layers through web apps. The User is obliged to provide the
     name of the Author of the Source Data when creating his/her own work and
-    when publishing it as follows: "GKÚ Bratislava, NLC".
+    when publishing it as follows: "GK&Uacute; Bratislava, NLC".
 
     For more details, see [Terms of use](
        https://www.geoportal.sk/files/zbgis/orto/licencne_podmienky_orto.zip)

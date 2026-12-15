@@ -12,19 +12,19 @@
     (NO<sub>2</sub>), sulfur dioxide (SO<sub>2</sub>), and fine particulate matter (PM<sub>2.5</sub>). The
     chemistry module integrated in GEOS-CF is identical to the offline GEOS-Chem
     model and readily benefits from the innovations provided by the GEOS-Chem
-    community. Model outputs are provided on a 0.25° latitude-longitude grid.
+    community. Model outputs are provided on a 0.25&deg; latitude-longitude grid.
     Please refer to the [GEOS-CF Product Page](https://gmao.gsfc.nasa.gov/gmao-products/geos-cf/) for more details.
 
     [Evaluation of GEOS-CF](https://doi.org/10.1029/2020MS002413) against satellite, ozonesonde, and surface
-    observations for years 2018–2019 shows realistic simulated
-    concentrations of O<sub>3</sub>, NO<sub>2</sub>, and CO, with normalized mean biases of −0.1
-    to 0.3, normalized root mean square errors between 0.1–0.4, and
-    correlations between 0.3–0.8. Comparisons against surface observations
+    observations for years 2018&ndash;2019 shows realistic simulated
+    concentrations of O<sub>3</sub>, NO<sub>2</sub>, and CO, with normalized mean biases of &minus;0.1
+    to 0.3, normalized root mean square errors between 0.1&ndash;0.4, and
+    correlations between 0.3&ndash;0.8. Comparisons against surface observations
     highlight the successful representation of air pollutants in many regions of
     the world and during all seasons, yet also highlight current limitations,
     such as a global high bias in SO<sub>2</sub> and an overprediction of summertime O<sub>3</sub>
     over the Southeast United States.
-    GEOS-CF v1 generally overestimates aerosols by 20%–50% due to known
+    GEOS-CF v1 generally overestimates aerosols by 20%&ndash;50% due to known
     issues in GEOS-Chem v12.0.1 that have been addressed in later versions. The
     5-days forecasts have skill scores comparable to the 1-day hindcast. Model
     skills can be improved significantly by applying a bias-correction to the
