@@ -183,7 +183,6 @@ local s2_band(name, desc, wl) = {
     following attribution: "Global Wetland Watch (DHI, UNEP-DHI, UNEP), 2026". It contains modified
     Copernicus Sentinel data (2017–2025).
   |||,
-  'gee:status': 'beta',
   'gee:type': ee_const.gee_type.image_collection,
   license: license.id,
   links: ee.standardLinks(subdir, id),

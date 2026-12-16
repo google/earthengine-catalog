@@ -171,7 +171,6 @@ local hand_band(threshold, label, scale) = {
       © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS
       by the European Union and ESA; all rights reserved.
   ||| + '\n' + gww.copernicus_worlddem_disclaimer,
-  'gee:status': 'beta',
   'gee:type': ee_const.gee_type.image_collection,
   license: license.id,
   links: ee.standardLinks(subdir, id),

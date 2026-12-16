@@ -181,7 +181,6 @@ local pol_bands(pol) = [
     [G-Portal Terms of Use](https://gportal.jaxa.jp/gpr/index/eula?lang=en)
     (Section 5, Conditions for Using Data Provided by G-Portal).
   |||,
-  'gee:status': 'beta',
   'gee:type': ee_const.gee_type.image_collection,
   license: license.id,
   links: ee.standardLinks(subdir, id),
