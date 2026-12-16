@@ -41,14 +41,14 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
 
     The following are summaries of the future scenarios included in the dataset:
 
-    - SSP1-1.9 holds warming to approximately 1.5&deg;C above 1850-1900 in 2100
+    - SSP1-1.9 holds warming to approximately 1.5°C above 1850-1900 in 2100
       after slight overshoot (median) and implies net zero CO2 emissions around
       the middle of the century.
-    - SSP1-2.6 stays below 2.0&deg;C warming relative to 1850-1900 (median) with
+    - SSP1-2.6 stays below 2.0°C warming relative to 1850-1900 (median) with
       implied net zero emissions in the second half of the century.
     - SSP2-4.5 is approximately in line with the upper end of aggregate
       Nationally Determined Contribution emission levels by 2030. SR1.5 assessed
-      temperature projections for NDCs to be between 2.7 and 3.4&deg;C by 2100,
+      temperature projections for NDCs to be between 2.7 and 3.4°C by 2100,
       corresponding to the upper half of projected warming under SSP2-4.5.
     - SSP3-7.0 is a medium to high reference scenario resulting from no
       additional climate policy under the SSP3 socioeconomic development

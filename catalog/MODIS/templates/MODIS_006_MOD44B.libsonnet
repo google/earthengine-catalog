@@ -55,7 +55,7 @@ local units = import 'units.libsonnet';
         name: 'Quality',
         description: |||
           Describes those inputs that had poor quality (cloudy,
-          high aerosol, cloud shadow, or view zenith >45&deg;). Each bit
+          high aerosol, cloud shadow, or view zenith >45°). Each bit
           in the field represents 1 out of 8 input surface reflectance
           files to the model.
         |||,

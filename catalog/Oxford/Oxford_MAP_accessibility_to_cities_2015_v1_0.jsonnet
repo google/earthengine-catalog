@@ -47,7 +47,7 @@ local license = spdx.cc_by_4_0;
 
     These datasets were each allocated a speed or speeds of travel in terms
     of time to cross each pixel of that type. The datasets were then
-    combined to produce a &ldquo;friction surface&rdquo;, a map where
+    combined to produce a “friction surface”, a map where
     every pixel is allocated a nominal overall speed of travel based
     on the types occurring within that pixel. Least-cost-path algorithms
     (running in Google Earth Engine and, for high-latitude areas, in

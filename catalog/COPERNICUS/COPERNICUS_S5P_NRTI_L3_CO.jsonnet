@@ -37,7 +37,7 @@ local COPERNICUS_S5P = import 'COPERNICUS_S5P.libsonnet';
     fuel combustion is the main source of CO at northern mid-latitudes, the oxidation
     of isoprene and biomass burning play an important role in the tropics. TROPOMI
     on the Sentinel 5 Precursor (S5P) satellite observes the CO global abundance
-    exploiting clear-sky and cloudy-sky Earth radiance measurements in the 2.3 &mu;m
+    exploiting clear-sky and cloudy-sky Earth radiance measurements in the 2.3 µm
     spectral range of the shortwave infrared (SWIR) part of the solar spectrum.
     TROPOMI clear sky observations provide CO total columns with sensitivity to the
     tropospheric boundary layer. For cloudy atmospheres, the column sensitivity

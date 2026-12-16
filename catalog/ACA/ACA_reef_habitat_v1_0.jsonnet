@@ -61,7 +61,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
 
     - Li, J., Knapp, D. E., Fabina, N. S., Kennedy, E. V., Larsen, K., Lyons, M. B., ... & Asner, G. P. (2020). A global coral reef probability map generated using convolutional neural networks. Coral Reefs, 39(6), 1805-1815. [doi:10.1007/s00338-020-02005-6](https://doi.org/10.1007/s00338-020-02005-6)
 
-    Allen Coral Atlas maps, bathymetry and map statistics are &copy; 2020 Allen
+    Allen Coral Atlas maps, bathymetry and map statistics are © 2020 Allen
     Coral Atlas Partnership and Vulcan, Inc.
   |||,
   license: license.id,

@@ -29,7 +29,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     photos available. The most recent data is usually 1-3 years old. NLS
     Orthophotos are updated every 3 years (in Northern Lapland 12 years).
 
-    (In Dataset id, V stands for "v&auml;ri", which means "color" as opposed to
+    (In Dataset id, V stands for "väri", which means "color" as opposed to
     "false color")
     For more information, please see the
     [NLS orthophotos documentation](https://www.maanmittauslaitos.fi/en/maps-and-spatial-data/expert-users/product-descriptions/orthophotos)

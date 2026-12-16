@@ -40,8 +40,8 @@ local s2_band(name, desc, wl) = {
     Score+, each subset is summarized as a geometric median
     ([Roberts et al., 2017](https://doi.org/10.1109/TGRS.2017.2723896)), which preserves the spectral relationships between bands.
 
-    Composites cover 3-year periods (2017&ndash;2019, 2020&ndash;2022 and
-    2023&ndash;2025), or a single 6-year period (2017&ndash;2022) where
+    Composites cover 3-year periods (2017–2019, 2020–2022 and
+    2023–2025), or a single 6-year period (2017–2022) where
     clouds, low light or sea ice limit observations. In Arctic regions, only
     June to November observations are used; the `months` image property
     records the months used (`6-11` or `1-12`). Use the `tide_state` (`high` or
@@ -176,7 +176,7 @@ local s2_band(name, desc, wl) = {
     This dataset is licensed under
     [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) and requires the
     following attribution: "Global Wetland Watch (DHI, UNEP-DHI, UNEP), 2026". It contains modified
-    Copernicus Sentinel data (2017&ndash;2025).
+    Copernicus Sentinel data (2017–2025).
   |||,
   'gee:status': 'beta',
   'gee:type': ee_const.gee_type.image_collection,

@@ -19,8 +19,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   description: |||
     The surface water frequency dataset shows how often open surface water was
     observed at each 10 m pixel: the percentage of valid monthly observations
-    classified as water. Annual images (one per year, 2017&ndash;2025) and a
-    multiannual image (2017&ndash;2025) are provided; use the `product`
+    classified as water. Annual images (one per year, 2017–2025) and a
+    multiannual image (2017–2025) are provided; use the `product`
     property (`annual` or `multiannual`) and the `startYear` and `endYear`
     properties to select images.
 
@@ -176,7 +176,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     This dataset is licensed under
     [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) and requires the
     following attribution: "Global Wetland Watch (DHI, UNEP-DHI, UNEP), 2026". It contains modified
-    Copernicus Sentinel data (2017&ndash;2025).
+    Copernicus Sentinel data (2017–2025).
   |||,
   'gee:status': 'beta',
   'gee:type': ee_const.gee_type.image_collection,

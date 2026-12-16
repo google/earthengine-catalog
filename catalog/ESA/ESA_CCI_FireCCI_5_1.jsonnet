@@ -107,10 +107,10 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Land cover category of the burned pixels, extracted from the CCI LandCover
           v2.0.7 product. See Defourny, P., Lamarche, C., Bontemps, S., De Maet, T.,
           Van Bogaert, E., Moreau, I., Brockmann, C., Boettcher, M., Kirches, G.,
-          Wevers, J., Santoro, M., Ramoino, F., &amp; Arino, O.  (2017). Land Cover
+          Wevers, J., Santoro, M., Ramoino, F., & Arino, O.  (2017). Land Cover
           Climate Change Initiative - Product User Guide v2. Issue 2.0. [online]
           Available at: [https://maps.elie.ucl.ac.be/CCI/viewer/download/ESACCI-LC-Ph2-PUGv2_2.0.pdf](https://maps.elie.ucl.ac.be/CCI/viewer/download/ESACCI-LC-Ph2-PUGv2_2.0.pdf)
-          accessed: July 2020. &copy; ESA Climate Change Initiative - Land Cover led by UCLouvain (2017).
+          accessed: July 2020. © ESA Climate Change Initiative - Land Cover led by UCLouvain (2017).
         |||,
         'gee:classes': [
           {
@@ -288,7 +288,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   'sci:publications': [
     {
       citation: |||
-        Related publication: Lizundia-Loiola, J., Ot&oacute;n, G., Ramo, R., Chuvieco, E.
+        Related publication: Lizundia-Loiola, J., Otón, G., Ramo, R., Chuvieco, E.
         (2020): A spatio-temporal active-fire clustering approach for global burned
         area mapping at 250m from MODIS data. Remote Sensing of Environment, 236,
         111493. [https://doi.org/10.1016/j.rse.2019.111493](https://doi.org/10.1016/j.rse.2019.111493)

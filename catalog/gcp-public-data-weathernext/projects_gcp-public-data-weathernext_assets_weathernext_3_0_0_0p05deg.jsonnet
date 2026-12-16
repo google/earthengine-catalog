@@ -24,10 +24,10 @@ local license = spdx.proprietary;
     ee_const.ext_sci,
   ],
   id: id,
-  title: 'WeatherNext 3 (0.05&deg;)',
+  title: 'WeatherNext 3 (0.05°)',
   'gee:type': ee_const.gee_type.image_collection,
   description: |||
-    WeatherNext 3 (0.05&deg;) dataset is an experimental dataset of global
+    WeatherNext 3 (0.05°) dataset is an experimental dataset of global
     medium-range **ensemble weather forecasts** by Google DeepMind and Google
     Research, produced by an operational version of the model described in:
     [WeatherNext 3: Increasing resolution and performance of global weather
@@ -40,7 +40,7 @@ local license = spdx.proprietary;
 
     **Model Highlights**
 
-    *   **High resolution & rapid refresh**: 0.05&deg; (~5 km) global spatial
+    *   **High resolution & rapid refresh**: 0.05° (~5 km) global spatial
         resolution for some variables, native 1-hour forecast timesteps,
         hourly initialization, and lead times extending up to 15 days.
     *   **Real-time observational grounding**: Integrates global geostationary
@@ -280,7 +280,7 @@ local license = spdx.proprietary;
     for citation requirements.
 
     If you disclose findings arising from the Historical Data, you must cite
-    "&copy; 2026 Google LLC's machine learning models used to
+    "© 2026 Google LLC's machine learning models used to
     create the experimental data made available at
     [https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_weathernext_3_0_0_0p05deg](https://developers.google.com/earth-engine/datasets/catalog/projects_gcp-public-data-weathernext_assets_weathernext_3_0_0_0p05deg)
     under CC BY 4.0 licence terms. This data is intended for experimental

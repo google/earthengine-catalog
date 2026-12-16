@@ -187,7 +187,7 @@ local l2b_v3_overrides = {
   pai_bands: [
     {
       name: 'pai_z' + step,
-      description: 'Plant Area Index profile in ' + step + ' m&sup2;/m&sup2;',
+      description: 'Plant Area Index profile in ' + step + ' m²/m²',
       'gee:units': units.area_fraction,
       type:: ee_const.var_type.int,
     }
@@ -197,7 +197,7 @@ local l2b_v3_overrides = {
     {
       name: 'pavd_z' + step,
       description: 'Plant Area Volume Density profile in '+
-          step +' m&sup2;/m&sup3;',
+          step +' m²/m³',
       'gee:units': 'm^2/m^3',
       type:: ee_const.var_type.int,
     }
@@ -250,7 +250,7 @@ local l2b_v3_overrides = {
   pai_bands_v3: [
     $.pai_bands[step] {
       description:
-        'Plant Area Index profile at slice ' + step + ' (m&sup2;/m&sup2;)',
+        'Plant Area Index profile at slice ' + step + ' (m²/m²)',
       type:: ee_const.var_type.double,
     }
     for step in std.range(0, 29)
@@ -259,7 +259,7 @@ local l2b_v3_overrides = {
     $.pavd_bands[step] {
       description:
         'Plant Area Volume Density profile at slice ' + step
-        + ' (m&sup2;/m&sup3;)',
+        + ' (m²/m³)',
       type:: ee_const.var_type.double,
     }
     for step in std.range(0, 29)

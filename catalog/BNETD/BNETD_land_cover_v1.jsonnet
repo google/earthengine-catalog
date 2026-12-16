@@ -95,22 +95,22 @@ local catalog_subdir_url = ee_const.catalog_base + subdir + '/';
         |||,
         'gee:classes': [
           {
-            description: 'Dense forest (For&ecirc;t dense)',
+            description: 'Dense forest (Forêt dense)',
             value: 1,
             color: '276300'
           },
           {
-            description: 'Light forest (For&ecirc;t claire)',
+            description: 'Light forest (Forêt claire)',
             value: 2,
             color: '59D757'
           },
           {
-            description: 'Forest gallery (For&ecirc;t galerie)',
+            description: 'Forest gallery (Forêt galerie)',
             value: 3,
             color: '569D6E'
           },
           {
-            description: 'Secondary forest/degraded forest (For&ecirc;t secondaire/for&ecirc;t d&eacute;grad&eacute;e)',
+            description: 'Secondary forest/degraded forest (Forêt secondaire/forêt dégradée)',
             value: 4,
             color: '79CFAD'
           },
@@ -120,17 +120,17 @@ local catalog_subdir_url = ee_const.catalog_base + subdir + '/';
             color: '34734C'
           },
           {
-            description: 'Forest plantation/Reforestation (Plantation foresti&egrave;re/Reboisement)',
+            description: 'Forest plantation/Reforestation (Plantation forestière/Reboisement)',
             value: 6,
             color: 'B4FFAD'
           },
           {
-            description: 'Swamp forest/Forest on hydromorphic soil (For&ecirc;t mar&eacute;cageuse/For&ecirc;t sur sol hydromorphe)',
+            description: 'Swamp forest/Forest on hydromorphic soil (Forêt marécageuse/Forêt sur sol hydromorphe)',
             value: 7,
             color: '6EFA9A'
           },
           {
-            description: 'Coffee Plantation (Plantation de Caf&eacute;)',
+            description: 'Coffee Plantation (Plantation de Café)',
             value: 8,
             color: 'D68589'
           },
@@ -140,12 +140,12 @@ local catalog_subdir_url = ee_const.catalog_base + subdir + '/';
             color: 'EBD37F'
           },
           {
-            description: 'Rubber plantation (Plantation d&#39;H&eacute;v&eacute;a)',
+            description: 'Rubber plantation (Plantation d\'Hévéa)',
             value: 10,
             color: 'D0E09D'
           },
           {
-            description: 'Oil palm plantation (Plantation de Palmier &agrave; huile)',
+            description: 'Oil palm plantation (Plantation de Palmier à huile)',
             value: 11,
             color: 'E8BEFF'
           },
@@ -155,42 +155,42 @@ local catalog_subdir_url = ee_const.catalog_base + subdir + '/';
             color: 'E751FE'
           },
           {
-            description: 'Cashew plantation (Plantation d&#39;Anacarde)',
+            description: 'Cashew plantation (Plantation d\'Anacarde)',
             value: 13,
             color: 'F3BFF2'
           },
           {
-            description: 'Fruit plantation / Arboriculture (Plantation fruiti&egrave;re / Arboricultures)',
+            description: 'Fruit plantation / Arboriculture (Plantation fruitière / Arboricultures)',
             value: 14,
             color: '9DFD00'
           },
           {
-            description: 'Agricultural development/Other crops/Orchards/Fallow land (Am&eacute;nagement agricole/Autres cultures/Vergers/Jach&egrave;res)',
+            description: 'Agricultural development/Other crops/Orchards/Fallow land (Aménagement agricole/Autres cultures/Vergers/Jachères)',
             value: 15,
             color: 'F2F38D'
           },
           {
-            description: 'Tree savannah (Savane arbor&eacute;e)',
+            description: 'Tree savannah (Savane arborée)',
             value: 16,
             color: 'B6D322'
           },
           {
-            description: 'Shrub formations/ Thickets (Formations arbustives/ Fourr&eacute;s)',
+            description: 'Shrub formations/ Thickets (Formations arbustives/ Fourrés)',
             value: 17,
             color: 'E2FE5F'
           },
           {
-            description: 'Herbaceous formations (Formations herbac&eacute;es)',
+            description: 'Herbaceous formations (Formations herbacées)',
             value: 18,
             color: 'F9FDCC'
           },
           {
-            description: 'Body of water, Courses and waterways (Plan d&#39;eau, Cours et voies deau)',
+            description: 'Body of water, Courses and waterways (Plan d\'eau, Cours et voies deau)',
             value: 19,
             color: '4A70C0'
           },
           {
-            description: 'Swampy area (Zone mar&eacute;cageuse)',
+            description: 'Swampy area (Zone marécageuse)',
             value: 20,
             color: 'BEFFE8'
           },

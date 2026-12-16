@@ -858,7 +858,7 @@ local meters_eq = 'm of water equivalent';
     },
   ],
   citation: |||
-    Mu&ntilde;oz Sabater, J., (2019): ERA5-Land monthly averaged data from 1981
+    Muñoz Sabater, J., (2019): ERA5-Land monthly averaged data from 1981
     to present. Copernicus Climate Change Service (C3S) Climate Data Store
     (CDS). (&lt;date of access&gt;),
     [doi:10.24381/cds.68d2bb30](https://doi.org/10.24381/cds.68d2bb30)
