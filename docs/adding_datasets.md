@@ -43,17 +43,9 @@ publicly readable.
 will be accepted.
 
 1. Create a jsonnet file describing the dataset using any of the existing files
-as a starting point. See also [template files with field
-annotations](../catalog/TEMPLATE). The order of the fields that are located
-at the same level does not matter.
-
-1. The text fields support
-[markdown syntax](https://www.markdownguide.org/cheat-sheet/).
-If editing markdown in jsonnet fields becomes too cumbersome, you can use
-'importstr' to import text from a separate .md file
-([see example](https://github.com/google/earthengine-catalog/blob/main/catalog/JRC/catalog.jsonnet#L16)).
-Use tools like [markdownlivepreview.com](https://markdownlivepreview.com/)
-to preview your markdown content.
+as a starting point. See [template files with field annotations](../catalog/TEMPLATE)
+and the [documentation index](../AGENTS.md). The order of the fields that are
+located at the same level does not matter.
 
 1. Make sure the `gee:terms_of_use` field describes the data license and the
 `links` fields contains `ee.link.license()` pointing at the URL with the
@@ -130,16 +122,6 @@ separate bands in such cases.
 colors, use properties with comma-separated strings. See the
 [documentation for the `asset set` commands](https://developers.google.com/earth-engine/guides/command_line#asset)
 for details.
-
-1. If your datasets have multiple versions, create successor/predecessor links
-using the versioning approach [similar to this
-one](https://github.com/google/earthengine-catalog/tree/main/catalog/UMD): put
-a version map into a file named `dataset.libsonnet`, then use this map in
-every jsonnet file. Mark all but the most recent versions with `"gee_status":
-"deprecated"`.
-
-1. Don't create new single-dataset keywords. If you feel a new keyword would
-make sense, propose other existing datasets where it should also be added.
 
 ## Common errors.
 
