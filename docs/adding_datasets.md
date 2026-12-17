@@ -6,11 +6,6 @@ for pointers on creating pull requests in GitHub.
 
 [Publisher catalogs](https://developers.google.com/earth-engine/datasets/publisher) should be used whenever possible.
 
-Previously, adding user-uploaded assets to the public catalog
-involves mirroring these assets into public Earth Engine folders.
-However, the source user-uploaded assets still needed to be kept in user folders
-for as long as the dataset is present in the catalog.
-
 To add a new dataset:
 
 * File a request and get confirmation that the dataset will be accepted.
@@ -46,12 +41,6 @@ publicly readable.
 
 1. Get a general confirmation from the Earth Engine Data team that the dataset
 will be accepted.
-
-1. **Only for mirrored datasets.** Choose a public dataset id that the data
-will be mirrored to.
-
-1. **Only for mirrored datasets.** Wait until Earth Engine Data team configures
-asset mirroring.
 
 1. Create a jsonnet file describing the dataset using any of the existing files
 as a starting point. See also [template files with field
@@ -106,10 +95,6 @@ can, and ask the Earth Engine Data team for help with the rest.
 1. When the PR is approved, submit it. Wait for the Earth Engine Data team to
 activate the dataset (this usually simply means adding the thumbnails generated
 by the preview script).
-
-1. If your jsonnet file specified classification band colors or image
-attributes that you'd like to preserve on catalog datasets, make sure the Earth
-Engine Data team runs the mirroring job once again to set those fields.
 
 1. Review the dataset page in the [HTML catalog](https://developers.google.com/earth-engine/datasets) to make sure everything looks good.
 
