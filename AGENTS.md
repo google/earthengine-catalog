@@ -9,6 +9,7 @@ Load only the documentation matching your current task:
 | Task | Read first |
 | :--- | :--- |
 | Edit STAC metadata, layout, links, extents, citations, or versions | [docs/stac_fields.md](docs/stac_fields.md) |
+| Edit raster bands (`eo:bands`), classes, bitmasks, `gsd`, or `gee:schema` | [docs/bands_and_properties.md](docs/bands_and_properties.md) |
 | Copy starter templates for a new `Image`, `ImageCollection`, or `Table` | [catalog/TEMPLATE/](catalog/TEMPLATE/) |
 | Onboard a new dataset or publisher catalog | [docs/adding_datasets.md](docs/adding_datasets.md), [docs/adding_catalogs.md](docs/adding_catalogs.md) |
 | Make a small edit via GitHub | [docs/simple_edits.md](docs/simple_edits.md) |
