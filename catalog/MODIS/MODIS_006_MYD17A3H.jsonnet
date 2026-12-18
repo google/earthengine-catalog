@@ -1,12 +1,18 @@
 local id = 'MODIS/006/MYD17A3H';
 local versions = import 'versions.libsonnet';
-local version_table = import 'templates/MYD17A3H_versions.libsonnet';
+local version_table = import 'templates/MYD17A3HGF_versions.libsonnet';
 local subdir = 'MODIS';
 
 local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
-local version_config = versions(subdir, version_table, id);
+local version_config = versions(
+  subdir,
+  version_table,
+  id,
+  successor_version_key='6.0',
+  current_version='6.0',
+);
 local version = version_config.version;
 local license = spdx.proprietary;
 local template = import 'templates/MODIS_006_MOD17A3H.libsonnet';
