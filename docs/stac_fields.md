@@ -439,8 +439,10 @@ Multi-version datasets use `ee_const.ext_ver` in `stac_extensions` and
         (for example, two `'2.0'` or `'Unknown'` entries), append
         `ee_const.version_deprecated_suffix` (`' (deprecated)'`) only to the
         map key for the deprecated entry, never directly in `version`.
-*   Never deprecate a predecessor while its replacement still has
-    `'gee:status': 'beta'`.
+*   Version links may point from a `deprecated` dataset to a `beta`
+    replacement, but must not point to an `incomplete` dataset, and
+    `latest-version` must not point to a `deprecated` dataset (enforced by
+    `checker/tree/version_links.py`).
 *   Deprecating a dataset keeps its STAC entry, catalog page, `.js` example, and
     `_preview.js` script active. For `table` FeatureView requirements by
     `gee:status`, see [`checker/node/examples.py`](../checker/node/examples.py),

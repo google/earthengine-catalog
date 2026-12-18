@@ -2,11 +2,17 @@ local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
 local versions = import 'versions.libsonnet';
-local version_table = import 'USFS_GTAC_LCMS_PRUSVI_versions.libsonnet';
+local version_table = import '../gtac-data-publish/templates/LCMS_versions.libsonnet';
 
 local subdir = 'USFS';
 local id = 'USFS/GTAC/LCMS/v2020-6';
-local version_config = versions(subdir, version_table, id);
+local version_config = versions(
+  subdir,
+  version_table,
+  id,
+  successor_version_key='v2022.8',
+  current_version='v2020.6',
+);
 local version = version_config.version;
 local basename = std.strReplace(id, '/', '_');
 local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
