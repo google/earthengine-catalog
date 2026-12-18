@@ -20,14 +20,17 @@ All datasets are represented as STAC Collections. (The catalog does not
 currently use
 [STAC Items](https://github.com/radiantearth/stac-spec/blob/master/item-spec/item-spec.md).)
 
-The top level catalog/catalog.jsonnet
-points to a all of the `catalog.jsonnet` for each subdirectory.
-Each subdirectory's `catalog.jsonnet` file has child links to each
-of the STAC Collection jsonnet files in that subdirectory. Currently, only
-three subdirectories have an additional subdirectory level:
-[NASA](../catalog/NASA),
-[NOAA](../catalog/NOAA), and
-[USGS](../catalog/USGS).
+The top level `catalog/catalog.jsonnet` points to all of the `catalog.jsonnet`
+files for each subdirectory in sorted order. Each subdirectory's
+`catalog.jsonnet` file has child links to each of the STAC Collection jsonnet
+files in that subdirectory. Dataset `.jsonnet` files live in a flat, one-level
+subdirectory under `catalog/<subdir>/<id_with_underscores>.jsonnet`:
+
+- For publisher assets under `projects/<project>/assets/...`, drop the leading
+  `projects/` segment from `<subdir>` while keeping `projects_` in the filename:
+  `catalog/<project>/projects_<project>_assets_<name>.jsonnet`.
+- Nested subdirectories (such as `templates/` or `includes/`) are used only for
+  shared `.libsonnet` and `.md` files, never for dataset `.jsonnet` files.
 
 ### Support files
 
@@ -42,6 +45,11 @@ information and practices across the catalog.
   Functions that are used across many jsonnet files.
 - [spdx.libsonnet](../catalog/spdx.libsonnet):
   A table of license id codes, names, and urls.
+- [units.libsonnet](../catalog/units.libsonnet):
+  Standardized physical unit strings for bands and schema properties.
+- [versions.libsonnet](../catalog/versions.libsonnet):
+  Helper for resolving multi-version links (`latest-version`,
+  `predecessor-version`, `successor-version`).
 
 Additionally, subdirectories can have their own libsonnet files for constants
 and/or functions that are meant only for that specific subdirectory. Example:
@@ -53,6 +61,19 @@ blocks of markdown. A markdown editor can then work directly on the text.
 Example:
 catalog/LANDSAT/terms_of_use.md.
 
+Additional Jsonnet authoring conventions:
+
+- `catalog/<subdir>/description.md` is used by the provider `catalog.jsonnet`
+  and is not rendered on individual dataset pages.
+- When concatenating `||| ... |||` blocks with `importstr` or string variables,
+  keep blank lines between paragraphs so Markdown renders cleanly.
+- Keep `local id = '...'` as a literal string rather than constructing it
+  dynamically so contributors and search tools can locate dataset files by
+  asset ID.
+- When a child `.jsonnet` overrides fields inherited from a parent `.libsonnet`,
+  update any inherited `description` text as well so counts, units, or field
+  summaries stay accurate.
+
 ### Character encoding
 
 Use plain UTF-8 characters (for example, `é`, `°`, `µ`, `²`) directly in catalog
@@ -63,6 +84,13 @@ HTML character entities such as `&eacute;` or `&deg;`.
 Keep `&lt;` / `&gt;` escaping only around literal placeholder text inside angle
 brackets (such as `&lt;date of access&gt;` in citations) so Markdown and HTML
 renderers do not strip or parse it as an HTML tag.
+
+Keep ASCII exponents (`^3`, `^-1`) in unit strings. Note that display-field
+checkers ([`title.py`](../checker/node/title.py),
+[`providers.py`](../checker/node/providers.py),
+[`visualizations.py`](../checker/node/visualizations.py)) accept UTF-8 text but
+restrict punctuation to their allowlists (for example, `°` is allowed in
+`title` and `display_name`, not in `providers.py`).
 
 ## STAC fields
 
@@ -99,10 +127,25 @@ renderers do not strip or parse it as an HTML tag.
     example:
     [WDPA](../catalog/WCMC/)
 
+*   `gee:type`
+
+    Set `gee:type` via `ee_const.gee_type.*` matching the asset type. For
+    `bigquery_table` datasets, see
+    [guide_to_ingest_geospatial_data_into_bigquery.md](guide_to_ingest_geospatial_data_into_bigquery.md).
+
+*   `gee:status`
+
+    Optional lifecycle state (`'beta'`, `'deprecated'`, `'incomplete'`, or
+    `'ready'`; omit when active). New datasets must set `'gee:status': 'beta'`
+    until activation; starter templates in `catalog/TEMPLATE/` default to
+    `'incomplete'` (which must not be linked in `catalog.jsonnet`).
+
 *   `version`
 
     Version is the string containing the unique provider-created identifier of
-    the dataset version. Examples: "C01", "2.4a"
+    the dataset version. Examples: "C01", "2.4a". Prefer decimal strings without
+    a leading `V` (for example, `'1.1'` for an ID ending in `v1_1`). See
+    [Versioning and Deprecation](#versioning-and-deprecation).
 
 *   `title`
 
@@ -140,15 +183,18 @@ renderers do not strip or parse it as an HTML tag.
     result makes sense).
 
     Do not include content in the description that duplicates text from other
-    sections (examples, properties, etc).
+    sections (examples, properties, etc). Define acronyms on first use, wrap
+    bare URLs as Markdown links, and omit unreleased features or upstream source
+    filenames.
 
 Publications related to the data are documented using the
 [Scientific Citation Extension](https://github.com/stac-extensions/scientific)
 
 *   `sci:doi`
 
-    The best DOI that describes the *data*. Only use a research paper DOI if
-    there is no dataset or data paper DOI.
+    The best bare DOI (`10.<digits>/...`, without `https://doi.org/` or
+    `.html`/`.pdf` suffixes) that describes the *data*. Only use a research
+    paper DOI if there is no dataset or data paper DOI.
 
     Example format: 10.5067/MODIS/MODOCGA.006
 
@@ -162,7 +208,10 @@ Publications related to the data are documented using the
     marks icon under the search result.
 
     If a DOI is present in the citation, use the following format:
-    `[doi:10.1016/j.rse.2019.111493](https://doi.org/10.1016/j.rse.2019.111493)`
+    `[doi:10.1016/j.rse.2019.111493](https://doi.org/10.1016/j.rse.2019.111493)`.
+    Include a resolvable DOI or URL if possible (do not use placeholders such as
+    `"forthcoming"`), and verify that the DOI and title match this exact dataset
+    rather than a copy-pasted sibling.
 
     A publication is highly recommended. The main exception is datasets released
     by statistical agencies (eg, TIGER data from census.gov). In other cases,
@@ -176,7 +225,10 @@ Publications related to the data are documented using the
 
 *   `sci:publications`
 
-    Additional citations, if any.
+    Additional citations, if any. Omit the separate `doi` field on third-party
+    methodology papers (keeping the DOI link inside `citation`), because catalog
+    pages display every `sci:publications[].doi` under the dataset's DOIs tab as
+    a dataset identifier.
 
 *   `gee:categories`
 
@@ -210,6 +262,10 @@ Provider information is set in `providers`.
       Can be an acronym (e.g., NASA)
     * url: URL of the primary provider page describing the dataset
 
+*   `ee.processor_provider(name, url)` (optional) for processing organizations,
+    followed by `ee.host_provider(ee_const.ee_catalog_url + basename)` at the
+    end of the list (where `basename = std.strReplace(id, '/', '_')`).
+
 ### Links
 
 In most cases the link section is just:
@@ -242,6 +298,7 @@ They are:
 *   `root` - The top level catalog.json.
 *   `self_rel` - A link to where the JSON file for this dataset lives.
 *   `source` - Where to find the original data.
+*   `cite_as` - DOI URL (`rel: 'cite-as'`).
 
 For the [version extension](https://github.com/stac-extensions/version):
 
@@ -249,13 +306,32 @@ For the [version extension](https://github.com/stac-extensions/version):
 *   `predecessor` - The dataset that is one version older
 *   `successor` - The dataset that is one version newer
 
+#### URL and DOI Conventions
+
+*   Prefer `https://` over `http://` or `ftp://` whenever TLS is available, and
+    never use root-relative paths such as `/earth-engine/...`.
+*   Point provider, source, and documentation links to dataset-specific landing
+    pages rather than generic organization homepages (watch for old URLs that
+    return HTTP 200 after silently redirecting to a generic agency homepage).
+*   Preserve `https://doi.org/<doi>` URLs rather than replacing them with
+    dereferenced publisher landing URLs that may change over time.
+*   When a provider domain retires, verify the specific replacement page on the
+    active domain rather than doing a blind hostname swap.
+*   For deprecated or archived versions, keep links pointing to that version's
+    archive page instead of redirecting them to the newest release.
+*   Never link to
+    `https://code.earthengine.google.com/?scriptPath=Examples:Datasets/..._preview`:
+    preview scripts are excluded from published Code Editor examples.
+
 ### Extent - Spatial / Temporal Metadata
 
 There are two helper functions for defining the spatial temporal extent of a
 dataset. For `start` and `end` time range arguments, use the ISO8601 standard
-format with `Z` to specify UTC. Use `null` for the end time of ongoing datasets.
-The code generating STAC JSON and HTML entries will look up the current end time
-when it runs.
+format with `Z` to specify UTC. Use `null` as the end time only for genuinely
+ongoing `image_collection` datasets (other `gee:type` values require an explicit
+end date unless listed in `ONGOING_DATASET_EXCEPTIONS` in
+[`checker/node/extent.py`](../checker/node/extent.py)). The code generating STAC
+JSON and HTML entries will look up the current end time when it runs.
 
 ```
 YYYY-MM-DDTHH:MM:SSZ
@@ -282,19 +358,30 @@ ranges. Earth Engine always uses just one bounding box and one time range.
                      '1985-01-01T00:00:00Z', '2012-01-01T00:00:00Z'),
     ```
 
+Temporal extent notes:
+
+*   The end timestamp is exclusive (for example, a dataset covering all of 2021
+    uses `'2022-01-01T00:00:00Z'`), and `start == end` is valid for
+    instantaneous snapshots.
+*   For asset-level `system:time_start` and `system:time_end` timestamps needed
+    by `.filterDate()`, see
+    [adding_datasets.md](adding_datasets.md#data-normalization).
+
 ### `gee:interval` and `gee:min_zoom_level`
 
 These optional fields go at the top level, not inside `summaries`:
 
 *   `gee:interval`
 
-    Temporal repetition for periodic collections. Example: 1 day, 30 minutes
+    Temporal repetition for periodic collections (not allowed on `image` or
+    `table` datasets). Example: 1 day, 30 minutes
 
 *   `gee:interval.type`
 
     String, one of:
 
-    *   'cadence' (all images have the same footprint)
+    *   'cadence' (all images have the same footprint; avoid on tiled or swath
+        collections)
     *   'revisit_interval' (images have different footprints)
     *   'climatological_interval' (rare, used for climatologies)
 
@@ -314,11 +401,49 @@ These optional fields go at the top level, not inside `summaries`:
 
 *   `gee:interval.description`
 
-    String, required if 'unit'=='custom_time_unit'. Not rendered in the HTML catalog.
+    String, required if 'unit'=='custom_time_unit'. Not rendered in the HTML
+    catalog. Omit `gee:interval` on irregular or mixed-window collections and
+    explain the schedule in `description` instead.
 
 *   `gee:min_zoom_level`
 
-    The Google Maps API zoom level below which the collection will not be shown
-    in the Explorer. Used to limit the number of assets shown on the map at the
-    same time. For example, for Landsat min_zoom_level is 5.
+    Legacy optional field specifying the Google Maps API zoom level below which
+    the collection was hidden in the retired Earth Engine Explorer. Used to
+    limit the number of assets shown on the map at the same time. For example,
+    for Landsat min_zoom_level is 5.
+
+## Versioning and Deprecation
+
+Multi-version datasets use `ee_const.ext_ver` in `stac_extensions` and
+[`catalog/versions.libsonnet`](../catalog/versions.libsonnet):
+
+*   Put the ordered version list (oldest to newest) in a family
+    `*_versions.libsonnet` file (for example,
+    [`catalog/CSIC/CSIC_SPEI_versions.libsonnet`](../catalog/CSIC/CSIC_SPEI_versions.libsonnet))
+    and pass it to `versions.libsonnet` to generate `version` and
+    `version_links` (`latest-version`, `predecessor-version`,
+    `successor-version`).
+*   For unversioned datasets updated in place, either omit both `version` and
+    `ee_const.ext_ver`, or include `ee_const.ext_ver` with
+    `version: ee_const.version_unknown` (`'Unknown'`).
+*   To deprecate a version:
+    *   Include `ee_const.ext_ver`, `version` (use `ee_const.version_unknown`
+        if unversioned), `'gee:status': 'deprecated'`, and append
+        `' [deprecated]'` to `title`.
+    *   When a replacement exists, include a `successor-version` link
+        (typically alongside `latest-version` via `versions.libsonnet`;
+        `latest-version` alone fails validation without a predecessor or
+        successor link). Discontinued datasets with no replacement may omit
+        version links.
+    *   When a `versions.libsonnet` table contains duplicate version strings
+        (for example, two `'2.0'` or `'Unknown'` entries), append
+        `ee_const.version_deprecated_suffix` (`' (deprecated)'`) only to the
+        map key for the deprecated entry, never directly in `version`.
+*   Never deprecate a predecessor while its replacement still has
+    `'gee:status': 'beta'`.
+*   Deprecating a dataset keeps its STAC entry, catalog page, `.js` example, and
+    `_preview.js` script active. For `table` FeatureView requirements by
+    `gee:status`, see [`checker/node/examples.py`](../checker/node/examples.py),
+    [`checker/node/feature_view.py`](../checker/node/feature_view.py), and
+    [`checker/node/links.py`](../checker/node/links.py).
 
