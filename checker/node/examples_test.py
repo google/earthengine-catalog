@@ -118,6 +118,12 @@ class ValidExamplesTest(test_utils.NodeTest):
         dataset_id=TABLE_WITHOUT_FEATUREVIEW_ID,
         gee_type=TABLE)
 
+  def test_empty_id_skipped(self):
+    self.assert_collection({}, dataset_id='')
+
+  def test_non_string_id_skipped(self):
+    self.assert_collection({}, dataset_id=None)  # pyrefly: ignore[bad-argument-type]
+
 
 class ErrorExamplesTest(test_utils.NodeTest):
 

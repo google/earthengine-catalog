@@ -9,7 +9,7 @@ import enum
 import json
 import pathlib
 import sys
-from typing import Iterator, Optional
+from typing import Iterator, Optional, Union
 import unicodedata
 
 import os
@@ -33,6 +33,9 @@ CHECKER_CODE_ROOT = 'https://github.com/google/earthengine-catalog/blob/main'
 
 # Legacy id for a top-level dataset
 FIRMS = 'FIRMS'
+
+# Datasets not planned to be made public that intentionally have no examples.
+EXAMPLES_EXEMPT_IDS = frozenset({'GOOGLE/GLOBAL_CCDC/V1'})
 
 
 _StrEnum = (
@@ -99,6 +102,79 @@ def previews_root() -> pathlib.Path:
 
   # blaze has Fileset support
   return data_root() / 'examples/javascript_previews'
+
+
+@dataclasses.dataclass(frozen=True)
+class ExamplePaths:
+  """Expected normalized relative JS example paths for a STAC Collection.
+
+  All fields are POSIX relative paths under `examples/` of the form
+  `<subdir>/<id_with_underscores><suffix>`, lowercased when
+  `should_allow_case_mismatch` matches a path component (e.g., `OpenET`).
+
+  Attributes:
+    example: Main Code Editor example script (`...js`).
+    preview: Thumbnail preview script (`..._preview.js`).
+    feature_view: FeatureView example script (`..._FeatureView.js`).
+  """
+
+  example: str
+  preview: str
+  feature_view: str
+
+
+def collection_subdir(dataset_id: str) -> str:
+  """Returns the catalog/examples subdirectory name for a dataset id."""
+  parts = dataset_id.split('/')
+  if dataset_id.startswith('projects/') and len(parts) > 1:
+    return parts[1]
+  return parts[0]
+
+
+def normalize_example_path(rel_path: Union[str, pathlib.Path]) -> str:
+  """Returns a POSIX relative path, lowercased if case-mismatch is allowed."""
+  path = pathlib.Path(rel_path)
+  posix_path = path.as_posix()
+  if should_allow_case_mismatch(path):
+    return posix_path.lower()
+  return posix_path
+
+
+def example_paths_for_id(dataset_id: str) -> ExamplePaths:
+  """Returns normalized expected example, preview, and FeatureView paths."""
+  subdir = collection_subdir(dataset_id)
+  basename = url_id_for_dataset_id(dataset_id)
+  return ExamplePaths(
+      example=normalize_example_path(pathlib.Path(subdir, basename + '.js')),
+      preview=normalize_example_path(
+          pathlib.Path(subdir, basename + '_preview.js')
+      ),
+      feature_view=normalize_example_path(
+          pathlib.Path(subdir, basename + '_FeatureView.js')
+      ),
+  )
+
+
+def list_example_scripts(root: pathlib.Path) -> list[str]:
+  """Returns sorted POSIX relative paths of non-preview .js scripts."""
+  if not root.is_dir():
+    raise FileNotFoundError(f'Examples directory does not exist: {root}')
+  return sorted(
+      path.relative_to(root).as_posix()
+      for path in root.rglob('*.js')
+      if not path.name.endswith('_preview.js')
+  )
+
+
+def list_preview_scripts(root: pathlib.Path) -> list[str]:
+  """Returns sorted POSIX relative paths of *_preview.js scripts."""
+  if not root.is_dir():
+    raise FileNotFoundError(f'Previews directory does not exist: {root}')
+  return sorted(
+      path.relative_to(root).as_posix()
+      for path in root.rglob('*.js')
+      if path.name.endswith('_preview.js')
+  )
 
 
 def url_id_for_dataset_id(dataset_id: str) -> str:
