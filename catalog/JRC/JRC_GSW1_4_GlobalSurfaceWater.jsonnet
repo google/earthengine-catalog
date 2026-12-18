@@ -31,10 +31,10 @@ local license = spdx.proprietary;
     surface water over the last 38 years. Areas where water has
     never been detected are masked.
 
-    **Note:**: the mask value for the occurrence band is equal to the band
-    value. That is, if the occurrence band is 0.5, the mask is also 0.5,
-    so the dataset is double-counting the partial occurrence.
-    This is probably not the intuitively expected behavior.
+    **Note:** The `occurrence` band mask equals `occurrence / 100` (e.g., 50%
+    has mask 0.5), so weighted reducers (`sum`, `mean`) weight pixels by
+    `occurrence / 100`. Reset it with `occurrence.updateMask(1)` or use
+    `.unweighted()`.
   |||,
   license: license.id,
   links: ee.standardLinks(subdir, id) +
@@ -61,7 +61,11 @@ local license = spdx.proprietary;
     'eo:bands': [
       {
         name: 'occurrence',
-        description: 'The frequency with which water was present.',
+        description: |||
+          The frequency with which water was present. Its mask equals
+          `occurrence / 100`; reset with `.updateMask(1)` before weighted
+          reductions.
+        |||,
         'gee:units': units.percent,
       },
       {
