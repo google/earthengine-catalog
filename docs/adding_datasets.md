@@ -47,9 +47,8 @@ as a starting point. See [template files with field annotations](../catalog/TEMP
 and the [documentation index](../AGENTS.md). The order of the fields that are
 located at the same level does not matter.
 
-1. Make sure the `gee:terms_of_use` field describes the data license and the
-`links` fields contains `ee.link.license()` pointing at the URL with the
-licensing terms.
+1. Add `ee.link.license()` in `links` pointing to the licensing terms URL and
+follow [Licensing and Terms of Use](data_and_licensing.md#licensing-and-terms-of-use).
 
 1. New dataset will not be activated at first. To indicate that, set
 `'gee:status': 'beta'` at the top level.
@@ -92,36 +91,7 @@ by the preview script).
 
 ## Data normalization
 
-One of the benefits of Earth Engine for end users is uniform presentation of
-data with few surprises. This is achieved by making sure the datasets are
-normalized to a common form as much as possible during the
-ingestion/preparation phase, which means a little bit more work up front for
-data producers.
-
-Here is some advice for data normalization.
-
-1. For global datasets, prefer single assets over tiled mosaics.
-
-1. Images with the same band signatures should be in the same image collection.
-However, collections should be homogeneous - if not all assets in a collection
-have the same band names and types, either reingest the assets to make the
-bands the same or use multiple collections.
-
-1. Use human-readable band names, not the default 'b1', 'b2', etc.
-
-1. Set UTC start and end times on all assets.
-
-1. Make sure bands with non-continuous values (e.g., classification or bitmask
-bands) are ingested with the pyramiding policy MODE, not the default policy
-MEAN.
-
-1. Don't mix continuous and classification values in the same band - create two
-separate bands in such cases.
-
-1. To allow for default visualization of classification bands with predefined
-colors, use properties with comma-separated strings. See the
-[documentation for the `asset set` commands](https://developers.google.com/earth-engine/guides/command_line#asset)
-for details.
+See [Data Normalization](data_and_licensing.md#data-normalization).
 
 ## Common errors.
 
