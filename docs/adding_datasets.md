@@ -56,24 +56,9 @@ follow [Licensing and Terms of Use](data_and_licensing.md#licensing-and-terms-of
 1. Add a pointer to the new file to the `catalog.jsonnet` file in the same
 directory.
 
-1. In the examples/ directory, create a JavaScript file that will be used as
-the main example.
-
-1. In the same directory, create another JavaScript file that generates a
-256x256 preview thumbnail. This thumbnail will be used in the catalog to
-identify the dataset, so choose a representative and good-looking
-visualization. Make sure to hide the basemap (e.g., by using a single-color
-background). If your dataset has transparent nodata areas, blend a solid
-gray background under it in your preview script using the following pattern:
-
-   ```javascript
-   var gray = 150;
-   var background = ee.Image.rgb(gray, gray, gray).visualize({min: 0, max: 255});
-   var visualizedImage = yourRawImage.visualize(yourVisParams);
-   var imageWithBackground = ee.ImageCollection([background, visualizedImage]).mosaic();
-
-   print(ui.Thumbnail({image: imageWithBackground, params: imageParams}));
-   ```
+1. In the `examples/` directory, create the main Code Editor `.js` example and a
+`_preview.js` script that prints a 256x256 opaque preview thumbnail following
+[visualizations and scripts](visualizations_and_scripts.md).
 
 1. Create a GitHub pull request with all the files you changed or added.
 
