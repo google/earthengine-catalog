@@ -33,7 +33,8 @@ local license = spdx.cc_by_4_0;
 
     Note: DisALEXI cannot be generated before 2001 and is not included in the
     ensemble calculation in 1999 or 2000.
-  ||| + collection_notes.footer(collection_notes.version.v2_0),
+  ||| + collection_notes.footer(
+    collection_notes.version.v2_0, is_ensemble=true),
   license: license.id,
   links: ee.standardLinks(subdir, id) + version_config.version_links,
   'gee:categories': ['water-vapor'],

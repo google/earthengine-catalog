@@ -1,9 +1,23 @@
+var start = '2024-01-01';
+var end = '2025-01-01';
 var dataset = ee.ImageCollection('projects/openet/assets/geesebal/conus/gridmet/monthly/v2_1')
-  .filterDate('2024-01-01', '2025-01-01');
+  .filterDate(start, end);
 
-// Compute the annual evapotranspiration (ET) as the sum of the monthly ET
-// images for the year.
-var et = dataset.select('et').sum();
+// Mosaic MGRS tiles per distinct month to avoid double-counting narrow UTM
+// zone-seam overlaps, then sum only pixels valid in every month of the window.
+// Masked months (typically winter cloud/snow gaps) otherwise sum as zero; fill
+// missing months or narrow to the growing season rather than dropping
+// incomplete regions (which can bias comparisons).
+var expectedMonths = ee.Date(end).difference(ee.Date(start), 'month').round();
+var months = dataset.aggregate_array('system:time_start').distinct();
+var monthly = ee.ImageCollection(
+  months.map(function(t) {
+    return dataset.filter(ee.Filter.eq('system:time_start', t))
+      .select('et')
+      .mosaic();
+  })
+);
+var et = monthly.sum().updateMask(monthly.count().eq(expectedMonths));
 
 var visualization = {
   min: 0,
