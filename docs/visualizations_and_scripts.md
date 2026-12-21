@@ -25,9 +25,11 @@ Additional conventions:
     `<id>_FeatureView` via `ui.Map.FeatureViewLayer(...)`, or
     `FeatureViews/<basename>_FeatureView` for `projects/<project>/assets/...`
     ([example](../examples/edf-methanesat-ee/projects_edf-methanesat-ee_assets_mair_L4point_FeatureView.js)).
-*   Prefer `.updateMask()` over `.mask()` and `.filter()` over deprecated
-    `.filterMetadata()`. Avoid `.filterBounds(roi)` so users can pan the map
-    beyond a small region.
+*   Use `.updateMask()` or `.selfMask()`, not `.mask()`, and prefer `.filter()`
+    over deprecated `.filterMetadata()`. Avoid `.filterBounds(roi)` so users can
+    pan the map beyond a small region.
+*   Interactive UI widgets (such as `ui.Map` and `ui.SplitPanel`) are allowed in
+    non-preview `.js` examples.
 
 ### Thumbnail Images
 

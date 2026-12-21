@@ -27,5 +27,35 @@ modular documentation in `docs/`.
    matching the files in scope (plus
    [`catalog/TEMPLATE/`](../../../catalog/TEMPLATE/) for new datasets).
 4. **Verify live assets and scripts:** Confirm referenced assets are uploaded
-   and readable in Earth Engine, and remind the author to visually verify any
-   `.js` and `*_preview.js` scripts in the Earth Engine Code Editor.
+   and readable in Earth Engine, and visually verify any `.js` and
+   `*_preview.js` scripts in the Earth Engine Code Editor.
+
+## Additional Audit Checks
+
+Focus on defects that automated checkers under `checker/` do not catch:
+
+*   **Live assets and scripts:**
+    *   **Assets:** Confirm collections are non-empty, no band is entirely
+        masked, asset IDs match across `.jsonnet`, `.js`, and `*_preview.js`,
+        non-target classes are properly masked, and valid zero values are not
+        masked out as nodata.
+    *   **Example scripts (`.js`):** Confirm `.filterDate(...)` hits real
+        unmasked data and `min`/`max` plus layer labels match any unit scaling.
+    *   **Preview scripts (`*_preview.js`):** Confirm visualization runs before
+        `ui.Thumbnail` (via `.visualize(...)` for raw rasters or `.style(...)`
+        for tables, since thumbnail generation ignores `min`/`max`/`palette` in
+        `ui.Thumbnail` `params`), the blended image is passed rather than the
+        unblended layer when a background layer is built, and the thumbnail is
+        not ~99% one class.
+*   **Paper alignment and upstream licensing:** Cross-check `description`
+    (including usage claims and limitations) against the linked paper or
+    preprint for contradictions, missing accuracy or pixel-count area caveats,
+    version mismatches, or shared suite citations omitting a dataset. Identify
+    third-party inputs from both the paper and live asset properties
+    (distinguishing copied or adapted inputs from ML training labels or cloud
+    masks), flag upstream sources without a stated license, and check required
+    upstream notices (see
+    [`docs/data_and_licensing.md`](../../../docs/data_and_licensing.md#terms-of-use-and-license-links)).
+*   **Siblings and scope:** Watch for placeholder dates, copy-pasted sibling
+    dates or versions, and swapped class codes or palettes across siblings.
+    Exclude unrelated files (such as `.gitignore`).

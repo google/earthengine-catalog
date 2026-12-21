@@ -114,9 +114,11 @@ such as `B1`/`B01` on Landsat, Sentinel, HLS, or ASTER are acceptable).
 1. Set UTC `system:time_start` and `system:time_end` (epoch milliseconds) on
 every child image in an `ImageCollection`, and `system:time_start` (plus
 `system:time_end` when applicable) on individual features in time-indexed
-`FeatureCollection` tables, so `.filterDate()` works reliably. Check the entire
-collection (not only `.first()`) for null timestamps, unexpected cadence gaps,
-stalled updates, or empty placeholder tiles.
+`FeatureCollection` tables, so `.filterDate()` works reliably (equal
+`system:time_start` and `system:time_end` values are valid for instantaneous
+snapshots). Check the entire collection (not only `.first()`) for null
+timestamps, unexpected cadence gaps, stalled updates, or empty placeholder
+tiles.
 
 1. Make sure bands with non-continuous values (e.g., classification or bitmask
 bands) are ingested with the pyramiding policy MODE, not the default policy
@@ -204,10 +206,10 @@ Jsonnet file, pick a license, and use it to set the license fields:
 
     Keep `gee:terms_of_use` scoped to this dataset's own license—put required
     attributions for upstream third-party inputs (such as Copernicus Sentinel,
-    WorldDEM-30, OpenStreetMap, or JAXA products) in `description`, and verify
-    upstream license compatibility (for example, `CC-BY-NC-SA-4.0` or `ODbL-1.0`
-    upstream data conflicts with publishing a derived dataset under
-    `CC-BY-4.0`).
+    WorldDEM-30, AlphaEarth Foundations, OpenStreetMap, or JAXA products) in
+    `description`, and verify upstream license compatibility (for example,
+    `CC-BY-NC-SA-4.0` or `ODbL-1.0` upstream data conflicts with publishing a
+    derived dataset under `CC-BY-4.0`).
 
 ### Restricted Licenses and Dataset Registries
 

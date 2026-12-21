@@ -71,8 +71,8 @@ Additional Jsonnet authoring conventions:
   dynamically so contributors and search tools can locate dataset files by
   asset ID.
 - When a child `.jsonnet` overrides fields inherited from a parent `.libsonnet`,
-  update any inherited `description` text as well so counts, units, or field
-  summaries stay accurate.
+  update inherited `description` text only when the override invalidates its
+  counts, units, or field summaries.
 
 ### Character encoding
 
@@ -350,8 +350,9 @@ ranges. Earth Engine always uses just one bounding box and one time range.
 
 *   `extent(xmin, ymin, xmax, ymax, start, end)`
 
-    Give a custom bounding box in Longitude and Latitude in WGS84 EPSG:4326.
-    e.g.
+    Give a custom bounding box in Longitude and Latitude in WGS84 EPSG:4326. Use
+    `ee.extent(...)` instead of `ee.extent_global` and omit the `'global'`
+    keyword for regional or non-Antarctic datasets. e.g.
 
     ```jsonnet
     extent: ee.extent(3.35, 50.74, 7.24, 53.55,
