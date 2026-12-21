@@ -20,3 +20,8 @@ days in the month have interpolated values (reducing “count=0” months in
 cloudy/snowy or low-coverage periods).
 * Application of an emissivity correction to address a known issue in
 Landsat LST data.
+
+Note: Because of the additional cloud and snow screening and the
+all-days-interpolated requirement, missing monthly pixels are common during
+winter in cloudy, snowy, and high-elevation areas, and across multi-year
+windows.
