@@ -16,6 +16,19 @@ For example, the demo code for
 must be in the file
 [examples/CGIAR/CGIAR_SRTM90_V4.js](../examples/CGIAR/CGIAR_SRTM90_V4.js).
 
+Additional conventions:
+
+*   For `bigquery_table`, load `gee:bq_table_name` via
+    `ee.FeatureCollection.loadBigQueryTable(...)`
+    ([example](../examples/TALLO/TALLO_TALLO_V1.js)).
+*   For FeatureView tables, add `<basename>_FeatureView.js` loading
+    `<id>_FeatureView` via `ui.Map.FeatureViewLayer(...)`, or
+    `FeatureViews/<basename>_FeatureView` for `projects/<project>/assets/...`
+    ([example](../examples/edf-methanesat-ee/projects_edf-methanesat-ee_assets_mair_L4point_FeatureView.js)).
+*   Prefer `.updateMask()` over `.mask()` and `.filter()` over deprecated
+    `.filterMetadata()`. Avoid `.filterBounds(roi)` so users can pan the map
+    beyond a small region.
+
 ### Thumbnail Images
 
 Each dataset requires a thumbnail image (64x64) and sample png image (256x256).
@@ -45,8 +58,11 @@ The sample image should be defined by a preview script written in JavaScript.
 
 *   Don't zoom so far that individual pixels are visible.
 
-*   Scripts should be relatively simple and deterministic. Avoid using GetInfo()
-    and importing palettes.
+*   Scripts should be relatively simple and deterministic. Emit a single static
+    `print(ui.Thumbnail(...))` from an `ee.Image` (no `ImageCollection`
+    animations), avoid `.getInfo()` and `require(...)` imports (such as palette
+    packages), and stick to `ui.Thumbnail`, `print`, `Map.addLayer`,
+    `Map.setCenter`, `Map.setOptions`, and `Map.centerObject`.
 
 *   The preview should look visually nice. Try to find a view that, if printed,
     would be an acceptable picture to display on a wall.
@@ -87,13 +103,15 @@ Default set of visualization parameters used when displaying a dataset. They are
 not used by any EE tools, but can be used by external STAC browsers.
 
 Parameters usable in
-[EE visualizations](https://developers.google.com/earth-engine/image_visualization)
+[EE visualizations](https://developers.google.com/earth-engine/guides/image_visualization)
 
 *   `gee:visualizations`
 
     Must contain `image_visualization`, `table_visualization`,
     `polygon_visualization`, or `visualize_as`, depending on the asset type.
-    Also contains coordinates in the `lookat` field.
+    For `table` datasets enabling FeatureView, add `visualize_as: 'FeatureView'`
+    as a separate entry alongside `table_visualization` or
+    `polygon_visualization`. Also contains coordinates in the `lookat` field.
 
 *   `display_name`
 
@@ -139,7 +157,7 @@ visualization of a table. Parameters color, fill_color, point_size, point_shape,
 width should be used like this:
 
 ```js
-Map.addLayer(table.style({color:'red', fillColor: 'blue', width:100}));
+Map.addLayer(table.style({color: 'red', fillColor: 'blue', width: 1.0}));
 ```
 
 *   `color`
@@ -162,11 +180,9 @@ Map.addLayer(table.style({color:'red', fillColor: 'blue', width:100}));
 
 *   `point_shape`
 
-    The default shape of the marker to draw at each point location. One of:
-    circle, square, diamond, cross, plus, pentagram, hexagram, triangle,
-    triangle_up, triangle_down, triangle_left, triangle_right, pentagon,
-    hexagon, star5, star6. This argument also supports the following Matlab
-    marker abbreviations: o, s, d, x, +, p, h, ^, v, <, >.
+    Default point marker shape (named shape or MATLAB marker character); see
+    [`visualizations_table.py`](../checker/node/visualizations_table.py) for
+    accepted values.
 
 #### `polygon_visualization`
 
@@ -202,7 +218,9 @@ polygon_visualization: {
 
 Sometimes we may want to provide individual band visualization parameters for
 image visualizations. Numeric parameters below are lists, even for a single
-value.
+value. Do not combine `gain`/`bias` with `min`/`max`, or `gamma` with `palette`
+(`Image.visualize()` rejects them); for `gee:scale`/`gee:offset` effects on
+`min`/`max`, see [Band](bands_and_properties.md#band).
 
 *   `min`
 
@@ -247,9 +265,9 @@ These should approximate the center of the thumbnail.
 
 ### FeatureView Parameters
 
-*   FeatureView parameters
+*   `gee:feature_view_ingestion_params`
 
-    Ingestion parameters for the corresponding
+    Ingestion parameters (inside `summaries`) for the corresponding
     [`FeatureView`](https://developers.google.com/earth-engine/guides/featureview_overview)
     asset, required unless skipped below. The main parameters are:
 
@@ -288,6 +306,6 @@ These should approximate the center of the thumbnail.
     [the external FeatureView Optimization guide](https://developers.google.com/earth-engine/guides/featureview_optimization).
 
     Set top-level `"gee:skip_featureview_generation": true` (outside
-    `summaries`) for `bigquery_table` datasets, or to skip feature view
-    generation in case of errors.
+    `summaries`) for `bigquery_table`, while a `table` has
+    `'gee:status': 'beta'` (remove on graduation), or on generation errors.
 
