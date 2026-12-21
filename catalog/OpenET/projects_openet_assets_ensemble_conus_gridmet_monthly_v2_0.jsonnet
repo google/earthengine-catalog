@@ -7,6 +7,7 @@ local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
 local units = import 'units.libsonnet';
+local collection_notes = import 'templates/collection_notes.libsonnet';
 local version_config = versions(subdir, version_table, id);
 local version = version_config.version;
 
@@ -32,9 +33,7 @@ local license = spdx.cc_by_4_0;
 
     Note: DisALEXI cannot be generated before 2001 and is not included in the
     ensemble calculation in 1999 or 2000.
-
-    [Additional information](https://etdata.org/methods/)
-  |||,
+  ||| + collection_notes.footer(collection_notes.version.v2_0),
   license: license.id,
   links: ee.standardLinks(subdir, id) + version_config.version_links,
   'gee:categories': ['water-vapor'],

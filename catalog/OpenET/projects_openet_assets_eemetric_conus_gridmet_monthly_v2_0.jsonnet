@@ -7,6 +7,7 @@ local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
 local units = import 'units.libsonnet';
+local collection_notes = import 'templates/collection_notes.libsonnet';
 local version_config = versions(subdir, version_table, id);
 local version = version_config.version;
 
@@ -69,9 +70,7 @@ local license = spdx.cc_by_4_0;
     the atmospherically corrected surface reflectance and LST from Landsat
     Collection 2 Level 2, with fallback to Collection 2 Level 1 when needed for
     near real-time estimates.
-
-    [Additional information](https://etdata.org/methods/)
-  |||,
+  ||| + collection_notes.footer(collection_notes.version.v2_0),
   license: license.id,
   links: ee.standardLinks(subdir, id) + version_config.version_links,
   'gee:categories': ['water-vapor'],

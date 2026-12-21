@@ -6,7 +6,7 @@ local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
 local units = import 'units.libsonnet';
-local collection_v2_1 = importstr 'collection_v2_1.md';
+local collection_notes = import 'templates/collection_notes.libsonnet';
 
 local license = spdx.cc_by_4_0;
 
@@ -31,7 +31,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     produce ET data at a pixel size of 30 meters by 30 meters (0.22 acres per
     pixel). The monthly ET dataset provides data on total ET by month as an
     equivalent depth of water in millimeters.
-  ||| + collection_v2_1,
+  ||| + collection_notes.footer(collection_notes.version.v2_1),
   license: license.id,
   links: ee.standardLinks(subdir, id),
   'gee:categories': ['water-vapor'],
