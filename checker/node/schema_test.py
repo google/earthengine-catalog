@@ -59,7 +59,7 @@ class ErrorSchemaTest(test_utils.NodeTest):
         gee_type=IMAGE_COLLECTION)
 
   def test_bad_too_many_entries(self):
-    max_entries = 316
+    max_entries = 471
     entries = [
         {'description': f'A thing {i}', 'name': f'a{i}', 'type': 'INT'}
         for i in range(max_entries)]
