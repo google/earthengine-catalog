@@ -122,7 +122,7 @@ local license = spdx.proprietary;
 
     Copyright notice:
 
-    Image &copy; 20xx Planet Labs PBC (where xx denotes the year of the content
+    Image © 20xx Planet Labs PBC (where xx denotes the year of the content
     used)
   |||,
   'gee:unusual_terms_of_use': true,

@@ -42,13 +42,18 @@ from checker.node import gee_classes
 
 COLOR_NAMES = gee_classes.COLOR_NAMES
 
+BANDS = 'eo:bands'
 SUMMARIES = 'summaries'
 VISUALIZATIONS = 'gee:visualizations'
 POLYGON_VISUALIZATION = 'polygon_visualization'
 TABLE_VISUALIZATION = 'table_visualization'
 VISUALIZE_AS = 'visualize_as'
 
-TABLE_TYPES = (stac.GeeType.TABLE, stac.GeeType.TABLE_COLLECTION)
+TABLE_TYPES = (
+    stac.GeeType.TABLE,
+    stac.GeeType.TABLE_COLLECTION,
+    stac.GeeType.FOLDER,
+)
 
 COLOR = 'color'
 FILL_COLOR = 'fill_color'
@@ -93,6 +98,8 @@ class Check(stac.NodeCheck):
     if SUMMARIES not in node.stac: return
     summaries = node.stac[SUMMARIES]
     if not isinstance(summaries, dict): return
+    if node.gee_type == stac.GeeType.FOLDER and BANDS in summaries:
+      return
 
     if VISUALIZATIONS not in summaries: return
     visualizations = summaries[VISUALIZATIONS]
@@ -118,30 +125,20 @@ class Check(stac.NodeCheck):
         yield cls.new_issue(node, f'{TABLE_VISUALIZATION} must be a dict')
         continue
 
-      if COLOR in table_visualization:
-        color = table_visualization[COLOR]
-        if not isinstance(color, str):
-          yield cls.new_issue(node, f'{COLOR} must be a str')
-        else:
-          if not re.fullmatch(r'[0-9a-f]{6}', color):
-            if color not in COLOR_NAMES:
-              yield cls.new_issue(
-                  node,
-                  f'{COLOR} must be a 6 character hex or color name - ' +
-                  f'found "{color}"')
-
-      if FILL_COLOR in table_visualization:
-        fill_color = table_visualization[FILL_COLOR]
-        if not isinstance(fill_color, str):
-          yield cls.new_issue(node, f'{FILL_COLOR} must be a str')
-        else:
-          # TODO(schwehr): Does transparency work?
-          if not re.fullmatch(r'[0-9a-fA-F]{6}([0-9a-fA-F]{2})?', fill_color):
-            if fill_color not in COLOR_NAMES:
-              yield cls.new_issue(
-                  node, f'{FILL_COLOR} ' +
-                  'must be a 6 (or 8) character hex or color name - ' +
-                  f'found "{fill_color}"')
+      for field in (COLOR, FILL_COLOR):
+        if field in table_visualization:
+          value = table_visualization[field]
+          if not isinstance(value, str):
+            yield cls.new_issue(node, f'{field} must be a str')
+          elif (
+              not re.fullmatch(r'[0-9a-fA-F]{6}([0-9a-fA-F]{2})?', value)
+              and value not in COLOR_NAMES
+          ):
+            yield cls.new_issue(
+                node,
+                f'{field} must be a 6 (or 8) character hex or color name - '
+                f'found "{value}"',
+            )
 
       if POINT_SIZE in table_visualization:
         point_size = table_visualization[POINT_SIZE]
@@ -158,11 +155,11 @@ class Check(stac.NodeCheck):
         if not isinstance(point_shape, str):
           yield cls.new_issue(node, f'{POINT_SHAPE} must be a str')
         elif (point_shape not in SHAPES and
-              not re.fullmatch(r'[dhopsv+^<>]', point_shape)):
+              not re.fullmatch(r'[dhopsvx+^<>]', point_shape)):
           yield cls.new_issue(
               node,
               f'{POINT_SHAPE} must be one of {sorted(SHAPES)} or ' +
-              'a character in "dhopsv+^<>"'
+              'a character in "dhopsvx+^<>"'
           )
 
       if WIDTH in table_visualization:

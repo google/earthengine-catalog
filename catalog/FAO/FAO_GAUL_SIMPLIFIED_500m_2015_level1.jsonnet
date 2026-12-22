@@ -1,11 +1,15 @@
 local id = 'FAO/GAUL_SIMPLIFIED_500m/2015/level1';
 local subdir = 'FAO';
+local versions = import 'versions.libsonnet';
+local version_table = import 'templates/GAUL_SIMPLIFIED_500m_level1_versions.libsonnet';
 
 local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
 
 local license = spdx.proprietary;
+local version_config = versions(subdir, version_table, id);
+local version = version_config.version;
 
 local basename = std.strReplace(id, '/', '_');
 local base_filename = basename + '.json';
@@ -14,10 +18,15 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
 {
   stac_version: ee_const.stac_version,
   type: ee_const.stac_type.collection,
+  stac_extensions: [
+    ee_const.ext_ver,
+  ],
   id: id,
   title:
     'FAO GAUL 500m Simplified: Global Administrative Unit Layers 2015, ' +
-    'First-Level Administrative Units',
+    'First-Level Administrative Units [deprecated]',
+  version: version,
+  'gee:status': 'deprecated',
   'gee:type': ee_const.gee_type.table,
   // FeatureView looks confusing due to too much simplification.
   'gee:skip_featureview_generation': true,
@@ -37,15 +46,14 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     to the global layer based on the last country boundaries map provided by
     the UN Cartographic Unit (UNCS), d) generating codes using GAUL Coding
     System, and e) distribute data to the users
-    (see [Technical Aspects of the GAUL Distribution Set](https://researchgate.net/publication/390057047_The_Global_Administrative_Unit_Layers_GAUL_2024_Technical_guidelines)).
-    These technical guidelines refer to the 2024 version of the dataset, but
-    the information is still applicable to this older version.
+    (see [Technical Aspects of the GAUL Distribution Set](
+      https://data.apps.fao.org/catalog/dataset/42c53fcd-a1dd-47cf-a90d-dd099133d521/resource/94eacbfa-7836-47b4-831f-33f96ca8bd11/download/gaul2015_documentation.zip)).
     Note that some administrative units are multipolygon features.
   |||,
   license: license.id,
   links: ee.standardLinks(subdir, id) + [
     ee.link.example(id, subdir, basename + '_FeatureView'),
-  ],
+  ] + version_config.version_links,
   'gee:categories': ['infrastructure-boundaries'],
   keywords: [
     'borders',
@@ -59,7 +67,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   providers: [
     ee.producer_provider(
       'FAO UN',
-      'https://www.fao.org/agroinformatics/en'),
+      'https://data.apps.fao.org/catalog/iso/9648080c-5ac0-4089-9b83-3f04261c36b6'),
     ee.host_provider(self_ee_catalog_url),
   ],
   extent: ee.extent_global('2014-12-19T16:45:00Z', '2014-12-19T16:45:00Z'),

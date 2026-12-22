@@ -77,14 +77,14 @@ class SpatialTest(absltest.TestCase):
     self.assertEqual(expect, issues)
 
   def test_bbox_is_a_list(self):
-    self.spatial[BBOX] = NOT_A_LIST  # pytype: disable=container-type-mismatch
+    self.spatial[BBOX] = NOT_A_LIST  # pyrefly: ignore[bad-assignment]
     issues = list(check_spatial(self.node, self.extent))
     message = '"bbox" must be a list'
     expect = [stac.Issue(ID, FILE_PATH_OUT, CHECK_NAME, message)]
     self.assertEqual(expect, issues)
 
   def test_bbox_is_len1(self):
-    self.spatial[BBOX].append([1, 2, 3])  # pytype: disable=attribute-error
+    self.spatial[BBOX].append([1, 2, 3])
     issues = list(check_spatial(self.node, self.extent))
     message = '"bbox" must be a list of length 1'
     expect = [stac.Issue(ID, FILE_PATH_OUT, CHECK_NAME, message)]
@@ -113,7 +113,7 @@ class SpatialTest(absltest.TestCase):
 
   def test_coord_in_range(self):
     over = [-1000, -2000, 3000, 4000]
-    self.spatial[BBOX][0] = over  # pytype: disable=unsupported-operands
+    self.spatial[BBOX][0] = over  # pyrefly: ignore[unsupported-operation]
     issues = list(check_spatial(self.node, self.extent))
     expect = [
         stac.Issue(ID, FILE_PATH_OUT, CHECK_NAME, 'x1: -1000 < -180'),
@@ -125,7 +125,7 @@ class SpatialTest(absltest.TestCase):
 
   def test_coord_order(self):
     order = [1000, 2000, -3000, -4000]
-    self.spatial[BBOX][0] = order  # pytype: disable=unsupported-operands
+    self.spatial[BBOX][0] = order  # pyrefly: ignore[unsupported-operation]
     issues = list(check_spatial(self.node, self.extent))
     expect = [
         stac.Issue(ID, FILE_PATH_OUT, CHECK_NAME, 'x1 >= x2: 1000 >= -3000'),
@@ -195,18 +195,14 @@ class TemporalTest(absltest.TestCase):
     self.assertEqual(expect, issues)
 
   def test_interval_is_list_of_list(self):
-    # pytype: disable=unsupported-operands
-    self.temporal[INTERVAL][0] = NOT_A_LIST
-    # pytype: enable=unsupported-operands
+    self.temporal[INTERVAL][0] = NOT_A_LIST  # pyrefly: ignore[unsupported-operation]
     issues = list(check_temporal(self.node, self.extent))
     message = 'First interval must be a list of list'
     expect = [stac.Issue(ID, FILE_PATH_OUT, CHECK_NAME, message)]
     self.assertEqual(expect, issues)
 
   def test_first_interval_is_len2(self):
-    # pytype: disable=unsupported-operands
     self.temporal[INTERVAL][0].append('junk')
-    # pytype: enable=unsupported-operands
     issues = list(check_temporal(self.node, self.extent))
     message = 'First interval must have 2 elements: start and end'
     expect = [stac.Issue(ID, FILE_PATH_OUT, CHECK_NAME, message)]
@@ -281,6 +277,72 @@ class TemporalTest(absltest.TestCase):
     expect = [stac.Issue(ID, FILE_PATH_OUT, CHECK_NAME, message)]
     self.assertEqual(expect, issues)
 
+  def test_folder_must_have_end_date(self):
+    self.first_interval[1] = None  # pyrefly: ignore[unsupported-operation]
+    self.node.gee_type = stac.GeeType.FOLDER
+    issues = list(check_temporal(self.node, self.extent))
+    message = 'folder must have an end date'
+    expect = [stac.Issue(ID, FILE_PATH_OUT, CHECK_NAME, message)]
+    self.assertEqual(expect, issues)
+
+  def test_image_must_have_end_date(self):
+    self.first_interval[1] = None  # pyrefly: ignore[unsupported-operation]
+    self.node.gee_type = stac.GeeType.IMAGE
+    issues = list(check_temporal(self.node, self.extent))
+    message = 'image must have an end date'
+    expect = [stac.Issue(ID, FILE_PATH_OUT, CHECK_NAME, message)]
+    self.assertEqual(expect, issues)
+
+  def test_bigquery_table_must_have_end_date(self):
+    self.first_interval[1] = None  # pyrefly: ignore[unsupported-operation]
+    self.node.gee_type = stac.GeeType.BIGQUERY_TABLE
+    issues = list(check_temporal(self.node, self.extent))
+    message = 'bigquery_table must have an end date'
+    expect = [stac.Issue(ID, FILE_PATH_OUT, CHECK_NAME, message)]
+    self.assertEqual(expect, issues)
+
+  def test_image_collection_allows_missing_end_date(self):
+    self.first_interval[1] = None  # pyrefly: ignore[unsupported-operation]
+    self.node.gee_type = stac.GeeType.IMAGE_COLLECTION
+    issues = list(check_temporal(self.node, self.extent))
+    self.assertEqual(0, len(issues))
+
+  def test_ongoing_exception_allows_missing_end_date(self):
+    self.first_interval[1] = None  # pyrefly: ignore[unsupported-operation]
+    node = stac.Node(
+        'LARSE/GEDI/GEDI02_A_003',
+        FILE_PATH,
+        COLLECTION,
+        stac.GeeType.FOLDER,
+        {},
+    )
+    issues = list(check_temporal(node, self.extent))
+    self.assertEqual(0, len(issues))
+
+  def test_ongoing_index_table_exception_allows_missing_end_date(self):
+    self.first_interval[1] = None  # pyrefly: ignore[unsupported-operation]
+    node = stac.Node(
+        'LARSE/GEDI/GEDI02_A_003_INDEX',
+        FILE_PATH,
+        COLLECTION,
+        stac.GeeType.TABLE,
+        {},
+    )
+    issues = list(check_temporal(node, self.extent))
+    self.assertEqual(0, len(issues))
+
+  def test_legacy_exception_allows_missing_end_date(self):
+    self.first_interval[1] = None  # pyrefly: ignore[unsupported-operation]
+    node = stac.Node(
+        'ECMWF/ERA5_LAND/STATIC',
+        FILE_PATH,
+        COLLECTION,
+        stac.GeeType.IMAGE,
+        {},
+    )
+    issues = list(check_temporal(node, self.extent))
+    self.assertEqual(0, len(issues))
+
 
 class ExtentTest(test_utils.NodeTest):
 
@@ -302,8 +364,26 @@ class ExtentTest(test_utils.NodeTest):
     self.assert_collection(self.stac_json)
 
   def test_valid_without_end_date(self):
-    self.stac_json[EXTENT][TEMPORAL][INTERVAL][0][1] = None  # pyrefly: ignore[unsupported-operation]
-    self.assert_collection(self.stac_json)
+    stac_json = {
+        EXTENT: {
+            SPATIAL: {'bbox': [[-1.2, 7.8, 2.3, 8.9]]},
+            TEMPORAL: {INTERVAL: [['2009-01-01T00:00:00Z', None]]},
+        }
+    }
+    self.assert_collection(stac_json, gee_type=stac.GeeType.IMAGE_COLLECTION)
+
+  def test_invalid_image_without_end_date(self):
+    stac_json = {
+        EXTENT: {
+            SPATIAL: {'bbox': [[-1.2, 7.8, 2.3, 8.9]]},
+            TEMPORAL: {INTERVAL: [['2009-01-01T00:00:00Z', None]]},
+        }
+    }
+    self.assert_collection(
+        stac_json,
+        'image must have an end date',
+        gee_type=stac.GeeType.IMAGE,
+    )
 
   def test_catalog_cannot_have_extent(self):
     self.assert_catalog({EXTENT: {}}, 'Catalogs cannot have extent')

@@ -1,12 +1,8 @@
 local id = 'JRC/GWIS/GlobFire/v2/FinalPerimeters';
-// TODO(b/224820229): Add these once there is a new version.
-// local successor_id = 'JRC/GWIS/GlobFire/v3/FinalPerimeters;
-// local latest_id = successor_id;
 
 local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
-local units = import 'units.libsonnet';
 
 local license = spdx.cc_by_4_0;
 local subdir = 'JRC';
@@ -34,7 +30,8 @@ local self_url = catalog_subdir_url + base_filename;
     based on an algorithm that relies on encoding in a graph structure
     a space-time relationship among patches of burned areas.
 
-    Each fire has a unique number identifying the event.
+    Each fire has a unique number identifying the event. There are 44 global
+    features that should be excluded in analysis.
   |||,
   license: license.id,
   links: [
@@ -53,12 +50,6 @@ local self_url = catalog_subdir_url + base_filename;
       rel: ee_const.rel.cite_as,
       href: 'https://doi.org/10.1038/s41597-019-0312-2',
     },
-    // TODO(b/224820229): Add this when there is a new dataset version.
-    // {
-    //   rel: ee_const.rel.successor,
-    //   href: catalog_subdir_url + std.strReplace(successor_id, '/', '_'),
-    //   title: successor_id,
-    //   type: ee_const.media_type.stac},
   ],
   'gee:categories': ['fire'],
   keywords: [
@@ -79,15 +70,9 @@ local self_url = catalog_subdir_url + base_filename;
   summaries: {
     'gee:schema': [
       {
-        name: 'area',
-        description: 'Fire area, square meters',
-        type: ee_const.var_type.double,
-        units: units.square_m,
-      },
-      {
-        name: 'FinalDate',
+        name: 'FDate',
         description: 'Final fire date in milliseconds since 1970-01-01',
-        type: ee_const.var_type.int,
+        type: ee_const.var_type.double,
       },
       {
         name: 'Id',
@@ -95,37 +80,23 @@ local self_url = catalog_subdir_url + base_filename;
         type: ee_const.var_type.int,
       },
       {
-        name: 'InitialDate',
+        name: 'IDate',
         description: 'Initial fire date in milliseconds since 1970-01-01',
-        type: ee_const.var_type.int,
+        type: ee_const.var_type.double,
       },
     ],
     'gee:visualizations': [
       {
-        display_name: 'Countries',
+        display_name: 'GlobFire Final',
         lookat: {
           lat: 38.56,
           lon: -122.121,
           zoom: 12,
         },
-        polygon_visualization: {
-          property_name: 'area',
-          property_vis: {
-            min: [
-              0.0,
-            ],
-            max: [
-              600000000.0,
-            ],
-            palette: [
-              'f5ff64',
-              'b5ffb4',
-              'beeaff',
-              'ffc0e8',
-              '8e8dff',
-              'adadad',
-            ],
-          },
+        table_visualization: {
+          color: 'd63000',
+          fill_color: 'ff6e0888',
+          width: 1.0,
         },
       },
     ],

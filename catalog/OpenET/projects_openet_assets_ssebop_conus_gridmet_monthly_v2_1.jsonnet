@@ -6,7 +6,7 @@ local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
 local units = import 'units.libsonnet';
-local collection_v2_1 = importstr 'collection_v2_1.md';
+local collection_notes = import 'templates/collection_notes.libsonnet';
 
 local license = spdx.cc_by_4_0;
 
@@ -54,7 +54,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     strengthens the model’s ability to represent wet surfaces with low NDVI,
     improving performance in areas where vegetation signals are weak or mixed,
     particularly over farmlands and grasslands during sparse canopy cover.
-  ||| + collection_v2_1,
+  ||| + collection_notes.footer(collection_notes.version.v2_1),
   license: license.id,
   links: ee.standardLinks(subdir, id),
   'gee:categories': ['water-vapor'],

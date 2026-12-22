@@ -10,5 +10,3 @@ v2.0 collection, which incorporates data from multiple Landsat satellites
 (5 & 7, 7 & 8, etc.). This pre-2000 collection may have long periods
 without data, especially in the winter months, and large regions without
 data whatsoever in the earlier years (1985-1993).
-
-[Additional information](https://etdata.org/methods/)

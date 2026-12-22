@@ -21,5 +21,3 @@ days in the month have interpolated values (reducing “count=0” months in
 cloudy/snowy or low-coverage periods).
 * Application of an emissivity correction to address a known issue in
 Landsat LST data.
-
-[Additional information](https://etdata.org/methods/)

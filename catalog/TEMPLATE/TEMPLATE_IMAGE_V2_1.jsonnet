@@ -106,7 +106,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   // One or more category keywords. For the current list, see
   // https://github.com/google/earthengine-catalog/blob/main/checker/node/gee_categories.py
   // All categories will also be added as keywords.
-  'gee:categories': ['climate', 'soil'],
+  'gee:categories': ['soil', 'weather-and-climate'],
 
   // Please look through the list of existing keywords and pick two or more
   // that match the dataset.
@@ -166,7 +166,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         center_wavelength: 0.56,  // in nm
         // Note that gee:wavelength is more expressive than 'center_wavelength',
         // as it allows value ranges and units.
-        'gee:wavelength': '0.520-0.600 &mu;m',
+        'gee:wavelength': '0.520-0.600 µm',
         // See here for predefined units and prefer those over using a custom
         // units string.
         // https://github.com/google/earthengine-catalog/blob/main/catalog/units.libsonnet

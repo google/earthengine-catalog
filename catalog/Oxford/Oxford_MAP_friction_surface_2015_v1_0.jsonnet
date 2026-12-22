@@ -41,7 +41,7 @@ local license = spdx.cc_by_4_0;
 
     These datasets were each allocated a speed or speeds of travel in terms
     of time to cross each pixel of that type. The datasets were then
-    combined to produce this &ldquo;friction surface&rdquo;, a map
+    combined to produce this “friction surface”, a map
     where every pixel is allocated a nominal overall speed of travel
     based on the types occurring within that pixel, with the fastest
     travel mode intersecting the pixel being used to determine the

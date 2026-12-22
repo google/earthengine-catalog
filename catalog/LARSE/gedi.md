@@ -3,7 +3,7 @@ The Global Ecosystem Dynamics Investigation [GEDI](https://gedi.umd.edu/)
 mission aims to characterize ecosystem structure and dynamics to enable
 radically improved quantification and understanding of the Earth's carbon cycle
 and biodiversity. The GEDI instrument, attached to the International Space
-Station (ISS), collects data globally between 51.6&deg; N and 51.6&deg; S
+Station (ISS), collects data globally between 51.6° N and 51.6° S
 latitudes at the highest resolution and densest sampling of the
 3-dimensional structure of the Earth. The GEDI instrument consists of three
 lasers producing a total of eight beam ground transects, which instantaneously

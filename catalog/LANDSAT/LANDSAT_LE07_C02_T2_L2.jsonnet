@@ -313,7 +313,7 @@ local version = version_config.version;
         center_wavelength: 0.485,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '0.45-0.52 &mu;m',
+        'gee:wavelength': '0.45-0.52 µm',
       },
       {
         name: 'SR_B2',
@@ -321,7 +321,7 @@ local version = version_config.version;
         center_wavelength: 0.56,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '0.52-0.60 &mu;m',
+        'gee:wavelength': '0.52-0.60 µm',
       },
       {
         name: 'SR_B3',
@@ -329,7 +329,7 @@ local version = version_config.version;
         center_wavelength: 0.66,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '0.63-0.69 &mu;m',
+        'gee:wavelength': '0.63-0.69 µm',
       },
       {
         name: 'SR_B4',
@@ -337,7 +337,7 @@ local version = version_config.version;
         center_wavelength: 0.835,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '0.77-0.90 &mu;m',
+        'gee:wavelength': '0.77-0.90 µm',
       },
       {
         name: 'SR_B5',
@@ -345,7 +345,7 @@ local version = version_config.version;
         center_wavelength: 1.65,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '1.55-1.75 &mu;m',
+        'gee:wavelength': '1.55-1.75 µm',
       },
       {
         name: 'SR_B7',
@@ -353,7 +353,7 @@ local version = version_config.version;
         center_wavelength: 2.215,
         'gee:scale': 2.75e-05,
         'gee:offset': -0.2,
-        'gee:wavelength': '2.08-2.35 &mu;m',
+        'gee:wavelength': '2.08-2.35 µm',
       },
       {
         name: 'SR_ATMOS_OPACITY',
@@ -418,7 +418,7 @@ local version = version_config.version;
         center_wavelength: 11.45,
         'gee:scale': 0.00341802,
         'gee:offset': 149.0,
-        'gee:wavelength': '10.40-12.50 &mu;m',
+        'gee:wavelength': '10.40-12.50 µm',
       },
       {
         name: 'ST_ATRAN',

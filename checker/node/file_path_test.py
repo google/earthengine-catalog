@@ -25,6 +25,11 @@ class ValidFilePathTest(test_utils.NodeTest):
   def test_collection(self):
     self.assert_collection({}, dataset_id='A/B', file_path='A/A_B.json')
 
+  def test_collection_projects(self):
+    self.assert_collection(
+        {}, dataset_id='projects/G/H', file_path='G/projects_G_H.json'
+    )
+
   def test_collection_case_mismatch(self):
     self.assert_collection(
         {}, dataset_id='openet/foo', file_path='OpenET/openet_foo.json'
@@ -41,9 +46,7 @@ class SkipFilePathTestgoogletest(test_utils.NodeTest):
     self.assert_catalog({}, dataset_id='', file_path='catalog.json')
 
   def test_node_id_not_str(self):
-    # pytype: disable=wrong-arg-types
-    self.assert_catalog({}, dataset_id=415, file_path='catalog.json')
-    # pytype: enable=wrong-arg-types
+    self.assert_catalog({}, dataset_id=415, file_path='catalog.json')  # pyrefly: ignore[bad-argument-type]
 
 
 class ErrorFilePathTest(test_utils.NodeTest):

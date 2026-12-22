@@ -149,8 +149,7 @@ def convert(source_h5, target_tif, var_list=None):
     tif_list.append(dst_tmp)
 
   # build a VRT(Virtual Dataset) that includes the list of input tif files
-  tmp_vrt = '/tmp/tmp.vrt'
-  gdal.BuildVRT(tmp_vrt, tif_list, options='-separate')
+  vrt_ds = gdal.BuildVRT('', tif_list, options='-separate')
 
   warp_options = gdal.WarpOptions(
       creationOptions=['COMPRESS=LZW'],
@@ -161,11 +160,12 @@ def convert(source_h5, target_tif, var_list=None):
 
   # run gdal_Warp to reproject the VRT data and save in the target tif file with
   # compression
-  ds = gdal.Warp(target_tif, tmp_vrt, options=warp_options)
+  ds = gdal.Warp(target_tif, vrt_ds, options=warp_options)
   ds = None
+  vrt_ds = None
 
   # remove temporary files
-  for f in [tmp_vrt] + tif_list:
+  for f in tif_list:
     if os.path.exists(f):
       os.remove(f)
 

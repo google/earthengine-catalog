@@ -129,28 +129,6 @@ OPTIONAL_KEYS = frozenset({
     GSD})
 ALL_KEYS = REQUIRED_KEYS.union(OPTIONAL_KEYS)
 
-IMAGES_WITHOUT_BANDS = frozenset({
-    'MODIS/MCD43A1',
-    'MODIS/MCD43A2',
-    'MODIS/MCD43A4',
-    'MODIS/MOD09A1',
-    'MODIS/MOD09GA',
-    'MODIS/MOD09GQ',
-    'MODIS/MOD09Q1',
-    'MODIS/MOD11A1',
-    'MODIS/MOD11A2',
-    'MODIS/MOD13A1',
-    'MODIS/MOD13Q1',
-    'MODIS/MYD09A1',
-    'MODIS/MYD09GA',
-    'MODIS/MYD09GQ',
-    'MODIS/MYD09Q1',
-    'MODIS/MYD11A1',
-    'MODIS/MYD11A2',
-    'MODIS/MYD13A1',
-    'MODIS/MYD13Q1'
-})
-
 GSD_EXCEPTIONS = frozenset({
     'LANDSAT/LT04/C02/T1',
     'LANDSAT/LT04/C02/T1_TOA',
@@ -192,9 +170,9 @@ UNITS = units.UNITS.union({
     'Spectral reflectance',
     'Standard deviation',
     'W/m',
-    'W m^-2 sr^-1 &micro;m^-1',
+    'W m^-2 sr^-1 µm^-1',
     'W/(m^2*sr*um)/ DN',
-    'W/m^2 SR&mu;m',
+    'W/m^2 SRµm',
     'cm^3/cm^3',
     'cmol(+)/kg',
     'g/cm^2',
@@ -214,7 +192,7 @@ UNITS = units.UNITS.union({
     'kg/m^2/8day',
     'kg/kg',
     'm of water equivalent',
-    'mW cm-2 &mu;m-1 sr-1',
+    'mW cm-2 µm-1 sr-1',
     'nanoWatts/sr/cm^2/nm',
     'm^2',
     'm^2 s-2',
@@ -275,8 +253,10 @@ class Check(stac.NodeCheck):
 
     if has_eo_extension:
       if node.gee_type in (
-          stac.GeeType.TABLE, stac.GeeType.TABLE_COLLECTION,
-          stac.GeeType.BIGQUERY_TABLE):
+          stac.GeeType.TABLE,
+          stac.GeeType.TABLE_COLLECTION,
+          stac.GeeType.BIGQUERY_TABLE,
+      ):
         yield cls.new_issue(
             node, f'{node.gee_type} must not have the eo extension')
         return
@@ -320,15 +300,26 @@ class Check(stac.NodeCheck):
                   f'unreasonably large {SUMMARIES} {GSD}: {gsd} m')
 
     if node.gee_type in (
-        stac.GeeType.TABLE, stac.GeeType.TABLE_COLLECTION,
-        stac.GeeType.BIGQUERY_TABLE):
+        stac.GeeType.TABLE,
+        stac.GeeType.TABLE_COLLECTION,
+        stac.GeeType.BIGQUERY_TABLE,
+    ):
       if EO_BANDS in summaries:
         yield cls.new_issue(node, f'{EO_BANDS} cannot be in {node.gee_type}')
       return
 
+    # Table-only folders omit both the eo extension and eo:bands, while
+    # ImageCollection folders must declare the eo extension and run band checks.
+    if node.gee_type == stac.GeeType.FOLDER:
+      if not has_eo_extension and EO_BANDS not in summaries:
+        return
+      if not has_eo_extension:
+        yield cls.new_issue(
+            node, f'{node.gee_type} with {EO_BANDS} must have the eo extension'
+        )
+
     if EO_BANDS not in summaries:
-      if node.id not in IMAGES_WITHOUT_BANDS:
-        yield cls.new_issue(node, f'Missing {EO_BANDS}')
+      yield cls.new_issue(node, f'Missing {EO_BANDS}')
       return
 
     bands = summaries[EO_BANDS]

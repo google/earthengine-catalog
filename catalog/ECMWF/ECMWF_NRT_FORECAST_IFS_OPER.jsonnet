@@ -37,7 +37,7 @@ local pressure_levels = [
     [Google Cloud marketplace](https://console.cloud.google.com/marketplace/product/bigquery-public-data/open-data-ecmwf).
   |||,
 
-  'gee:categories': ['climate'],
+  'gee:categories': ['weather-and-climate'],
   keywords: [
     'dewpoint',
     'ecmwf',
@@ -135,8 +135,8 @@ local pressure_levels = [
         description: |||
           The rate at which air is spreading out horizontally from a point, per
           square meter, measured at a pressure level of
-        ||| + pl + |||
-          &nbsp;hPa. This parameter is positive for air that is spreading out,
+        ||| + pl + ' hPa. ' + |||
+          This parameter is positive for air that is spreading out,
           or diverging, and negative for the opposite, for air that is
           concentrating, or converging.
         |||,
@@ -148,8 +148,8 @@ local pressure_levels = [
         description: |||
           A measure of the height of a point in the atmosphere in relation to
           its potential energy, at a pressure level of
-        ||| + pl + |||
-          &nbsp;hPa. It is calculated by dividing the geopotential by the
+        ||| + pl + ' hPa. ' + |||
+          It is calculated by dividing the geopotential by the
           Earth's mean gravitational acceleration, g.
         |||,
         'gee:units': units.geopotential_meter,

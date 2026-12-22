@@ -31,9 +31,6 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     scenes (Landsat ETM+ bands 1, 2, 3, and 4). The mosaic was
     constructed by ordering cloud free images on top and trimming
     image boundaries when tile discontinuities occurred.
-
-    Users can find the mosaic tile footprints available at:
-    [USGS/LIMA/MOSAIC_TILE_FOOTPRINTS](https://code.earthengine.google.com/?asset=USGS/LIMA/MOSAIC_TILE_FOOTPRINTS)
   |||,
   license: license.id,
   links: ee.standardLinks(subdir, id) + [
@@ -61,25 +58,25 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         name: 'B1',
         description: 'Blue',
         center_wavelength: 0.485,
-        'gee:wavelength': '0.45 - 0.52 &mu;m',
+        'gee:wavelength': '0.45 - 0.52 µm',
       },
       {
         name: 'B2',
         description: 'Green',
         center_wavelength: 0.56,
-        'gee:wavelength': '0.52 - 0.60 &mu;m',
+        'gee:wavelength': '0.52 - 0.60 µm',
       },
       {
         name: 'B3',
         description: 'Red',
         center_wavelength: 0.66,
-        'gee:wavelength': '0.63 - 0.69 &mu;m',
+        'gee:wavelength': '0.63 - 0.69 µm',
       },
       {
         name: 'B4',
         description: 'Near infrared',
         center_wavelength: 0.835,
-        'gee:wavelength': '0.77 - 0.90 &mu;m',
+        'gee:wavelength': '0.77 - 0.90 µm',
       },
     ],
     'gee:visualizations': [

@@ -1,4 +1,4 @@
-Produced by the Land &#38;
+Produced by the Land &
 Carbon Lab Global Pasture Watch initiative, the mapped grassland extent
 includes any land cover type, which contains at least 30% of dry or wet
 low vegetation, dominated by grasses and forbs (less than 3 meters) 
@@ -7,7 +7,7 @@ and a:
 - maximum of 50% tree canopy cover (greater than 5 meters),
 - maximum of 70% of other woody vegetation (scrubs and open shrubland), and
 - maximum of 50% active cropland cover in mosaic landscapes of cropland
- &#38; other vegetation.
+ & other vegetation.
 
 The grassland extent is classified into two classes:
 - **Cultivated grassland**: Areas where grasses and other forage plants have

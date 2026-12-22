@@ -7,13 +7,14 @@ from absl.testing import absltest
 
 TABLE = stac.GeeType.TABLE
 TABLE_COLLECTION = stac.GeeType.TABLE_COLLECTION
+FOLDER = stac.GeeType.FOLDER
 
 POINT_SHAPE_MESSAGE = (
     'point_shape must be one of [\'circle\', \'cross\', \'diamond\', '
     '\'hexagon\', \'hexagram\', \'pentagon\', \'pentagram\', \'plus\', '
     '\'square\', \'star5\', \'star6\', \'triangle\', \'triangle_down\', '
     '\'triangle_left\', \'triangle_right\', \'triangle_up\'] '
-    'or a character in "dhopsv+^<>"')
+    'or a character in "dhopsvx+^<>"')
 
 
 class ValidVisualizationsTableTest(test_utils.NodeTest):
@@ -33,16 +34,36 @@ class ValidVisualizationsTableTest(test_utils.NodeTest):
             'table_visualization': {'color': '489734'}}]}},
         gee_type=TABLE)
 
+  def test_color_hex_with_opacity(self):
+    self.assert_collection(
+        {'summaries': {'gee:visualizations': [
+            {'table_visualization': {'color': 'FF000088'}},
+            {'table_visualization': {'color': '0000ff88'}},
+        ]}},
+        gee_type=TABLE)
+
   def test_fill_color(self):
     self.assert_collection(
         {'summaries': {'gee:visualizations': [{
             'table_visualization': {'fill_color': 'red'}}]}},
         gee_type=TABLE)
 
+  def test_fill_color_hex_with_opacity(self):
+    self.assert_collection(
+        {'summaries': {'gee:visualizations': [{
+            'table_visualization': {'fill_color': 'FF000088'}}]}},
+        gee_type=TABLE)
+
   def test_point_shape(self):
     self.assert_collection(
         {'summaries': {'gee:visualizations': [{
             'table_visualization': {'point_shape': 'triangle_left'}}]}},
+        gee_type=TABLE)
+
+  def test_point_shape_matlab_x(self):
+    self.assert_collection(
+        {'summaries': {'gee:visualizations': [{
+            'table_visualization': {'point_shape': 'x'}}]}},
         gee_type=TABLE)
 
   def test_point_size(self):
@@ -56,6 +77,17 @@ class ValidVisualizationsTableTest(test_utils.NodeTest):
         {'summaries': {'gee:visualizations': [{
             'table_visualization': {'width': 3}}]}},
         gee_type=TABLE)
+
+  def test_folder_with_bands_skips_table_visualization(self):
+    self.assert_collection(
+        {
+            'summaries': {
+                'eo:bands': [{'name': 'B1'}],
+                'gee:visualizations': [{'image_visualization': {}}],
+            }
+        },
+        gee_type=FOLDER,
+    )
 
   def test_everything(self):
     self.assert_collection(
@@ -121,6 +153,13 @@ class ErrorVisualizationsTableTest(test_utils.NodeTest):
         'table_collection must have a table_visualization',
         gee_type=TABLE_COLLECTION)
 
+  def test_missing_table_visualization_folder(self):
+    self.assert_collection(
+        {'summaries': {'gee:visualizations': [{1: 2}]}},
+        'folder must have a table_visualization',
+        gee_type=FOLDER,
+    )
+
   def test_visualization_table_not_dict(self):
     self.assert_collection(
         {'summaries': {
@@ -142,7 +181,22 @@ class ErrorVisualizationsTableTest(test_utils.NodeTest):
         {'summaries': {
             'eo:bands': [{'name': 'B1'}], 'gee:visualizations': [{
                 'table_visualization': {'color': 'fff'}}]}},
-        'color must be a 6 character hex or color name - found "fff"',
+        'color must be a 6 (or 8) character hex or color name - found "fff"',
+        gee_type=TABLE)
+
+  def test_color_bad_length(self):
+    self.assert_collection(
+        {'summaries': {'gee:visualizations': [{
+            'table_visualization': {'color': '1234567'}}]}},
+        'color must be a 6 (or 8) character hex or color name - found "1234567"',
+        gee_type=TABLE)
+
+  def test_color_bad_prefix(self):
+    self.assert_collection(
+        {'summaries': {'gee:visualizations': [{
+            'table_visualization': {'color': '#FF000088'}}]}},
+        'color must be a 6 (or 8) character hex or color name - '
+        'found "#FF000088"',
         gee_type=TABLE)
 
   def test_fill_color_not_str(self):
@@ -199,6 +253,14 @@ class ErrorVisualizationsTableTest(test_utils.NodeTest):
         {'summaries': {
             'eo:bands': [{'name': 'B1'}], 'gee:visualizations': [{
                 'table_visualization': {'point_shape': '`'}}]}},
+        POINT_SHAPE_MESSAGE,
+        gee_type=TABLE)
+
+  def test_point_shape_multiple_chars(self):
+    self.assert_collection(
+        {'summaries': {
+            'eo:bands': [{'name': 'B1'}], 'gee:visualizations': [{
+                'table_visualization': {'point_shape': 'xx'}}]}},
         POINT_SHAPE_MESSAGE,
         gee_type=TABLE)
 

@@ -232,7 +232,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Visible - Blue\n\nDaytime aerosol over land, coastal water mapping.',
         'gee:units': 'Reflectance factor',
         center_wavelength: 0.47,
-        'gee:wavelength': '0.45-0.49&micro;m',
+        'gee:wavelength': '0.45-0.49µm',
       },
       {
         name: 'DQF_C01',
@@ -270,7 +270,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Visible - Red\n\nDaytime clouds, fog, insolation, winds',
         'gee:units': 'Reflectance factor',
         center_wavelength: 0.64,
-        'gee:wavelength': '0.59-0.69&micro;m',
+        'gee:wavelength': '0.59-0.69µm',
       },
       {
         name: 'DQF_C02',
@@ -308,7 +308,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Near-IR - Veggie\n\nDaytime vegetation, burn scar, aerosol over water, winds',
         'gee:units': 'Reflectance factor',
         center_wavelength: 0.865,
-        'gee:wavelength': '0.846-0.885&micro;m',
+        'gee:wavelength': '0.846-0.885µm',
       },
       {
         name: 'DQF_C03',
@@ -346,7 +346,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Near-IR - Cirrus\n\nDaytime cirrus cloud',
         'gee:units': 'Reflectance factor',
         center_wavelength: 1.378,
-        'gee:wavelength': '1.371-1.386&micro;m',
+        'gee:wavelength': '1.371-1.386µm',
       },
       {
         name: 'DQF_C04',
@@ -384,7 +384,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Near-IR - Snow/Ice\n\nDaytime cloud-top phase and particle size, snow',
         'gee:units': 'Reflectance factor',
         center_wavelength: 1.61,
-        'gee:wavelength': '1.58-1.64&micro;m',
+        'gee:wavelength': '1.58-1.64µm',
       },
       {
         name: 'DQF_C05',
@@ -422,7 +422,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Near IR - Cloud Particle Size\n\nDaytime land, cloud properties, particle size, vegetation, snow',
         'gee:units': 'Reflectance factor',
         center_wavelength: 2.25,
-        'gee:wavelength': '2.225-2.275&micro;m',
+        'gee:wavelength': '2.225-2.275µm',
       },
       {
         name: 'DQF_C06',
@@ -460,7 +460,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Infrared - Shortwave Window\n\nBrightness',
         'gee:units': units.kelvin,
         center_wavelength: 3.89,
-        'gee:wavelength': '3.80-4.00&micro;m',
+        'gee:wavelength': '3.80-4.00µm',
       },
       {
         name: 'DQF_C07',
@@ -498,7 +498,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Infrared - Upper-level water vapor\n\nHigh-level atmospheric water vapor, winds, rainfall\n\nBrightness',
         'gee:units': units.kelvin,
         center_wavelength: 6.17,
-        'gee:wavelength': '5.77-6.6&micro;m',
+        'gee:wavelength': '5.77-6.6µm',
       },
       {
         name: 'DQF_C08',
@@ -536,7 +536,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Infrared - Mid-level water vapor\n\nMid-level atmospheric water vapor, winds, rainfall\n\nBrightness',
         'gee:units': units.kelvin,
         center_wavelength: 6.95,
-        'gee:wavelength': '6.75-7.15&micro;m',
+        'gee:wavelength': '6.75-7.15µm',
       },
       {
         name: 'DQF_C09',
@@ -574,7 +574,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Infrared - Lower-level water vapor\n\nLower-level water vapor, winds, and sulfur dioxide\n\nBrightness',
         'gee:units': units.kelvin,
         center_wavelength: 7.34,
-        'gee:wavelength': '7.24-7.44&micro;m',
+        'gee:wavelength': '7.24-7.44µm',
       },
       {
         name: 'DQF_C10',
@@ -618,7 +618,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         |||,
         'gee:units': units.kelvin,
         center_wavelength: 8.44,
-        'gee:wavelength': '8.3-8.7&micro;m',
+        'gee:wavelength': '8.3-8.7µm',
       },
       {
         name: 'DQF_C11',
@@ -656,7 +656,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Infrared - Ozone\n\nTotal ozone, turbulence, winds',
         'gee:units': units.kelvin,
         center_wavelength: 9.61,
-        'gee:wavelength': '9.42-9.8&micro;m',
+        'gee:wavelength': '9.42-9.8µm',
       },
       {
         name: 'DQF_C12',
@@ -694,7 +694,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Infrared - "Clean" longwave window\n\nSurface and clouds\n\nBrightness',
         'gee:units': units.kelvin,
         center_wavelength: 10.35,
-        'gee:wavelength': '10.1-10.6&micro;m',
+        'gee:wavelength': '10.1-10.6µm',
       },
       {
         name: 'DQF_C13',
@@ -732,7 +732,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Infrared - Longwave window\n\nImagery, sea surface temperature, clouds, rainfall\n\nBrightness',
         'gee:units': units.kelvin,
         center_wavelength: 11.19,
-        'gee:wavelength': '10.8-11.6&micro;m',
+        'gee:wavelength': '10.8-11.6µm',
       },
       {
         name: 'DQF_C14',
@@ -770,7 +770,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Infrared "Dirty" longwave\n\nTotal water, volcanic ash, sea surface temperature\n\nBrightness',
         'gee:units': units.kelvin,
         center_wavelength: 12.3,
-        'gee:wavelength': '11.8-12.8&micro;m',
+        'gee:wavelength': '11.8-12.8µm',
       },
       {
         name: 'DQF_C15',
@@ -808,7 +808,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         description: 'Infrared - CO_2 longwave\n\nAir temperature, cloud heights\n\nBrightness',
         'gee:units': units.kelvin,
         center_wavelength: 13.3,
-        'gee:wavelength': '13.0-13.6&micro;m',
+        'gee:wavelength': '13.0-13.6µm',
       },
       {
         name: 'DQF_C16',

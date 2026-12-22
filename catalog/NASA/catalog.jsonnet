@@ -86,6 +86,8 @@ local self_url = base_url + base_filename;
     ee.link.child_collection('NASA_NEX-DCP30_ENSEMBLE_STATS', base_url),
     ee.link.child_collection('NASA_NEX-GDDP', base_url),
 
+    ee.link.child_collection('NASA_NISAR_L3_SME2', base_url),
+
     ee.link.child_collection('NASA_NLDAS_FORA0125_H002', base_url),
 
     ee.link.child_collection('NASA_OCEANDATA_MODIS-Aqua_L3SMI', base_url),
@@ -117,6 +119,18 @@ local self_url = base_url + base_filename;
 
     ee.link.child_collection('NASA_VIIRS_002_AERDB_D3_VIIRS_NOAA20', base_url),
     ee.link.child_collection('NASA_VIIRS_002_AERDB_D3_VIIRS_SNPP', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ110A1', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ146A2', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ209GA', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ209H1', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ213A1', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ214A1', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ215A2H', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ221A1D', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ221A1N', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ243IA3', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ243IA4', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ243MA3', base_url),
     ee.link.child_collection('NASA_VIIRS_002_VNP09GA', base_url),
     ee.link.child_collection('NASA_VIIRS_002_VNP09H1', base_url),
     ee.link.child_collection('NASA_VIIRS_002_VNP13A1', base_url),

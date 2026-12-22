@@ -146,23 +146,6 @@ CODE_URL = (
     'https://code.earthengine.google.com/?scriptPath=Examples:Datasets/')
 FEATURE_VIEW = '_FeatureView'
 
-FEATURE_VIEW_EXCEPTIONS = frozenset({
-    'JRC/GWIS/GlobFire/v2/DailyPerimeters',
-    'JRC/GWIS/GlobFire/v2/FinalPerimeters',
-    'JRC/LUCAS_HARMO/COPERNICUS_POLYGONS/V1/2018',
-    'LARSE/GEDI/GEDI02_A_002',
-    'LARSE/GEDI/GEDI02_A_002_INDEX',
-    'LARSE/GEDI/GEDI02_B_002',
-    'LARSE/GEDI/GEDI02_B_002_INDEX',
-    'LARSE/GEDI/GEDI04_A_002',
-    'LARSE/GEDI/GEDI04_A_002_INDEX',
-    'TIGER/2010/BG',
-})
-
-
-def feature_view_exception(dataset_id: str) -> bool:
-  return dataset_id in FEATURE_VIEW_EXCEPTIONS
-
 
 class Check(stac.NodeCheck):
   """Checks the keywords field."""
@@ -384,8 +367,7 @@ class Check(stac.NodeCheck):
             node, f'More than 1 example {RELATED} link: {num_example_links}')
       example = example_links[0]
 
-      subdir = (node.id.split('/')[1] if node.id.startswith('projects/')
-                else node.id.split('/')[0])
+      subdir = stac.collection_subdir(node.id)
       expected_url = CODE_URL + subdir + '/' + example_name
       url = example[HREF]
       if not stac.equal_urls(url, expected_url):
@@ -408,23 +390,26 @@ class Check(stac.NodeCheck):
         l for l in links_by_rel[RELATED]
         if CODE in l and l[HREF].endswith(FEATURE_VIEW)
     ]
-    if node.gee_type in (stac.GeeType.IMAGE, stac.GeeType.IMAGE_COLLECTION):
+    if node.gee_type in (
+        stac.GeeType.IMAGE,
+        stac.GeeType.IMAGE_COLLECTION,
+        stac.GeeType.TABLE_COLLECTION,
+        stac.GeeType.FOLDER,
+        stac.GeeType.BIGQUERY_TABLE,
+    ):
       if feature_view_links:
         yield cls.new_issue(
             node,
-            f'{node.gee_type} cannot have example {RELATED} a FeatureView link')
-    if node.gee_type in (stac.GeeType.TABLE, stac.GeeType.TABLE_COLLECTION):
+            f'{node.gee_type} cannot have example {RELATED} a FeatureView link',
+        )
+    if node.gee_type == stac.GeeType.TABLE:
       if stac.SKIP_FEATUREVIEW_GENERATION in node.stac:
         pass
       elif not feature_view_links:
-        if not feature_view_exception(node.id) and not node.id.startswith(
-            'TEMPLATE'
-        ):
+        if not node.id.startswith('TEMPLATE'):
           yield cls.new_issue(
               node, f'Missing example {RELATED} FeatureView link')
       else:
-        if feature_view_exception(node.id):
-          yield cls.new_issue(node, 'Remove node from feature view exceptions')
         num_feature_view_links = len(feature_view_links)
         if num_feature_view_links > 1:
           yield cls.new_issue(

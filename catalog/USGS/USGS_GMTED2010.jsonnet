@@ -38,10 +38,10 @@ local license = spdx.proprietary;
     [report](https://pubs.usgs.gov/of/2011/1073/pdf/of2011-1073.pdf).
 
     The primary source dataset for GMTED2010 is NGA''s SRTM Digital
-    Terrain Elevation Data (DTED&reg;, [https://www2.jpl.nasa.gov/srtm/](https://www2.jpl.nasa.gov/srtm/))
+    Terrain Elevation Data (DTED®, [https://www2.jpl.nasa.gov/srtm/](https://www2.jpl.nasa.gov/srtm/))
     (void-filled) 1-arc-second data. For the geographic areas outside
     the SRTM coverage area and to fill in remaining holes in the SRTM
-    data, the following sources were used: non-SRTM DTED&reg;, Canadian
+    data, the following sources were used: non-SRTM DTED®, Canadian
     Digital Elevation Data (CDED) at two resolutions, Satellite Pour
     l''Observation de la Terre (SPOT 5) Reference3D, National Elevation
     Dataset (NED) for the continental United States and Alaska, GEODATA

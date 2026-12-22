@@ -45,12 +45,16 @@ Notes:
   must have this section.
 """
 
-import re
 from typing import Any, Iterator, Optional
 
 from checker import stac
 
+ALLOWED_DISPLAY_NAME_PUNCTUATION = frozenset('-_ .,:()%"/[]<^\'°–—−×’')
+MIN_DISPLAY_NAME_LEN = 3
+MAX_DISPLAY_NAME_LEN = 71
+
 SUMMARIES = 'summaries'
+EO_BANDS = 'eo:bands'
 VISUALIZATIONS = 'gee:visualizations'
 LOOKAT = 'lookat'
 LON = 'lon'
@@ -62,12 +66,23 @@ BBOX = 'bbox'
 
 DISPLAY_NAME = 'display_name'
 VISUALIZE_AS = 'visualize_as'
+FEATURE_VIEW = 'FeatureView'
 
 IMAGE_VISUALIZATION = 'image_visualization'
 POLYGON_VISUALIZATION = 'polygon_visualization'
 TABLE_VISUALIZATION = 'table_visualization'
+FEATURE_VIEW_VISUALIZATION = 'feature_view_visualization'
 OTHER_FIELDS = frozenset(
     {IMAGE_VISUALIZATION, POLYGON_VISUALIZATION, TABLE_VISUALIZATION})
+VISUALIZE_AS_ALLOWED_FIELDS = frozenset(
+    {DISPLAY_NAME, LOOKAT, VISUALIZE_AS, FEATURE_VIEW_VISUALIZATION}
+)
+
+# Legacy dataset with visualize_as: 'FeatureCollection' alongside
+# gee:skip_featureview_generation: true.
+_VISUALIZE_AS_VALUE_EXCEPTIONS = frozenset({
+    ('GOOGLE/AirView/California_Unified_2015_2019', 'FeatureCollection'),
+})
 
 MISSING_LOOKAT = frozenset({
     # TODO(schwehr): These should be fixed
@@ -135,6 +150,9 @@ class Check(stac.NodeCheck):
       yield cls.new_issue(
           node, f'{VISUALIZATIONS} has too many entries: {len(visualizations)}')
 
+    has_visualize_as = False
+    has_base_visualization = False
+
     for visualization in visualizations:
       if not isinstance(visualization, dict):
         yield cls.new_issue(node, 'Visualization must be a dict')
@@ -147,50 +165,60 @@ class Check(stac.NodeCheck):
         display_name = visualization[DISPLAY_NAME]
         if not isinstance(display_name, str):
           yield cls.new_issue(node, f'{DISPLAY_NAME} must be a str')
-        elif not re.fullmatch(r'[a-zA-Z][-_a-zA-Z0-9 .,:()%"/\[\]²<^\']{2,70}',
-                              display_name):
+        elif not stac.is_valid_display_text(
+            display_name,
+            ALLOWED_DISPLAY_NAME_PUNCTUATION,
+            min_length=MIN_DISPLAY_NAME_LEN,
+            max_length=MAX_DISPLAY_NAME_LEN,
+        ):
           yield cls.new_issue(node, f'Invalid {DISPLAY_NAME}: "{display_name}"')
 
-      if VISUALIZE_AS not in visualization:
-        if LOOKAT not in visualization:
-          if node.id not in MISSING_LOOKAT:
-            yield cls.new_issue(node, f'"{display_name}" missing {LOOKAT}')
+      if LOOKAT not in visualization:
+        if VISUALIZE_AS not in visualization and node.id not in MISSING_LOOKAT:
+          yield cls.new_issue(node, f'"{display_name}" missing {LOOKAT}')
+      else:
+        lookat = visualization[LOOKAT]
+        if not isinstance(lookat, dict):
+          yield cls.new_issue(node, f'"{display_name}" {LOOKAT} not a dict')
         else:
-          lookat = visualization[LOOKAT]
-          if not isinstance(lookat, dict):
-            yield cls.new_issue(node, f'"{display_name}" {LOOKAT} not a dict')
+          if LON not in lookat or LAT not in lookat or ZOOM not in lookat:
+            yield cls.new_issue(
+                node, f'{LOOKAT} must have {LON}, {LAT}, and {ZOOM}'
+            )
           else:
-            if LON not in lookat or LAT not in lookat or ZOOM not in lookat:
+            lon = lookat[LON]
+            lat = lookat[LAT]
+            zoom = lookat[ZOOM]  # Can technically be a float.
+            if (
+                not isinstance(lon, (int, float))
+                or not isinstance(lat, (int, float))
+                or not isinstance(zoom, int)
+            ):
               yield cls.new_issue(
-                  node, f'{LOOKAT} must have {LON}, {LAT}, and {ZOOM}')
+                  node,
+                  f'{LON} and {LAT} must be floats and {ZOOM} must be '
+                  + f'an int: {lon}, {lat}, {zoom}',
+              )
             else:
-              lon = lookat[LON]
-              lat = lookat[LAT]
-              zoom = lookat[ZOOM]  # Can technically be a float.
-              if (not isinstance(lon, (int, float)) or
-                  not isinstance(lat, (int, float)) or
-                  not isinstance(zoom, int)):
+              if not -180 <= lon <= 180:
+                yield cls.new_issue(node, f'{LON} must be in [-180, 180]')
+              if not -90 <= lat <= 90:
+                yield cls.new_issue(node, f'{LAT} must be in [-90, 90]')
+              if not _ZOOM_RANGE[0] <= zoom <= _ZOOM_RANGE[1]:
                 yield cls.new_issue(
-                    node,
-                    f'{LON} and {LAT} must be floats and {ZOOM} must be ' +
-                    f'an int: {lon}, {lat}, {zoom}')
-              else:
-                if not -180 <= lon <= 180:
-                  yield cls.new_issue(node, f'{LON} must be in [-180, 180]')
-                if not -90 <= lat <= 90:
-                  yield cls.new_issue(node, f'{LAT} must be in [-90, 90]')
-                if not _ZOOM_RANGE[0] <= zoom <= _ZOOM_RANGE[1]:
-                  yield cls.new_issue(
-                      node, f'{ZOOM} must be in {_ZOOM_RANGE}; found: {zoom}')
+                    node, f'{ZOOM} must be in {_ZOOM_RANGE}; found: {zoom}'
+                )
 
-                bbox = get_bbox(node.stac)
-                if bbox:
-                  x1, y1, x2, y2 = bbox
-                  if not x1 < lon < x2:
-                    yield cls.new_issue(node, f'{LON} must be in ({x1}..{x2})')
-                  if not y1 < lat < y2:
-                    yield cls.new_issue(node, f'{LAT} must be in ({y1}..{y2})')
+              bbox = get_bbox(node.stac)
+              if bbox:
+                x1, y1, x2, y2 = bbox
+                if not x1 < lon < x2:
+                  yield cls.new_issue(node, f'{LON} must be in ({x1}..{x2})')
+                if not y1 < lat < y2:
+                  yield cls.new_issue(node, f'{LAT} must be in ({y1}..{y2})')
 
+      if VISUALIZE_AS not in visualization:
+        has_base_visualization = True
         other_fields = [
             f for f in visualization if f not in (DISPLAY_NAME, LOOKAT)
         ]
@@ -203,14 +231,72 @@ class Check(stac.NodeCheck):
         else:
           field = other_fields[0]
 
-          if (node.gee_type
-              in (stac.GeeType.IMAGE, stac.GeeType.IMAGE_COLLECTION) and
-              field != IMAGE_VISUALIZATION):
+          expects_image_vis = node.gee_type in (
+              stac.GeeType.IMAGE,
+              stac.GeeType.IMAGE_COLLECTION,
+          ) or (node.gee_type == stac.GeeType.FOLDER and EO_BANDS in summaries)
+          if expects_image_vis and field != IMAGE_VISUALIZATION:
             yield cls.new_issue(
                 node, f'{node.gee_type} must have an {IMAGE_VISUALIZATION}')
-          elif (node.gee_type
-                in (stac.GeeType.TABLE, stac.GeeType.TABLE_COLLECTION) and
-                field not in (POLYGON_VISUALIZATION, TABLE_VISUALIZATION)):
+          elif (
+              not expects_image_vis
+              and node.gee_type in (
+                  stac.GeeType.TABLE,
+                  stac.GeeType.TABLE_COLLECTION,
+                  stac.GeeType.FOLDER,
+              )
+              and field not in (POLYGON_VISUALIZATION, TABLE_VISUALIZATION)
+          ):
             yield cls.new_issue(
                 node, f'{node.gee_type} must have one of ' +
                 f'{POLYGON_VISUALIZATION} or {TABLE_VISUALIZATION}')
+      else:
+        has_visualize_as = True
+        if node.gee_type != stac.GeeType.TABLE:
+          yield cls.new_issue(
+              node,
+              f'{VISUALIZE_AS} is only allowed for {stac.GeeType.TABLE}'
+              ' collections',
+          )
+        else:
+          visualize_as = visualization[VISUALIZE_AS]
+          if visualize_as != FEATURE_VIEW and (
+              not isinstance(visualize_as, str)
+              or (node.id, visualize_as) not in _VISUALIZE_AS_VALUE_EXCEPTIONS
+          ):
+            yield cls.new_issue(
+                node,
+                f'{VISUALIZE_AS} must be "{FEATURE_VIEW}", found:'
+                f' {visualize_as!r}',
+            )
+          conflicting_fields = sorted(
+              field for field in visualization if field in OTHER_FIELDS
+          )
+          if conflicting_fields:
+            yield cls.new_issue(
+                node,
+                f'{VISUALIZE_AS} cannot be combined with {conflicting_fields}; '
+                f'put {VISUALIZE_AS} in a separate {VISUALIZATIONS} entry',
+            )
+          unexpected_fields = sorted(
+              field
+              for field in visualization
+              if field not in VISUALIZE_AS_ALLOWED_FIELDS
+              and field not in OTHER_FIELDS
+          )
+          if unexpected_fields:
+            yield cls.new_issue(
+                node,
+                f'Unexpected fields with {VISUALIZE_AS}: {unexpected_fields}',
+            )
+
+    if (
+        has_visualize_as
+        and not has_base_visualization
+        and node.gee_type == stac.GeeType.TABLE
+    ):
+      yield cls.new_issue(
+          node,
+          f'{VISUALIZATIONS} cannot contain only {VISUALIZE_AS} entries; '
+          f'include a {TABLE_VISUALIZATION} or {POLYGON_VISUALIZATION} entry',
+      )

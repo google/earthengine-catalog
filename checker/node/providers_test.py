@@ -1,9 +1,11 @@
 """Tests for providers."""
 
+from absl.testing import parameterized
+
+from absl.testing import absltest
 from checker import stac
 from checker import test_utils
 from checker.node import providers
-from absl.testing import absltest
 
 CATALOG_BASE_URL = 'https://developers.google.com/earth-engine/datasets/catalog'
 CATALOG_URL = CATALOG_BASE_URL + '/A_B'
@@ -168,6 +170,34 @@ class ProvidersTest(test_utils.NodeTest):
         {'providers': [
             provider(url='gopher://example.com'), google_host()]},
         'url must start with https or http')
+
+
+class Utf8ProvidersTest(parameterized.TestCase, test_utils.NodeTest):
+
+  def setUp(self):
+    super().setUp()
+    self.check = providers.Check  # pyrefly: ignore[bad-assignment]
+
+  @parameterized.named_parameters(
+      dict(testcase_name='meteo_france', name='Météo-France'),
+      dict(testcase_name='unicode_uppercase_start', name='École des Ponts'),
+      dict(
+          testcase_name='sao_paulo_and_ampersand',
+          name='Universidade de São Paulo & Partners',
+      ),
+      dict(
+          testcase_name='dlr_wsf',
+          name='Deutsches Zentrum für Luft- und Raumfahrt (DLR)',
+      ),
+  )
+  def test_valid_utf8_provider_name(self, name: str):
+    self.assert_collection({'providers': [provider(name), google_host()]})
+
+  def test_invalid_lowercase_unicode_start(self):
+    self.assert_collection(
+        {'providers': [provider('école'), google_host()]},
+        'Invalid name: "école"',
+    )
 
 
 if __name__ == '__main__':

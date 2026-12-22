@@ -4,7 +4,8 @@ var dataset =
     ee.FeatureCollection
         .loadBigQueryTable(
             'earth-engine-public-data.insitu_nrt_currents.radar_total_latest')
-        .filter(ee.Filter.date('2025-04-01', '2025-04-02'));
+        .filter(ee.Filter.date('2025-04-01', '2025-04-02'))
+        .limit(100);
 
 dataset = dataset.map(function(f) {
   var val = ee.Number(f.get('EWCT')).float();

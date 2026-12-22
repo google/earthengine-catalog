@@ -1,4 +1,7 @@
 local id = 'TIGER/2016/Counties';
+local versions = import 'versions.libsonnet';
+local version_table = import 'TIGER_Counties_versions.libsonnet';
+
 local subdir = 'TIGER';
 
 local ee_const = import 'earthengine_const.libsonnet';
@@ -7,6 +10,9 @@ local spdx = import 'spdx.libsonnet';
 local units = import 'units.libsonnet';
 
 local license = spdx.proprietary;
+
+local version_config = versions(subdir, version_table, id);
+local version = version_config.version;
 
 local basename = std.strReplace(id, '/', '_');
 local base_filename = basename + '.json';
@@ -20,8 +26,9 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     ee_const.ext_ver,
   ],
   id: id,
-  title: 'TIGER: US Census Counties 2016',
-  version: '2016',
+  title: 'TIGER: US Census Counties 2016 [deprecated]',
+  'gee:status': 'deprecated',
+  version: version,
   'gee:type': ee_const.gee_type.table,
   description: |||
     The United States Census Bureau TIGER dataset contains the 2016 boundaries
@@ -65,7 +72,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       rel: ee_const.rel.source,
       href: 'ftp://ftp2.census.gov/geo/tiger/TIGER2016/COUNTY/tl_2016_us_county.zip',
     },
-  ],
+  ] + version_config.version_links,
   'gee:categories': ['infrastructure-boundaries'],
   keywords: [
     'census',

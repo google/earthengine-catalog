@@ -2,8 +2,10 @@
 
 import pathlib
 
-from checker import stac
+from absl.testing import parameterized
+
 from absl.testing import absltest
+from checker import stac
 
 CATALOG = stac.StacType.CATALOG
 COLLECTION = stac.StacType.COLLECTION
@@ -100,6 +102,30 @@ class NoncommercialTest(absltest.TestCase):
     self.assertTrue(stac.is_in_non_commercial(full_asset_id))
 
 
+class ShareAlikeTest(absltest.TestCase):
+
+  def test_is_in_share_alike_evaluates_prefix(self):
+    # 'projects/malariaatlasproject/assets/EVI_v061' is in the prefix list,
+    # so a full asset id with sub-paths should match.
+    full_asset_id = 'projects/malariaatlasproject/assets/EVI_v061/1km/Annual'
+    self.assertTrue(stac.is_in_share_alike(full_asset_id))
+
+  def test_is_in_share_alike_exact_match(self):
+    self.assertTrue(stac.is_in_share_alike('WRI/SBTN/naturalLands/v1/2020'))
+
+  def test_is_in_share_alike_partial_prefix_does_not_match(self):
+    # Shorter string that is a prefix of an entry must not match.
+    self.assertFalse(
+        stac.is_in_share_alike('projects/malariaatlasproject/assets')
+    )
+
+  def test_is_in_share_alike_negative(self):
+    self.assertFalse(stac.is_in_share_alike('non_existent_dataset'))
+
+  def test_is_in_share_alike_empty_string(self):
+    self.assertFalse(stac.is_in_share_alike(''))
+
+
 class CaseMismatchTest(absltest.TestCase):
 
   def test_should_allow_case_mismatch_string(self):
@@ -152,6 +178,166 @@ class CaseMismatchTest(absltest.TestCase):
     self.assertTrue(stac.equal_strings('OpenET', 'openet'))
     self.assertFalse(stac.equal_strings('USGS', 'usgs'))
     self.assertFalse(stac.equal_strings('OpenET', 'other'))
+
+
+class DisplayTextTest(parameterized.TestCase):
+
+  @parameterized.named_parameters(
+      dict(testcase_name='ascii', text='WeatherNext 3', punctuation=' '),
+      dict(
+          testcase_name='utf8_symbols',
+          text='Température 0.05° (m²)',
+          punctuation=' .()°',
+      ),
+      dict(
+          testcase_name='nfd_combining_mark',
+          text='Cafe\u0301',
+          punctuation='',
+      ),
+      dict(
+          testcase_name='mc_combining_mark',
+          text='हिन्दी',
+          punctuation='',
+      ),
+  )
+  def test_valid_display_text(self, text: str, punctuation: str):
+    self.assertTrue(stac.is_valid_display_text(text, frozenset(punctuation)))
+
+  @parameterized.named_parameters(
+      dict(
+          testcase_name='empty',
+          text='',
+          min_length=1,
+          max_length=10,
+          require_upper_start=False,
+      ),
+      dict(
+          testcase_name='too_short',
+          text='A',
+          min_length=2,
+          max_length=10,
+          require_upper_start=False,
+      ),
+      dict(
+          testcase_name='too_long',
+          text='Abcd',
+          min_length=1,
+          max_length=3,
+          require_upper_start=False,
+      ),
+      dict(
+          testcase_name='non_letter_start',
+          text='1abc',
+          min_length=1,
+          max_length=10,
+          require_upper_start=False,
+      ),
+      dict(
+          testcase_name='lowercase_unicode_start',
+          text='école',
+          min_length=1,
+          max_length=10,
+          require_upper_start=True,
+      ),
+      dict(
+          testcase_name='disallowed_char',
+          text='Bad$text',
+          min_length=1,
+          max_length=10,
+          require_upper_start=False,
+      ),
+  )
+  def test_invalid_display_text(
+      self,
+      text: str,
+      min_length: int,
+      max_length: int,
+      require_upper_start: bool,
+  ):
+    self.assertFalse(
+        stac.is_valid_display_text(
+            text,
+            frozenset(' '),
+            min_length=min_length,
+            max_length=max_length,
+            require_upper_start=require_upper_start,
+        )
+    )
+
+  def test_require_upper_start_allows_unicode_uppercase(self):
+    self.assertTrue(
+        stac.is_valid_display_text(
+            'École', frozenset(), require_upper_start=True
+        )
+    )
+
+
+class ExampleHelpersTest(absltest.TestCase):
+
+  def test_collection_subdir(self):
+    self.assertEqual('A', stac.collection_subdir('A/B/C'))
+    self.assertEqual('G', stac.collection_subdir('projects/G/assets/H'))
+    self.assertEqual('FIRMS', stac.collection_subdir('FIRMS'))
+
+  def test_normalize_example_path(self):
+    self.assertEqual(
+        'openet/projects_openet_assets_foo.js',
+        stac.normalize_example_path('OpenET/projects_openet_assets_Foo.js'),
+    )
+    self.assertEqual(
+        'USGS/USGS_openet_Foo.js',
+        stac.normalize_example_path('USGS/USGS_openet_Foo.js'),
+    )
+    self.assertEqual(
+        'A/A_B.js',
+        stac.normalize_example_path(pathlib.Path('A', 'A_B.js')),
+    )
+
+  def test_example_paths_for_id(self):
+    self.assertEqual(
+        stac.ExamplePaths(
+            example='A/A_B.js',
+            preview='A/A_B_preview.js',
+            feature_view='A/A_B_FeatureView.js',
+        ),
+        stac.example_paths_for_id('A/B'),
+    )
+    self.assertEqual(
+        stac.ExamplePaths(
+            example='openet/projects_openet_assets_foo.js',
+            preview='openet/projects_openet_assets_foo_preview.js',
+            feature_view='openet/projects_openet_assets_foo_featureview.js',
+        ),
+        stac.example_paths_for_id('projects/openet/assets/Foo'),
+    )
+    self.assertEqual(
+        stac.ExamplePaths(
+            example='USGS/USGS_openet_Foo.js',
+            preview='USGS/USGS_openet_Foo_preview.js',
+            feature_view='USGS/USGS_openet_Foo_FeatureView.js',
+        ),
+        stac.example_paths_for_id('USGS/openet/Foo'),
+    )
+
+  def test_list_example_and_preview_scripts(self):
+    root = pathlib.Path(self.create_tempdir().full_path)
+    (root / 'A').mkdir()
+    (root / 'A/A_B.js').write_text('// example\n')
+    (root / 'A/A_B_FeatureView.js').write_text('// fv\n')
+    (root / 'A/A_B_preview.js').write_text('// preview\n')
+    self.assertEqual(
+        ['A/A_B.js', 'A/A_B_FeatureView.js'], stac.list_scripts(root)
+    )
+    self.assertEqual(
+        ['A/A_B_preview.js'], stac.list_scripts(root, previews=True)
+    )
+
+  def test_list_scripts_missing_root_raises(self):
+    missing = pathlib.Path(self.create_tempdir().full_path) / 'does_not_exist'
+    with self.assertRaisesRegex(FileNotFoundError, 'Examples.*does_not_exist'):
+      stac.list_scripts(missing)
+    with self.assertRaisesRegex(FileNotFoundError, 'Previews.*does_not_exist'):
+      stac.list_scripts(missing, previews=True)
 
 
 if __name__ == '__main__':

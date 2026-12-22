@@ -10,6 +10,7 @@ local spdx = import 'spdx.libsonnet';
 local version_config = versions(subdir, version_table, id);
 local version = version_config.version;
 local license = spdx.proprietary;
+local template = import 'templates/MODIS_006_MOD11A2.libsonnet';
 
 {
   stac_version: ee_const.stac_version,
@@ -60,15 +61,15 @@ local license = spdx.proprietary;
        - 10: TBD
        - 11: TBD
     - Bits 4-5: Emissivity Error Flag
-       - 00: Average emissivity error &le; 0.01
-       - 01: Average emissivity error &le; 0.02
-       - 10: Average emissivity error &le; 0.04
-       - 11: Average emissivity error &gt; 0.04
+       - 00: Average emissivity error ≤ 0.01
+       - 01: Average emissivity error ≤ 0.02
+       - 10: Average emissivity error ≤ 0.04
+       - 11: Average emissivity error > 0.04
     - Bits 6-7: LST Error Flag
-       - 00: Average LST error &le; 1 K
-       - 01: Average LST error &le; 2 K
-       - 10: Average LST error &le; 3 K
-       - 11: Average LST error &gt; 3 K
+       - 00: Average LST error ≤ 1 K
+       - 01: Average LST error ≤ 2 K
+       - 10: Average LST error ≤ 3 K
+       - 11: Average LST error > 3 K
 
     Clear Sky Flags:
 
@@ -103,7 +104,10 @@ local license = spdx.proprietary;
     ee.host_provider(version_config.ee_catalog_url),
   ],
   extent: ee.extent_global('2002-07-04T00:00:00Z', '2017-03-22T00:00:00Z'),
-  summaries: {
+  summaries: template.summaries {
+    platform: [
+      'Aqua',
+    ],
     'gee:visualizations': [
       {
         display_name: 'Surface Temperature',

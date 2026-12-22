@@ -1,4 +1,8 @@
-var dataset = ee.ImageCollection('LARSE/GEDI/GEDI04_D_002');
+var qualityMask = function(image) {
+  return image.updateMask(image.select('QA').eq(1));
+};
+
+var dataset = ee.ImageCollection('LARSE/GEDI/GEDI04_D_002').map(qualityMask);
 
 var visualization = {
   bands: ['agbd'],

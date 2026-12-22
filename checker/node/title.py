@@ -5,10 +5,11 @@ TODO(simonf): Describe title requirements.
 Checking of deprecated assets is done in the version extension check.
 """
 
-import re
 from typing import Iterator
 
 from checker import stac
+
+ALLOWED_TITLE_PUNCTUATION = frozenset("-+ .,_:/&;<()'°–—−×’‘“”«»")
 
 EXCEPTION_IDS = frozenset({
     'USGS/3DEP',
@@ -69,7 +70,7 @@ class Check(stac.NodeCheck):
       yield cls.new_issue(node, f'{type_str} {TITLE} is too long: "{title}"')
       return
 
-    if not re.fullmatch(r'[a-zA-Z][-+ .,_:/&;<()\'a-zA-Z0-9]*', title):
+    if not stac.is_valid_display_text(title, ALLOWED_TITLE_PUNCTUATION):
       yield cls.new_issue(
           node, f'{type_str} {TITLE} has invalid characters: "{title}"'
       )

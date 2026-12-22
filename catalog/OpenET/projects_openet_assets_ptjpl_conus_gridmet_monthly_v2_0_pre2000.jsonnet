@@ -6,7 +6,7 @@ local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
 local units = import 'units.libsonnet';
-local collection_v2_0_pre2000 = importstr 'collection_v2_0_pre2000.md';
+local collection_notes = import 'templates/collection_notes.libsonnet';
 
 local license = spdx.cc_by_4_0;
 
@@ -38,7 +38,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     et al. (2016) that is specific for water bodies by accounting for water
     heat flux as opposed to soil heat flux.
 
-  ||| + collection_v2_0_pre2000,
+  ||| + collection_notes.footer(collection_notes.version.v2_0_pre2000),
   license: license.id,
   links: ee.standardLinks(subdir, id),
   'gee:categories': ['water-vapor'],
@@ -203,7 +203,6 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     unit: 'month',
     interval: 1,
   },
-  'gee:status': 'beta',
   'gee:terms_of_use': ee.gee_terms_of_use(license),
   'gee:type': ee_const.gee_type.image_collection,
   stac_version: ee_const.stac_version,

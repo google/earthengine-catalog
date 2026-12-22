@@ -28,7 +28,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     The Climate Hazards Center InfraRed Temperature with Stations daily
     temperature data product (CHIRTS-daily; Verdin et al. 2020) is a quasi
     global, high-resolution gridded dataset
-    (0.05&deg;&thinsp;&times;&thinsp;0.05&deg; resolution, 60&deg;S - 70&deg;N)
+    (0.05° × 0.05° resolution, 60°S - 70°N)
     that provides daily minimum (Tmin) and maximum 2-meter temperatures (Tmax)
     and four derived variables: saturation vapor pressure (SVP),
     vapor pressure deficit (VPD), relative humidity (RH), and heat index (HI).
@@ -51,7 +51,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
 
        2. Estimates of Tmax variability using approximately 15,000 in situ
           observations and high-resolution
-          (0.05&deg;&thinsp;&times;&thinsp;0.05&deg;) satellite observations.
+          (0.05° × 0.05°) satellite observations.
           These data are from Berkeley Earth and Global Telecommunication
           System (GTS) station reports and cloud-screened GridSat geostationary
           satellite thermal infrared brightness temperatures.
@@ -66,7 +66,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   |||,
   license: license.id,
   links: ee.standardLinks(subdir, id),
-  'gee:categories': ['climate'],
+  'gee:categories': ['weather-and-climate'],
   keywords: [
     'chg',
     'climate',

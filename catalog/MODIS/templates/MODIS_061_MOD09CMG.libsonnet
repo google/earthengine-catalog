@@ -74,25 +74,25 @@ local units = import 'units.libsonnet';
       {
         name: 'Coarse_Resolution_Brightness_Temperature_Band_20',
         description: 'Band 20 Brightness Temperature',
-        'gee:wavelength': '3.360-3.840&micro;m',
+        'gee:wavelength': '3.360-3.840µm',
         'gee:units': units.kelvin,
       },
       {
         name: 'Coarse_Resolution_Brightness_Temperature_Band_21',
         description: 'Band 21 Brightness Temperature',
-        'gee:wavelength': '3.929-3.989&micro;m',
+        'gee:wavelength': '3.929-3.989µm',
         'gee:units': units.kelvin,
       },
       {
         name: 'Coarse_Resolution_Brightness_Temperature_Band_31',
         description: 'Band 31 Brightness Temperature',
-        'gee:wavelength': '10.780-11.280&micro;m',
+        'gee:wavelength': '10.780-11.280µm',
         'gee:units': units.kelvin,
       },
       {
         name: 'Coarse_Resolution_Brightness_Temperature_Band_32',
         description: 'Band 32 Brightness Temperature',
-        'gee:wavelength': '11.770-12.270&micro;m',
+        'gee:wavelength': '11.770-12.270µm',
         'gee:units': units.kelvin,
       },
       {
@@ -930,7 +930,7 @@ local units = import 'units.libsonnet';
               ],
             },
             {
-              description: 'BRDF correction performed data',
+              description: 'Salt pan',
               first_bit: 14,
               bit_count: 1,
               values: [

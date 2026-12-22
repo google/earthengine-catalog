@@ -77,31 +77,31 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         name: 'B1',
         description: 'Landsat 7 ETM+ blue',
         gsd: 15.0,
-        'gee:wavelength': '0.45 - 0.52 &mu;m',
+        'gee:wavelength': '0.45 - 0.52 µm',
       },
       {
         name: 'B2',
         description: 'Landsat 7 ETM+ green',
         gsd: 15.0,
-        'gee:wavelength': '0.52 - 0.60 &mu;m',
+        'gee:wavelength': '0.52 - 0.60 µm',
       },
       {
         name: 'B3',
         description: 'Landsat 7 ETM+ red',
         gsd: 15.0,
-        'gee:wavelength': '0.63 - 0.69 &mu;m',
+        'gee:wavelength': '0.63 - 0.69 µm',
       },
       {
         name: 'B4',
         description: 'Landsat 7 ETM+ near infrared',
         gsd: 15.0,
-        'gee:wavelength': '0.77 - 0.90 &mu;m',
+        'gee:wavelength': '0.77 - 0.90 µm',
       },
       {
         name: 'B5',
         description: 'Landsat 7 ETM+ shortwave infrared 1',
         gsd: 30.0,
-        'gee:wavelength': '1.55 - 1.75 &mu;m',
+        'gee:wavelength': '1.55 - 1.75 µm',
       },
       {
         name: 'B6_low_gain',
@@ -113,7 +113,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           60m to 30m.
         |||,
         gsd: 30.0,
-        'gee:wavelength': '10.40 - 12.50 &mu;m',
+        'gee:wavelength': '10.40 - 12.50 µm',
       },
       {
         name: 'B6_high_gain',
@@ -124,19 +124,19 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Resampled from 60m to 30m.
         |||,
         gsd: 30.0,
-        'gee:wavelength': '10.40 - 12.50 &mu;m',
+        'gee:wavelength': '10.40 - 12.50 µm',
       },
       {
         name: 'B7',
         description: 'Landsat 7 ETM+ shortwave infrared 2',
         gsd: 30.0,
-        'gee:wavelength': '2.08 - 2.35 &mu;m',
+        'gee:wavelength': '2.08 - 2.35 µm',
       },
       {
         name: 'B8',
         description: 'Landsat 7 ETM+ panchromatic',
         gsd: 15.0,
-        'gee:wavelength': '0.52 - 0.90 &mu;m',
+        'gee:wavelength': '0.52 - 0.90 µm',
       },
       {
         name: 'B8_radarsat',

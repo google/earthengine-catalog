@@ -39,7 +39,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     and pixels with an atmospheric opacity > 300 (as identified by the
     'sr_atmos_opacity' and 'sr_aerosol' bands). Pixels repeated in
     north/south scene overlap were deduplicated. The results were
-    output in 2-degree tiles for all landmasses between -60&deg; and +85&deg; latitude.
+    output in 2-degree tiles for all landmasses between -60° and +85° latitude.
     The images are suitable to simply mosaic() into one global image.
 
     The CCDC algorithm was run with the default algorithm parameters except for
@@ -57,8 +57,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     length of each array (axis 0) corresponds to the number of breakpoints
     found at that location. The coefs bands contain 2-D arrays, where each inner
     array contains the scaling factors for the 8 terms in the linear harmonic
-    model, in the order: [offset, t, cos(&omega;t), sin(&omega;t), cos(2&omega;t),
-    sin(2&omega;t), cos(3&omega;t), sin(3&omega;t)], where &omega; = 2&Pi;.  The
+    model, in the order: [offset, t, cos(ωt), sin(ωt), cos(2ωt),
+    sin(2ωt), cos(3ωt), sin(3ωt)], where ω = 2π.  The
     models are scale to produce refelectance units (0.0 - 1.0) for the optical
     bands and degrees (K) / 100.0 for the thermal band.
 
@@ -130,11 +130,11 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       },
       {
         name: 'SWIR1_coefs',
-        description: '2-D array containing harmonic model coefficients for the shortwave-infrared (1.55&mu;m-1.75&mu;m) band, for each segment.'
+        description: '2-D array containing harmonic model coefficients for the shortwave-infrared (1.55µm-1.75µm) band, for each segment.'
       },
       {
         name: 'SWIR2_coefs',
-        description: '2-D array containing harmonic model coefficients for the shortwave-infrared (2.09&mu;m-2.35&mu;m) band, for each segment.'
+        description: '2-D array containing harmonic model coefficients for the shortwave-infrared (2.09µm-2.35µm) band, for each segment.'
       },
       {
         name: 'TEMP_coefs',
@@ -158,11 +158,11 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       },
       {
         name: 'SWIR1_rmse',
-        description: '1-D array containing the RMSE of the model for the the shortwave-infrared (1.55&mu;m-1.75&mu;m) band, for each segment.'
+        description: '1-D array containing the RMSE of the model for the the shortwave-infrared (1.55µm-1.75µm) band, for each segment.'
       },
       {
         name: 'SWIR2_rmse',
-        description: '1-D array containing the RMSE of the model for the shortwave-infrared (2.09&mu;m-2.35&mu;m) band, for each segment.'
+        description: '1-D array containing the RMSE of the model for the shortwave-infrared (2.09µm-2.35µm) band, for each segment.'
       },
       {
         name: 'TEMP_rmse',
@@ -186,11 +186,11 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       },
       {
         name: 'SWIR1_magnitude',
-        description: '1-D array containing the magnitude of the detected breakpoint for the shortwave-infrared-1 (1.55&mu;m-1.75&mu;m) band, for each segment.'
+        description: '1-D array containing the magnitude of the detected breakpoint for the shortwave-infrared-1 (1.55µm-1.75µm) band, for each segment.'
       },
       {
         name: 'SWIR2_magnitude',
-        description: '1-D array containing the magnitude of the detected breakpoint for the shortwave-infrared-2 (2.09&mu;m-2.35&mu;m) band, for each segment.'
+        description: '1-D array containing the magnitude of the detected breakpoint for the shortwave-infrared-2 (2.09µm-2.35µm) band, for each segment.'
       },
       {
         name: 'TEMP_magnitude',

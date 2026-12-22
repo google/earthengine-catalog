@@ -1,9 +1,12 @@
-Produced by the Land &#38; Carbon Lab Global Pasture Watch initiative, the current dataset provides 
-Gross Primary Productivity (GPP) values globally at 30-m spatial resolution from 2000 onwards. 
-GPP values are modeled via a **light use efficiency (LUE)** approach, 
-where [**GLAD Landsat ARD** (collection-2)](https://glad.umd.edu/ard/home) are aggregated every two months 
-([Consoli et al., 2024](https://peerj.com/articles/18585/)) and combined with 1-km **MODIS 
-temperature** data and 1° **CERES Photosynthetically Active Radiation** (PAR). 
+Produced by the Land & Carbon Lab Global Pasture Watch initiative, the current
+dataset provides Gross Primary Productivity (GPP) values globally at 30-m
+spatial resolution from 2000 onwards. GPP values are modeled via a **light use
+efficiency (LUE)** approach, where
+[**GLAD Landsat ARD** (collection-2)](https://glad.umd.edu/ard/home) are
+aggregated every two months
+([Consoli et al., 2024](https://peerj.com/articles/18585/)) and combined with
+1-km **MODIS temperature** data and 1° **CERES Photosynthetically Active
+Radiation** (PAR).
 
 To keep the dataset flexible, the maximum light use efficiency (LUEmax) is set to 1 gC/m²/day/MJ 
 for **all land cover types**, allowing the users to later calibrate the 

@@ -10,6 +10,9 @@ local spdx = import 'spdx.libsonnet';
 local version_config = versions(subdir, version_table, id);
 local version = version_config.version;
 local license = spdx.proprietary;
+local template = (import 'templates/MODIS_006_MOD09GA.libsonnet') {
+  state_qa_bit14_description:: 'BRDF correction performed data',
+};
 
 {
   stac_version: ee_const.stac_version,
@@ -106,8 +109,8 @@ local license = spdx.proprietary;
        - Bit 2-5: band 1 data quality four bit range
           - 0000 (0): highest quality
           - 1000 (8): dead detector; data interpolated in L1B
-          - 1001 (9): solar zenith &ge; 86 degrees
-          - 1010 (10): solar zenith &ge; 85 and &lt; 86 degrees
+          - 1001 (9): solar zenith ≥ 86 degrees
+          - 1010 (10): solar zenith ≥ 85 and < 86 degrees
           - 1011 (11): missing input
           - 1100 (12): internal constant used in place of climatological data for at least one atmospheric constant
           - 1101 (13): correction out of bounds pixel constrained to extreme allowable value
@@ -153,6 +156,18 @@ local license = spdx.proprietary;
   ],
   extent: ee.extent_global('2002-07-04T00:00:00Z', '2017-03-30T00:00:00Z'),
   summaries: {
+    [k]: template.summaries[k]
+    for k in std.objectFields(template.summaries)
+    if k != 'granule_pnt'
+  } {
+    'eo:bands': [
+      b
+      for b in template.summaries['eo:bands']
+      if b.name != 'granule_pnt'
+    ],
+    platform: [
+      'Aqua',
+    ],
     'gee:visualizations': [
       {
         display_name: 'True Color (143)',

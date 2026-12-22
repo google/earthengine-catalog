@@ -33,7 +33,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     The DN values can be converted to gamma naught values in decibel unit (dB)
     using the following equation:
 
-    * &gamma;<sub>0</sub> = 10*log<sub>10</sub>(DN<sup>2</sup>) - 83.0 dB
+    * γ<sub>0</sub> = 10*log<sub>10</sub>(DN<sup>2</sup>) - 83.0 dB
 
     Level 2.2 data are ortho-rectified and radiometrically terrain-corrected.
 

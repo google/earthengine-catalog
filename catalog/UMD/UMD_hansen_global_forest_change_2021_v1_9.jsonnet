@@ -62,7 +62,7 @@ local license = spdx.cc_by_4_0;
   extent: ee.extent_global('2000-01-01T00:00:00Z', '2021-01-01T00:00:00Z'),
   summaries: {
     gsd: [
-      30.92,
+      27.83,
     ],
     'eo:bands': [
       {
@@ -135,7 +135,7 @@ local license = spdx.cc_by_4_0;
           multispectral imagery from the first available year, typically 2000.
         |||,
         center_wavelength: 0.66,
-        'gee:wavelength': '0.63-0.69&micro;m',
+        'gee:wavelength': '0.63-0.69µm',
       },
       {
         name: 'first_b40',
@@ -144,7 +144,7 @@ local license = spdx.cc_by_4_0;
           multispectral imagery from the first available year, typically 2000.
         |||,
         center_wavelength: 0.835,
-        'gee:wavelength': '0.77-0.90&micro;m',
+        'gee:wavelength': '0.77-0.90µm',
       },
       {
         name: 'first_b50',
@@ -153,7 +153,7 @@ local license = spdx.cc_by_4_0;
           multispectral imagery from the first available year, typically 2000.
         |||,
         center_wavelength: 1.65,
-        'gee:wavelength': '1.55-1.75&micro;m',
+        'gee:wavelength': '1.55-1.75µm',
       },
       {
         name: 'first_b70',
@@ -162,7 +162,7 @@ local license = spdx.cc_by_4_0;
           multispectral imagery from the first available year, typically 2000.
         |||,
         center_wavelength: 2.22,
-        'gee:wavelength': '2.09-2.35&micro;m',
+        'gee:wavelength': '2.09-2.35µm',
       },
       {
         name: 'last_b30',
@@ -172,7 +172,7 @@ local license = spdx.cc_by_4_0;
           year of the study period.
         |||,
         center_wavelength: 0.66,
-        'gee:wavelength': '0.63-0.69&micro;m',
+        'gee:wavelength': '0.63-0.69µm',
       },
       {
         name: 'last_b40',
@@ -182,7 +182,7 @@ local license = spdx.cc_by_4_0;
           year of the study period.
         |||,
         center_wavelength: 0.835,
-        'gee:wavelength': '0.77-0.90&micro;m',
+        'gee:wavelength': '0.77-0.90µm',
       },
       {
         name: 'last_b50',
@@ -192,7 +192,7 @@ local license = spdx.cc_by_4_0;
           year of the study period.
         |||,
         center_wavelength: 1.65,
-        'gee:wavelength': '1.55-1.75&micro;m',
+        'gee:wavelength': '1.55-1.75µm',
       },
       {
         name: 'last_b70',
@@ -202,7 +202,7 @@ local license = spdx.cc_by_4_0;
           year of the study period.
         |||,
         center_wavelength: 2.22,
-        'gee:wavelength': '2.09-2.35&micro;m',
+        'gee:wavelength': '2.09-2.35µm',
       },
       {
         name: 'datamask',
@@ -237,9 +237,10 @@ local license = spdx.cc_by_4_0;
         description: |||
           Year of gross forest cover loss event. Forest loss during the study
           period, defined as a stand-replacement disturbance, or a change from a
-          forest to non-forest state. Encoded as either 0 (no loss) or else a value
-          in the range 1-21, representing loss detected primarily in the year
-          2001-2021, respectively.
+          forest to non-forest state. Encoded as a value in the range 1-21,
+          representing loss detected primarily in the years 2001-2021,
+          respectively. Pixels with no detected loss (0 in the downloadable
+          source data) are masked.
         |||,
       },
     ],
@@ -281,7 +282,7 @@ local license = spdx.cc_by_4_0;
       'gee:estimated_range': false,
     },
     lossyear: {
-      minimum: 0.0,
+      minimum: 1.0,
       maximum: 21.0,
       'gee:estimated_range': false,
     },

@@ -1,4 +1,6 @@
 local id = 'TIGER/2010/Tracts_DP1';
+local versions = import 'versions.libsonnet';
+local version_table = import 'TIGER_Tracts_DP1_versions.libsonnet';
 local subdir = 'TIGER';
 
 local ee_const = import 'earthengine_const.libsonnet';
@@ -7,6 +9,9 @@ local spdx = import 'spdx.libsonnet';
 local units = import 'units.libsonnet';
 
 local license = spdx.proprietary;
+
+local version_config = versions(subdir, version_table, id);
+local version = version_config.version;
 
 local basename = std.strReplace(id, '/', '_');
 local base_filename = basename + '.json';
@@ -20,12 +25,12 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     ee_const.ext_ver,
   ],
   id: id,
-  title: 'TIGER: US Census Tracts Demographic - Profile 1',
-  version: '2010',
+  title: 'TIGER: US Census Tracts Demographic - Profile 1 [deprecated]',
+  'gee:status': 'deprecated',
+  version: version,
   'gee:type': ee_const.gee_type.table,
   description: |||
-    The United States Census Bureau regularly releases
-    a geodatabase named TIGER. This table contains the 2010 census
+    This table contains the 2010 census
     Demographic Profile 1 values aggregated by census tract. Tract
     areas vary tremendously, but in urban areas are roughly equivalent
     to a neighborhood. There are about 74,000 polygon features covering
@@ -43,7 +48,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   license: license.id,
   links: ee.standardLinks(subdir, id) + [
     ee.link.example(id, subdir, basename + '_FeatureView'),
-  ],
+  ] + version_config.version_links,
   'gee:categories': ['infrastructure-boundaries'],
   keywords: [
     'census',

@@ -46,7 +46,7 @@ local COPERNICUS_S5P = import 'COPERNICUS_S5P.libsonnet';
     product and also at preliminary validation results. For more details, see
     the [MPC VDAF website](http://mpc-vdaf.tropomi.eu).
 
-    Filtering on qa_value &lt; 0.5 does not remove all pixels considered bad.
+    Filtering on qa_value < 0.5 does not remove all pixels considered bad.
     Some pixels with too low methane concentrations are still present:
 
      - Single TROPOMI overpasses show stripes of erroneous CH<sub>4</sub> values

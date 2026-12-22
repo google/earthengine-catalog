@@ -4,6 +4,7 @@ local subdir = 'LARSE';
 local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
+local units = import 'units.libsonnet';
 local gedi = importstr 'gedi.md';
 
 local basename = std.strReplace(id, '/', '_');
@@ -28,6 +29,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     A k-nearest neighbors (k-NN) algorithm was used with Landsat time series data to impute high-quality GEDI shots to every 30-m pixel. A different nearest neighbor model was developed for every 10 x 10-km tile, with potential imputed shots drawn from a support area of at least 30 x 30 km centered on the tile. The imputation assigns the single nearest neighbor using Landsat time series imagery centered on the target year 2023.
 
     The most basic 30-m output is the shot number of the imputed pixel (relayed in fragments across five fields), from which any shot-level quantity may be retrieved. Predictions for commonly used waveform attributes are also included, such as relative height (RH) metrics from the L2A product, canopy cover from L2B, and aboveground biomass density (AGBD) from L4A.
+
+    Pixels with `QA` values other than `1` represent no-data areas (`0`, `2`, `3`) or permanent water bodies (`4`); mask images to `QA == 1` before analysis.
 
     See [User Guide](https://daac.ornl.gov/GEDI/guides/GEDI_L4D_Imputed_Waveforms.html) for more information.
   ||| + gedi,
@@ -62,71 +65,96 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
       {
         name: 'rh10',
         description: 'Relative Height metric (rh10)',
+        'gee:units': units.meter,
+        'gee:scale': 0.01,
         type:: ee_const.var_type.int,
       },
       {
         name: 'rh20',
         description: 'Relative Height metric (rh20)',
+        'gee:units': units.meter,
+        'gee:scale': 0.01,
         type:: ee_const.var_type.int,
       },
       {
         name: 'rh30',
         description: 'Relative Height metric (rh30)',
+        'gee:units': units.meter,
+        'gee:scale': 0.01,
         type:: ee_const.var_type.int,
       },
       {
         name: 'rh40',
         description: 'Relative Height metric (rh40)',
+        'gee:units': units.meter,
+        'gee:scale': 0.01,
         type:: ee_const.var_type.int,
       },
       {
         name: 'rh50',
         description: 'Relative Height metric (rh50)',
+        'gee:units': units.meter,
+        'gee:scale': 0.01,
         type:: ee_const.var_type.int,
       },
       {
         name: 'rh60',
         description: 'Relative Height metric (rh60)',
+        'gee:units': units.meter,
+        'gee:scale': 0.01,
         type:: ee_const.var_type.int,
       },
       {
         name: 'rh70',
         description: 'Relative Height metric (rh70)',
+        'gee:units': units.meter,
+        'gee:scale': 0.01,
         type:: ee_const.var_type.int,
       },
       {
         name: 'rh80',
         description: 'Relative Height metric (rh80)',
+        'gee:units': units.meter,
+        'gee:scale': 0.01,
         type:: ee_const.var_type.int,
       },
       {
         name: 'rh90',
         description: 'Relative Height metric (rh90)',
+        'gee:units': units.meter,
+        'gee:scale': 0.01,
         type:: ee_const.var_type.int,
       },
       {
         name: 'rh95',
         description: 'Relative Height metric (rh95)',
+        'gee:units': units.meter,
+        'gee:scale': 0.01,
         type:: ee_const.var_type.int,
       },
       {
         name: 'rh98',
         description: 'Relative Height metric (rh98)',
+        'gee:units': units.meter,
+        'gee:scale': 0.01,
         type:: ee_const.var_type.int,
       },
       {
         name: 'cover_z_000',
         description: 'Canopy Cover',
+        'gee:units': units.percent,
         type:: ee_const.var_type.int,
       },
       {
         name: 'agbd',
         description: 'Aboveground Biomass Density',
+        'gee:units': units.area_density_megagrams_per_hectare,
         type:: ee_const.var_type.int,
       },
       {
         name: 'sensitivity_a2',
         description: 'Sensitivity',
+        'gee:scale': 0.0001,
         type:: ee_const.var_type.int,
       },
       {

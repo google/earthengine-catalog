@@ -20,10 +20,7 @@ This repository contains Earth Engine catalog content.
 
 ## Quick links
 
-- [Edit existing entries](docs/simple_edits.md).
-- [Add new publisher catalogs](docs/adding_catalogs.md).
-- [Add new datasets](docs/adding_datasets.md).
-- [See annotated examples](catalog/TEMPLATE).
+- [Documentation index and agent guide](AGENTS.md) (editing, onboarding, templates, and local checks).
 - [Request to add a new dataset](https://issuetracker.google.com/issues?q=status:(open%20%7C%20new%20%7C%20assigned%20%7C%20accepted)%20componentid:1161680&p=1). If you'd like to maintain this dataset, make a note in the request.
 - [Report a problem with an existing dataset](https://issuetracker.google.com/issues?q=status:(open%20%7C%20new%20%7C%20assigned%20%7C%20accepted)%20componentid:1161653).
 
@@ -50,18 +47,21 @@ You can use these external services to browse the EE STAC catalog:
 - [gee.stac.cloud](https://gee.stac.cloud/)
 
 
-# Local Install Instructions
-
-If you'd like to run validity checks locally (not via GitHub actions), see
-[the local installation instructions](docs/install.md). Most people won't
-need this.
-
 # Non-commercial datasets
 
 [non_commercial_datasets.jsonnet](https://github.com/google/earthengine-catalog/blob/main/non_commercial_datasets.jsonnet)
 contains a list of datasets that have
 licenses known to exclude commercial use. If you are using Earth Engine
 in a commercial capacity, these datasets are not available.
+
+<!-- disableFinding(HEADING_REPEAT_H1) -->
+# Share-alike datasets
+
+[share_alike_datasets.jsonnet](https://github.com/google/earthengine-catalog/blob/main/share_alike_datasets.jsonnet)
+contains a list of datasets that have
+licenses known to require share-alike terms (such as CC-BY-SA-4.0,
+CC-BY-NC-SA-4.0, and ODbL-1.0). If you use these datasets, the license terms
+require you to release any adaptations under an equivalent share-alike license.
 
 # Other Earth Engine Github repositories
 

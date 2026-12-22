@@ -1,4 +1,5 @@
 var image = ee.ImageCollection('ECMWF/ERA5/HOURLY_PRESSURE_LEVELS')
+                .filter(ee.Filter.date('2026-06-03', '2026-06-04'))
                 .select('u_component_of_wind_1000hPa')
                 .first();
 

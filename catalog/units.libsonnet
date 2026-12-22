@@ -18,7 +18,7 @@
   // https://en.wikipedia.org/wiki/Acceleration
   acceleration_si: 'm/s^2',
   // https://en.wikipedia.org/wiki/Air_pollutant_concentrations
-  mg_per_sq_m: '&mu;g/m&sup3',
+  mg_per_sq_m: 'µg/m^3',
 
   // https://en.wikipedia.org/wiki/Area
   area: 'm^2',
@@ -44,8 +44,8 @@
   millibar: 'mbar',
 
   // https://en.wikipedia.org/wiki/Celsius
-  celsius: '&deg;C',
-  fahrenheit: '&deg;F',
+  celsius: '°C',
+  fahrenheit: '°F',
 
   // A number of items.
   count: 'count',
@@ -152,8 +152,11 @@
   meter: 'm',
   centimeter: 'cm',
   kilometer: 'km',
-  micrometer: '&micro;m',
+  micrometer: 'µm',
   millimeter: 'mm',
+
+  // Typically used for precipitation rate.
+  meter_per_hour: 'm/h',
 
   // Typically used for evaporation.
   millimeter_per_day: 'mm/d',
@@ -161,7 +164,7 @@
 
   // http://www.iau.org/science/publications/proceedings_rules/units/
   minute: 'min',
-  mumeter: '&mu;m',
+  mumeter: 'µm',
   nanometers: 'nm',
   // https://usma.org/detailed-list-of-metric-system-units-and-symbols
   nautical_mile: 'nmi',

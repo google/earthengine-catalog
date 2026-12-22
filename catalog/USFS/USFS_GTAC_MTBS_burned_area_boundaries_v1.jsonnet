@@ -25,7 +25,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   description: |||
     The
     [Monitoring Trends in Burn Severity (MTBS)](https://www.mtbs.gov/project-overview)
-    burned area boundaries dataset contains the extent polygons of the burned
+    burned area boundaries dataset contains the extents of the burned
     areas of all currently completed MTBS fires for the continental
     United States, Alaska, Hawaii, and Puerto Rico.
 
@@ -139,7 +139,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
           Unique identifier for each event (21 characters). Calculated from
           source data (ICS209, FedFire, etc.) each time an event is created
           or updated using the state, lat/long coordinates (ig_lat, ig_long).
-          Note that for longitudes less than 100&deg; a leading zero is added
+          Note that for longitudes less than 100° a leading zero is added
           to maintain 21 characters.
         |||,
         type: ee_const.var_type.string,

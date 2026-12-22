@@ -2,9 +2,6 @@ local units = import 'units.libsonnet';
 
 {
   summaries: {
-    gsd: [
-      1000.0,
-    ],
     instruments: [
       'MODIS',
     ],
@@ -13,10 +10,11 @@ local units = import 'units.libsonnet';
         name: 'Optical_Depth_047',
         description: |||
           Aerosol optical depth over land retrieved in the MODIS Blue band (0.47
-          &mu;m). AOD is not received at high altitude (greater than 4.2 km)
+          µm). AOD is not received at high altitude (greater than 4.2 km)
           except when smoke or dust is detected; rather, we report a static
           value of 0.02 used for atmospheric correction.
         |||,
+        gsd: 1000.0,
         'gee:scale': 0.001,
         center_wavelength: 0.47,
       },
@@ -24,8 +22,9 @@ local units = import 'units.libsonnet';
         name: 'Optical_Depth_055',
         description: |||
           Aerosol optical depth over land retrieved in the MODIS Green band
-          (0.55 &mu;m).
+          (0.55 µm).
         |||,
+        gsd: 1000.0,
         'gee:scale': 0.001,
         center_wavelength: 0.55,
       },
@@ -34,26 +33,30 @@ local units = import 'units.libsonnet';
         description: |||
            AOD uncertainty based on blue-band surface brightness (reflectance)
         |||,
+        gsd: 1000.0,
         'gee:scale': 0.0001,
       },
       {
         name: 'FineModeFraction',
         description: 'Fine mode fraction for ocean and large inland lakes',
+        gsd: 1000.0,
       },
       {
         name: 'Column_WV',
         description: |||
           Column water vapor over land, retrieved from MODIS near-IR bands at
-          0.94 &mu;m. When reported for cloudy pixels, it represents water vapor
+          0.94 µm. When reported for cloudy pixels, it represents water vapor
           above the cloud.
         |||,
         'gee:units': units.centimeter,
+        gsd: 1000.0,
         'gee:scale': 0.001,
         center_wavelength: 0.94,
       },
       {
         name: 'AOD_QA',
         description: 'AOD QA',
+        gsd: 1000.0,
         'gee:bitmask': {
           bitmask_parts: [
             {
@@ -220,7 +223,7 @@ local units = import 'units.libsonnet';
                 },
                 {
                   value: 1,
-                  description: 'Glint (glint angle < 40&deg;)',
+                  description: 'Glint (glint angle < 40°)',
                 },
               ],
             },
@@ -266,35 +269,42 @@ local units = import 'units.libsonnet';
         name: 'Injection_Height',
         description: 'Smoke injection height',
         'gee:units': units.meter,
+        gsd: 1000.0,
       },
       {
         name: 'AngstromExp_470-780',
         description: 'Angstrom exponent 470-780nm over the ocean',
+        gsd: 1000.0,
         'gee:scale': 0.0001,
       },
       {
         name: 'cosSZA',
         description: 'Cosine of solar zenith angle (5 km resolution)',
+        gsd: 5000.0,
         'gee:scale': 0.0001,
       },
       {
         name: 'cosVZA',
         description: 'Cosine view zenith angle (5 km resolution)',
+        gsd: 5000.0,
         'gee:scale': 0.0001,
       },
       {
         name: 'RelAZ',
         description: 'Relative azimuth angle (5 km resolution)',
+        gsd: 5000.0,
         'gee:scale': 0.01,
       },
       {
         name: 'Scattering_Angle',
         description: 'Scattering angle (5 km resolution)',
+        gsd: 5000.0,
         'gee:scale': 0.01,
       },
       {
         name: 'Glint_Angle',
         description: 'Glint angle (5 km resolution)',
+        gsd: 5000.0,
         'gee:scale': 0.01,
       },
     ],

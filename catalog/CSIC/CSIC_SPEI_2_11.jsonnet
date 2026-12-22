@@ -434,16 +434,16 @@ local license = spdx.cc_by_4_0;
   },
   'sci:doi': '10.20350/digitalCSIC/16497',
   'sci:citation': |||
-    Product: Beguer&iacute;a, Santiago; Vicente Serrano, Sergio M.;
-    Reig-Gracia, Fergus; Latorre Garc&eacute;s, Borja; 2024;
+    Product: Beguería, Santiago; Vicente Serrano, Sergio M.;
+    Reig-Gracia, Fergus; Latorre Garcés, Borja; 2024;
     SPEIbase v.2.10 [Dataset]; DIGITAL.CSIC; Version 2.10.
     [doi:10.20350/digitalCSIC/16497](https://doi.org/10.20350/digitalCSIC/16497)
   |||,
   'sci:publications': [
     {
       citation: |||
-        Related publication: Vicente-Serrano S.M., Beguer&iacute;a S.,
-        L&oacute;pez-Moreno J.I. (2010):
+        Related publication: Vicente-Serrano S.M., Beguería S.,
+        López-Moreno J.I. (2010):
         A Multi-scalar drought index sensitive to global warming:
         The Standardized Precipitation Evapotranspiration Index - SPEI.
         Journal of Climate 23(7), 1696-1718.
@@ -464,8 +464,8 @@ local license = spdx.cc_by_4_0;
     Any public use of the database or works derived from it must include
     proper attribution.
     Attribution should be given by referencing the document titled:
-    Beguer&iacute;a, Santiago; Vicente Serrano, Sergio M.; Reig-Gracia, Fergus;
-    Latorre Garc&eacute;s, Borja; 2024;
+    Beguería, Santiago; Vicente Serrano, Sergio M.; Reig-Gracia, Fergus;
+    Latorre Garcés, Borja; 2024;
     SPEIbase v.2.10 [Dataset]; DIGITAL.CSIC; Version 2.10.
     [doi:10.20350/digitalCSIC/16497](https://doi.org/10.20350/digitalCSIC/16497)
   |||,
