@@ -9,7 +9,22 @@ py_library(
         ["*.py"],
         exclude = ["*_test.py"],
     ),
+    data = [
+        "//third_party/earthengine_catalog/examples:javascript",
+        "//third_party/earthengine_catalog/examples:javascript_previews",
+    ],
     visibility = ["//visibility:public"],
+)
+
+py_test(
+    name = "examples_test",
+    size = "small",
+    srcs = ["examples_test.py"],
+    deps = [
+        ":tree",
+        "//testing/pybase",
+        "//third_party/earthengine_catalog/checker:stac",
+    ],
 )
 
 py_test(
