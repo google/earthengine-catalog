@@ -35,6 +35,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   'gee:categories': ['water-vapor'],
   keywords: [
     'conus',
+    'daily',
     'evapotranspiration',
     'gridmet_derived',
     'openet',
@@ -94,7 +95,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     ],
     'gee:visualizations': [
       {
-        display_name: 'OpenET Bias Corrected GRIDMET Monthly Grass Reference ET',
+        display_name: 'OpenET Bias Corrected GRIDMET Daily Grass Reference ET',
         lookat: {
           lat: 38,
           lon: -100,
@@ -123,7 +124,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     Purdy, A., and Caldwell, T. (2026). Assessing and correcting bias in
     gridded reference evapotranspiration over agricultural lands across the
     contiguous United States. Agricultural Water Management, 333, 110647.
-    [10.1016/j.agwat.2026.110647](https://doi.org/10.1016/j.agwat.2026.110647)
+    [doi:10.1016/j.agwat.2026.110647](https://doi.org/10.1016/j.agwat.2026.110647)
   |||,
   'sci:publications': [
     {
@@ -133,7 +134,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
         Melton, F., Purdy, A., and Caldwell, T. (2026). A Benchmark Dataset of
         Agricultural Weather Stations over the Contiguous United States for
         Evapotranspiration Applications. Scientific Data, 13(1), 1182.
-        [10.1038/s41597-026-07819-7](https://doi.org/10.1038/s41597-026-07819-7)
+        [doi:10.1038/s41597-026-07819-7](https://doi.org/10.1038/s41597-026-07819-7)
       |||,
     },
    ],
