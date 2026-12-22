@@ -19,6 +19,12 @@ var rgbImage = et.visualize(visParams);
 Map.addLayer(
   rgbImage, {}, 'OpenET Bias Corrected GRIDMET Annual Reference ET', true, 0.3);
 
+var waterLandMask = ee.Image('NOAA/NGDC/ETOPO1').select('bedrock').gt(0.0);
+var waterLandBackground = waterLandMask.visualize({
+  palette: ['cadetblue', 'lightgray'],
+});
+var thumbnailImage = waterLandBackground.blend(rgbImage);
+
 var lon = -95
 var lat = 38;
 Map.setCenter(lon, lat, 4);
@@ -42,4 +48,4 @@ var imageParams = {
   format: 'png',
 };
 
-print(ui.Thumbnail({image: rgbImage, params: imageParams}));
+print(ui.Thumbnail({image: thumbnailImage, params: imageParams}));

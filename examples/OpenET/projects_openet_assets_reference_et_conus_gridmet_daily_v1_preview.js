@@ -1,4 +1,4 @@
-var dataset = ee.ImageCollection('projects/openet/assets/reference_et/conus/gridmet/monthly/v1')
+var dataset = ee.ImageCollection('projects/openet/assets/reference_et/conus/gridmet/daily/v1')
   .filterDate('2024-01-01', '2025-01-01');
 
 // Compute the annual reference evapotranspiration (ET) as the sum of the
@@ -18,6 +18,12 @@ var visParams = {
 var rgbImage = et.visualize(visParams);
 Map.addLayer(
   rgbImage, {}, 'OpenET Bias Corrected GRIDMET Annual Reference ET', true, 0.3);
+
+var waterLandMask = ee.Image('NOAA/NGDC/ETOPO1').select('bedrock').gt(0.0);
+var waterLandBackground = waterLandMask.visualize({
+  palette: ['cadetblue', 'lightgray'],
+});
+var thumbnailImage = waterLandBackground.blend(rgbImage);
 
 var lon = -95
 var lat = 38;
@@ -42,4 +48,4 @@ var imageParams = {
   format: 'png',
 };
 
-print(ui.Thumbnail({image: rgbImage, params: imageParams}));
+print(ui.Thumbnail({image: thumbnailImage, params: imageParams}));
