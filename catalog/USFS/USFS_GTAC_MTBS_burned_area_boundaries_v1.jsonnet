@@ -25,7 +25,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   description: |||
     The
     [Monitoring Trends in Burn Severity (MTBS)](https://www.mtbs.gov/project-overview)
-    burned area boundaries dataset contains the extent polygons of the burned
+    burned area boundaries dataset contains the extents of the burned
     areas of all currently completed MTBS fires for the continental
     United States, Alaska, Hawaii, and Puerto Rico.
 
