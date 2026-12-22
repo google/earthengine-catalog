@@ -19,14 +19,13 @@ var rgbImage = et.visualize(visParams);
 Map.addLayer(
   rgbImage, {}, 'OpenET Bias Corrected GRIDMET Annual Reference ET', true, 0.3);
 
-var waterLandMask = ee.Image('NOAA/NGDC/ETOPO1').select('bedrock').gt(0.0);
-var waterLandBackground = waterLandMask.visualize({
-  palette: ['cadetblue', 'lightgray'],
-});
+var waterLandBackground = ee.Image('ECMWF/ERA5_LAND/STATIC')
+  .select(['land_sea_mask']).gte(0.5)
+  .visualize({palette: ['cadetblue', 'lightgray']});
 var thumbnailImage = waterLandBackground.blend(rgbImage);
 
-var lon = -95
-var lat = 38;
+var lon = -95.5;
+var lat = 36.5;
 Map.setCenter(lon, lat, 4);
 
 // Degrees in EPSG:3857
