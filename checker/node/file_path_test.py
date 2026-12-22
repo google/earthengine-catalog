@@ -25,6 +25,11 @@ class ValidFilePathTest(test_utils.NodeTest):
   def test_collection(self):
     self.assert_collection({}, dataset_id='A/B', file_path='A/A_B.json')
 
+  def test_collection_projects(self):
+    self.assert_collection(
+        {}, dataset_id='projects/G/H', file_path='G/projects_G_H.json'
+    )
+
   def test_collection_case_mismatch(self):
     self.assert_collection(
         {}, dataset_id='openet/foo', file_path='OpenET/openet_foo.json'

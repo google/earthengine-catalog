@@ -367,8 +367,7 @@ class Check(stac.NodeCheck):
             node, f'More than 1 example {RELATED} link: {num_example_links}')
       example = example_links[0]
 
-      subdir = (node.id.split('/')[1] if node.id.startswith('projects/')
-                else node.id.split('/')[0])
+      subdir = stac.collection_subdir(node.id)
       expected_url = CODE_URL + subdir + '/' + example_name
       url = example[HREF]
       if not stac.equal_urls(url, expected_url):

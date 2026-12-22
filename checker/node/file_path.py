@@ -79,8 +79,7 @@ class Check(stac.NodeCheck):
 
     # Collection
     # Datasets ids starting with 'projects' lose their first directory part.
-    expected_subdir = pathlib.Path(
-        id_parts[1] if id_parts[0] == 'projects' else id_parts[0])
+    expected_subdir = stac.collection_subdir(node.id)
 
     expected_path = (
         pathlib.Path(expected_subdir) / (node.id.replace('/', '_') + '.json'))

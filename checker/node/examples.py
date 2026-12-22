@@ -13,8 +13,6 @@ capitalization (e.g., 'openet') does not match the directory name on disk
 (MacOS, Windows). For all other datasets, these checks remain case-sensitive.
 """
 
-# TODO(schwehr): Add a tree check to find unused scripts.
-
 import pathlib
 from typing import Iterator
 
@@ -827,32 +825,16 @@ _GEE_SKIP_FEATUREVIEW_GENERATION = 'gee:skip_featureview_generation'
 
 
 def load(examples_root: pathlib.Path) -> set[str]:
-
-  def clean(path: pathlib.Path) -> str:
-    rel = str(path.relative_to(examples_root))
-    if stac.should_allow_case_mismatch(rel):
-      return rel.lower()
-    return rel
-
   return {
-      clean(path)
-      for path in examples_root.rglob('*.js')
-      if not path.name.endswith('_preview.js')
+      stac.normalize_example_path(rel)
+      for rel in stac.list_scripts(examples_root)
   }
 
 
 def load_previews(examples_root: pathlib.Path) -> set[str]:
-
-  def clean(path: pathlib.Path) -> str:
-    rel = str(path.relative_to(examples_root))
-    if stac.should_allow_case_mismatch(rel):
-      return rel.lower()
-    return rel
-
   return {
-      clean(path)
-      for path in examples_root.rglob('*.js')
-      if path.name.endswith('_preview.js')
+      stac.normalize_example_path(rel)
+      for rel in stac.list_scripts(examples_root, previews=True)
   }
 
 
@@ -865,13 +847,12 @@ class Check(stac.NodeCheck):
   @classmethod
   def run(cls, node: stac.Node) -> Iterator[stac.Issue]:
     if node.type == stac.StacType.CATALOG: return
+    if not isinstance(node.id, str) or not node.id: return
     if node.id.startswith('TEMPLATE'): return
     if node.stac.get(stac.GEE_STATUS) == stac.Status.INCOMPLETE:
       return
 
-    # CCDC is not planned to be made public so far, so it has
-    # no examples.
-    if node.id == 'GOOGLE/GLOBAL_CCDC/V1': return
+    if node.id in stac.EXAMPLES_EXEMPT_IDS: return
 
     if not cls.scripts:
       cls.scripts = load(stac.examples_root())
@@ -881,17 +862,10 @@ class Check(stac.NodeCheck):
 
     stem = node.path.stem
     name = stem + '.js'
-    subdir = (node.id.split('/')[1] if node.id.startswith('projects/')
-              else node.id.split('/')[0])
-    basename = subdir + '/' + node.id.replace('/', '_')
-    filename = basename + '.js'
-    preview_filename = basename + '_preview.js'
-    featureview_filename = basename + '_FeatureView.js'
-
-    if stac.should_allow_case_mismatch(subdir):
-      filename = filename.lower()
-      preview_filename = preview_filename.lower()
-      featureview_filename = featureview_filename.lower()
+    paths = stac.example_paths_for_id(node.id)
+    filename = paths.example
+    preview_filename = paths.preview
+    featureview_filename = paths.feature_view
 
     if filename not in cls.scripts and name not in _EXCEPTIONS:
       yield cls.new_issue(node, f'Missing script: {filename}')

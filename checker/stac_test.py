@@ -272,5 +272,73 @@ class DisplayTextTest(parameterized.TestCase):
     )
 
 
+class ExampleHelpersTest(absltest.TestCase):
+
+  def test_collection_subdir(self):
+    self.assertEqual('A', stac.collection_subdir('A/B/C'))
+    self.assertEqual('G', stac.collection_subdir('projects/G/assets/H'))
+    self.assertEqual('FIRMS', stac.collection_subdir('FIRMS'))
+
+  def test_normalize_example_path(self):
+    self.assertEqual(
+        'openet/projects_openet_assets_foo.js',
+        stac.normalize_example_path('OpenET/projects_openet_assets_Foo.js'),
+    )
+    self.assertEqual(
+        'USGS/USGS_openet_Foo.js',
+        stac.normalize_example_path('USGS/USGS_openet_Foo.js'),
+    )
+    self.assertEqual(
+        'A/A_B.js',
+        stac.normalize_example_path(pathlib.Path('A', 'A_B.js')),
+    )
+
+  def test_example_paths_for_id(self):
+    self.assertEqual(
+        stac.ExamplePaths(
+            example='A/A_B.js',
+            preview='A/A_B_preview.js',
+            feature_view='A/A_B_FeatureView.js',
+        ),
+        stac.example_paths_for_id('A/B'),
+    )
+    self.assertEqual(
+        stac.ExamplePaths(
+            example='openet/projects_openet_assets_foo.js',
+            preview='openet/projects_openet_assets_foo_preview.js',
+            feature_view='openet/projects_openet_assets_foo_featureview.js',
+        ),
+        stac.example_paths_for_id('projects/openet/assets/Foo'),
+    )
+    self.assertEqual(
+        stac.ExamplePaths(
+            example='USGS/USGS_openet_Foo.js',
+            preview='USGS/USGS_openet_Foo_preview.js',
+            feature_view='USGS/USGS_openet_Foo_FeatureView.js',
+        ),
+        stac.example_paths_for_id('USGS/openet/Foo'),
+    )
+
+  def test_list_example_and_preview_scripts(self):
+    root = pathlib.Path(self.create_tempdir().full_path)
+    (root / 'A').mkdir()
+    (root / 'A/A_B.js').write_text('// example\n')
+    (root / 'A/A_B_FeatureView.js').write_text('// fv\n')
+    (root / 'A/A_B_preview.js').write_text('// preview\n')
+    self.assertEqual(
+        ['A/A_B.js', 'A/A_B_FeatureView.js'], stac.list_scripts(root)
+    )
+    self.assertEqual(
+        ['A/A_B_preview.js'], stac.list_scripts(root, previews=True)
+    )
+
+  def test_list_scripts_missing_root_raises(self):
+    missing = pathlib.Path(self.create_tempdir().full_path) / 'does_not_exist'
+    with self.assertRaisesRegex(FileNotFoundError, 'Examples.*does_not_exist'):
+      stac.list_scripts(missing)
+    with self.assertRaisesRegex(FileNotFoundError, 'Previews.*does_not_exist'):
+      stac.list_scripts(missing, previews=True)
+
+
 if __name__ == '__main__':
   absltest.main()
