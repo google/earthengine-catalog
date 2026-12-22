@@ -31,6 +31,9 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     produce ET data at a pixel size of 30 meters by 30 meters (0.22 acres per
     pixel). The monthly ET dataset provides data on total ET by month as an
     equivalent depth of water in millimeters.
+
+    Note: DisALEXI cannot be generated before 2001 and is not included in the
+    ensemble calculation in 1999 or 2000.
   ||| + collection_notes.footer(collection_notes.version.v2_1),
   license: license.id,
   links: ee.standardLinks(subdir, id),
@@ -47,7 +50,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     ee.producer_provider('OpenET, Inc.', 'https://etdata.org/'),
     ee.host_provider(self_ee_catalog_url),
   ],
-  extent: ee.extent(-126.0, 25.0, -66.0, 50.0, '2015-10-01T00:00:00Z', null),
+  extent: ee.extent(-126, 25, -66, 50, '1999-10-01T00:00:00Z', null),
   summaries: {
     'gee:schema': [
       {
