@@ -218,17 +218,17 @@ def convert(source_h5, target_tif):
   # to export GeoTIFF file with different datatypes per different bands. All
   # bands should have the same types in TIFF." It actually exports just fine.
   # TODO(simonf): Remove this step and instead return the individual tifs.
-  tmp_vrt = '/tmp/tmp.vrt'
-  gdal.BuildVRT(tmp_vrt, warped_tif_list, options='-separate')
+  vrt_ds = gdal.BuildVRT('', warped_tif_list, options='-separate')
   ds = gdal.Translate(
       target_tif,
-      tmp_vrt,
+      vrt_ds,
       options=gdal.TranslateOptions(creationOptions=['COMPRESS=LZW']),
   )
   ds = None
+  vrt_ds = None
 
   # remove temporary files
-  for f in [tmp_vrt] + translated_tif_list + warped_tif_list:
+  for f in translated_tif_list + warped_tif_list:
     if os.path.exists(f):
       os.remove(f)
 
