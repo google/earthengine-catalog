@@ -84,6 +84,8 @@ COLOR_NAMES = gee_classes.COLOR_NAMES
 SUMMARIES = 'summaries'
 VISUALIZATIONS = 'gee:visualizations'
 BANDS = 'eo:bands'
+CLASSES = 'gee:classes'
+CLASS_VALUE = 'value'
 DISPLAY_NAME = 'display_name'
 IMAGE_VISUALIZATION = 'image_visualization'
 NAME = 'name'
@@ -111,9 +113,26 @@ BIAS_MAX = 100000
 # TODO(schwehr): This should be much smaller for non-categorical data.  Maybe 40
 MAX_PALETTE_SIZE = 250
 
+# Pre-existing datasets with band_vis.max below their highest gee:classes value
+# (sentinel/nodata codes or legacy mismatches).
+_MAX_CLASS_EXCEPTIONS = frozenset({
+    'ACA/reef_habitat/v1_0',
+    'ACA/reef_habitat/v2_0',
+    'GLCF/GLS_WATER',
+    'JRC/D5/EUCROPMAP/V1',
+    'JRC/GHSL/P2023A/GHS_SMOD',
+    'JRC/GHSL/P2023A/GHS_SMOD_V2-0',
+    'MODIS/061/MOD10A2',
+    'OPERA/DSWX/L3_V1/HLS',
+    'OPERA/DSWX/L3_V1/S1',
+    'USDA/NASS/CDL',
+    'USFS/GTAC/LCMS/v2024-10',
+})
+
 
 class Check(stac.NodeCheck):
   """Checks visualizations for images and image_collections."""
+
   name = 'visualizations_image'
 
   @classmethod
@@ -129,7 +148,7 @@ class Check(stac.NodeCheck):
       if not isinstance(eo_band, dict): return
       if NAME not in eo_band: return
       if not isinstance(eo_band[NAME], str): return
-    valid_names = [eo_band[NAME] for eo_band in eo_bands]
+    bands_by_name = {eo_band[NAME]: eo_band for eo_band in eo_bands}
 
     if VISUALIZATIONS not in summaries: return
     visualizations = summaries[VISUALIZATIONS]
@@ -183,10 +202,13 @@ class Check(stac.NodeCheck):
         yield cls.new_issue(node, 'There must be 1 or 3 bands')
         continue
 
+      bands_ok = True
       for band_name in bands:
         if not isinstance(band_name, str):
+          bands_ok = False
           yield cls.new_issue(node, 'band not a str')
-        elif band_name not in valid_names:
+        elif band_name not in bands_by_name:
+          bands_ok = False
           yield cls.new_issue(node, f'band {band_name} not in {BANDS}')
 
       min_list = band_viz.get(MIN, [])
@@ -238,6 +260,26 @@ class Check(stac.NodeCheck):
             max_val = max_list[i]
             if min_val > max_val:
               yield cls.new_issue(node, f'min > max: {min_val} > {max_val}')
+
+      if (
+          bands_ok
+          and num_bands == 1
+          and max_list_ok
+          and max_list_size == 1
+          and node.id not in _MAX_CLASS_EXCEPTIONS
+      ):
+        band_name = bands[0]
+        classes = bands_by_name[band_name].get(CLASSES, [])
+        if classes:
+          max_class_val = max(c[CLASS_VALUE] for c in classes)
+          if max_list[0] < max_class_val:
+            yield cls.new_issue(
+                node,
+                f'{BAND_VIS} {MAX} ({max_list[0]}) for band "{band_name}" is '
+                f'less than the highest {CLASSES} value ({max_class_val}), '
+                'which clamps higher class values in visualization; set '
+                f'{MAX} to at least {max_class_val}',
+            )
 
       if GAMMA in band_viz:
         gamma_list = band_viz[GAMMA]
