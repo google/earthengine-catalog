@@ -29,12 +29,14 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     (cmems_mod_glo_phy_anfc_0.083deg_P1D-m) deliver global daily-averaged ocean
     surface and bottom variables at 8km resolution.
 
-    The Operational Mercator global ocean analysis and forecast system is
-    providing 10 days of 2D global ocean forecasts updated daily.
-    The time series is aggregated in time in order to reach a two full year's
-    time series sliding window. This product includes daily mean
-    files of temperature, salinity, currents, sea level, mixed layer depth and
-    ice parameters from the top to the bottom over the global ocean.
+    Produced by the Operational Mercator global ocean analysis and forecast
+    system, this Earth Engine collection accumulates daily hindcast, nowcast,
+    and 10-day forecast images continuously starting from June 2022. It
+    contains only the 2D daily mean surface, bottom, and sea-ice fields: sea
+    surface height, mixed layer depth, sea floor pressure, sea bottom
+    temperature and salinity, and sea-ice parameters including sea-ice velocity.
+    It does not include ocean currents or 3D depth-profile temperature and
+    salinity fields from other datasets in GLOBAL_ANALYSISFORECAST_PHY_001_024.
   |||,
   license: license.id,
   links: ee.standardLinks(subdir, id),

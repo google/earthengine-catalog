@@ -26,7 +26,7 @@ local license = spdx.proprietary;
   title: 'HYCOM: Hybrid Coordinate Ocean Model, Water Temperature and Salinity',
   version: version,
   'gee:type': ee_const.gee_type.image_collection,
-  description: template.description,
+  description: template.glby_eol_note + '\n' + template.description,
   license: license.id,
   links: ee.standardLinks(subdir, id) + version_config.version_links,
   'gee:categories': ['oceans'],
@@ -42,7 +42,9 @@ local license = spdx.proprietary;
     ee.producer_provider('NOPP', 'https://hycom.org/'),
     ee.host_provider(version_config.ee_catalog_url),
   ],
-  extent: ee.extent(-180.0, -80.48, 180.0, 80.48, '1992-10-02T00:00:00Z', null),
+  extent: ee.extent(
+      -180.0, -80.48, 180.0, 80.48,
+      '1992-10-02T00:00:00Z', '2024-09-05T09:00:00Z'),
   summaries: {
     'gee:schema': [
       {

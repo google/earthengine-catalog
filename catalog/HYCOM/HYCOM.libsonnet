@@ -23,4 +23,9 @@
     - Wikipedia [List of ocean circulation models](https://en.wikipedia.org/wiki/List_of_ocean_circulation_models)
     - Wikipedia [Ocean general circulation model (OGCM)](https://en.wikipedia.org/wiki/Ocean_general_circulation_model)
   |||,
+  glby_eol_note: |||
+    **Note:** The U.S. Navy decommissioned the GOFS 3.1 GLBy0.08 system in
+    September 2024, so this collection is no longer updated. The operational
+    successor is [ESPC-D-V02](https://www.hycom.org/data/espc-d-v02).
+  |||,
 }
