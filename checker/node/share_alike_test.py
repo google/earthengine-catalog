@@ -26,7 +26,7 @@ class ShareAlikeTest(test_utils.NodeTest):
 
   def test_valid_real_member_odbl(self):
     self.assert_collection(
-        {'license': 'ODbL-1.0'}, dataset_id='overture-maps/places_place'
+        {'license': 'ODbL-1.0'}, dataset_id='MERIT/DEM/v1_0_3'
     )
 
   def test_valid_real_member_prefix(self):
