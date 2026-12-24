@@ -48,6 +48,7 @@ local self_url = base_url + base_filename;
     ee.link.child_catalog('Earth_Big_Data', base_url),
     ee.link.child_catalog('Estonia', base_url),
     ee.link.child_catalog('FAO', base_url),
+    ee.link.child_catalog('FEMA', base_url),
     ee.link.child_catalog('FIRMS', base_url),
     ee.link.child_catalog('FORMA', base_url),
     ee.link.child_catalog('Finland', base_url),
