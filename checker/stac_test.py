@@ -272,12 +272,132 @@ class DisplayTextTest(parameterized.TestCase):
     )
 
 
-class ExampleHelpersTest(absltest.TestCase):
+class ExampleHelpersTest(parameterized.TestCase):
 
   def test_collection_subdir(self):
     self.assertEqual('A', stac.collection_subdir('A/B/C'))
     self.assertEqual('G', stac.collection_subdir('projects/G/assets/H'))
     self.assertEqual('FIRMS', stac.collection_subdir('FIRMS'))
+    self.assertEqual('projects', stac.collection_subdir('projects'))
+
+  def test_url_id_for_dataset_id(self):
+    self.assertEqual('A_B_C', stac.url_id_for_dataset_id('A/B/C'))
+    self.assertEqual(
+        'projects_G_assets_H',
+        stac.url_id_for_dataset_id('projects/G/assets/H'),
+    )
+    self.assertEqual('FIRMS', stac.url_id_for_dataset_id('FIRMS'))
+
+  @parameterized.named_parameters(
+      dict(
+          testcase_name='empty',
+          dataset_id='',
+          expected_subdir='',
+          expected_url_id=None,
+      ),
+      dict(
+          testcase_name='single_slash',
+          dataset_id='/',
+          expected_subdir='',
+          expected_url_id='_',
+      ),
+      dict(
+          testcase_name='leading_slash',
+          dataset_id='/A/B',
+          expected_subdir='',
+          expected_url_id='_A_B',
+      ),
+      dict(
+          testcase_name='trailing_slash',
+          dataset_id='A/B/',
+          expected_subdir='A',
+          expected_url_id='A_B_',
+      ),
+      dict(
+          testcase_name='double_slash',
+          dataset_id='A//B',
+          expected_subdir='A',
+          expected_url_id='A__B',
+      ),
+      dict(
+          testcase_name='projects_trailing_slash',
+          dataset_id='projects/',
+          expected_subdir='',
+          expected_url_id='projects_',
+      ),
+      dict(
+          testcase_name='projects_empty_name',
+          dataset_id='projects//A',
+          expected_subdir='',
+          expected_url_id='projects__A',
+      ),
+      dict(
+          testcase_name='dot',
+          dataset_id='.',
+          expected_subdir='.',
+          expected_url_id='.',
+      ),
+      dict(
+          testcase_name='dotdot',
+          dataset_id='..',
+          expected_subdir='..',
+          expected_url_id='..',
+      ),
+      dict(
+          testcase_name='leading_dot',
+          dataset_id='./A',
+          expected_subdir='.',
+          expected_url_id='._A',
+      ),
+      dict(
+          testcase_name='leading_dotdot',
+          dataset_id='../A',
+          expected_subdir='..',
+          expected_url_id='.._A',
+      ),
+      dict(
+          testcase_name='projects_dot',
+          dataset_id='projects/./A',
+          expected_subdir='.',
+          expected_url_id='projects_._A',
+      ),
+      dict(
+          testcase_name='projects_dotdot',
+          dataset_id='projects/..',
+          expected_subdir='..',
+          expected_url_id='projects_..',
+      ),
+      dict(
+          testcase_name='embedded_dotdot',
+          dataset_id='A/../B',
+          expected_subdir='A',
+          expected_url_id='A_.._B',
+      ),
+      dict(
+          testcase_name='backslash',
+          dataset_id='A\\B',
+          expected_subdir='A\\B',
+          expected_url_id='A\\B',
+      ),
+      dict(
+          testcase_name='nul_byte',
+          dataset_id='A\x00B',
+          expected_subdir='A\x00B',
+          expected_url_id='A\x00B',
+      ),
+  )
+  def test_invalid_dataset_id(
+      self,
+      dataset_id: str,
+      expected_subdir: str,
+      expected_url_id: str | None,
+  ):
+    self.assertEqual(expected_subdir, stac.collection_subdir(dataset_id))
+    if expected_url_id is None:
+      with self.assertRaises(AssertionError):
+        stac.url_id_for_dataset_id(dataset_id)
+    else:
+      self.assertEqual(expected_url_id, stac.url_id_for_dataset_id(dataset_id))
 
   def test_normalize_example_path(self):
     self.assertEqual(

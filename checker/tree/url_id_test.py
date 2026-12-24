@@ -45,5 +45,50 @@ class TitleTest(absltest.TestCase):
     ]
     self.assertEqual(expect, issues)
 
+  def test_malformed_ids(self):
+    with self.assertRaises(KeyError):
+      list(Check.run([stac.Node(ID, FILE_PATH, COLLECTION, IMAGE, {})]))
+    with self.assertRaises(AssertionError):
+      list(
+          Check.run([
+              stac.Node(ID, FILE_PATH, COLLECTION, IMAGE, {'id': ''})  # pyrefly: ignore[bad-argument-type]
+          ])
+      )
+
+    nodes = [
+        stac.Node(ID, FILE_PATH, COLLECTION, IMAGE, {'id': None}),  # pyrefly: ignore[bad-argument-type]
+        stac.Node(ID, FILE_PATH, COLLECTION, IMAGE, {'id': 'None'}),  # pyrefly: ignore[bad-argument-type]
+        stac.Node(ID, FILE_PATH, COLLECTION, IMAGE, {'id': 123}),  # pyrefly: ignore[bad-argument-type]
+        stac.Node(ID, FILE_PATH, COLLECTION, IMAGE, {'id': '123'}),  # pyrefly: ignore[bad-argument-type]
+        stac.Node(ID, FILE_PATH, COLLECTION, IMAGE, {'id': 'projects/'}),  # pyrefly: ignore[bad-argument-type]
+        stac.Node(ID, FILE_PATH, COLLECTION, IMAGE, {'id': 'A//B'}),  # pyrefly: ignore[bad-argument-type]
+        stac.Node(ID, FILE_PATH, COLLECTION, IMAGE, {'id': 'projects/..'}),  # pyrefly: ignore[bad-argument-type]
+        stac.Node(ID, FILE_PATH, COLLECTION, IMAGE, {'id': 'A\\B'}),  # pyrefly: ignore[bad-argument-type]
+        stac.Node(ID, FILE_PATH, COLLECTION, IMAGE, {'id': 'X/Y_Z'}),  # pyrefly: ignore[bad-argument-type]
+        stac.Node(ID, FILE_PATH, COLLECTION, IMAGE, {'id': 'X_Y/Z'}),  # pyrefly: ignore[bad-argument-type]
+    ]
+    issues = list(Check.run(nodes))
+    expect = [
+        Check.new_issue(
+            nodes[0], 'Non-unique URL-suitable id: "None" becomes "None"'
+        ),
+        Check.new_issue(
+            nodes[1], 'Non-unique URL-suitable id: "None" becomes "None"'
+        ),
+        Check.new_issue(
+            nodes[2], 'Non-unique URL-suitable id: "123" becomes "123"'
+        ),
+        Check.new_issue(
+            nodes[3], 'Non-unique URL-suitable id: "123" becomes "123"'
+        ),
+        Check.new_issue(
+            nodes[-2], 'Non-unique URL-suitable id: "X/Y_Z" becomes "X_Y_Z"'
+        ),
+        Check.new_issue(
+            nodes[-1], 'Non-unique URL-suitable id: "X_Y/Z" becomes "X_Y_Z"'
+        ),
+    ]
+    self.assertEqual(expect, issues)
+
 if __name__ == '__main__':
   absltest.main()
