@@ -131,6 +131,7 @@ local self_url = base_url + base_filename;
     ee.link.child_collection('NASA_VIIRS_002_VJ243IA3', base_url),
     ee.link.child_collection('NASA_VIIRS_002_VJ243IA4', base_url),
     ee.link.child_collection('NASA_VIIRS_002_VJ243MA3', base_url),
+    ee.link.child_collection('NASA_VIIRS_002_VJ246A2', base_url),
     ee.link.child_collection('NASA_VIIRS_002_VNP09GA', base_url),
     ee.link.child_collection('NASA_VIIRS_002_VNP09H1', base_url),
     ee.link.child_collection('NASA_VIIRS_002_VNP13A1', base_url),
