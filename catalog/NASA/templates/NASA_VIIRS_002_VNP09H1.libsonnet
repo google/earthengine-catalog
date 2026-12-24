@@ -1,0 +1,397 @@
+local ee_const = import 'earthengine_const.libsonnet';
+
+local band_qa_values = [
+  {
+    description: 'Highest quality',
+    value: 0,
+  },
+  {
+    value: 7,
+    description: 'Noisy detector',
+  },
+  {
+    value: 8,
+    description: 'Dead detector, data interpolated in L1B',
+  },
+  {
+    value: 9,
+    description: 'Solar zenith >= 86 degrees',
+  },
+  {
+    value: 10,
+    description: 'Solar zenith >= 85 and < 86 degrees',
+  },
+  {
+    value: 11,
+    description: 'Missing input',
+  },
+  {
+    value: 12,
+    description: |||
+      Internal constant used in place of climatological data for
+      at least one atmospheric constant
+    |||,
+  },
+  {
+    value: 13,
+    description: |||
+      Correction out of bounds, pixel constrained to extreme
+      allowable value
+    |||,
+  },
+  {
+    value: 14,
+    description: 'L1B data faulty',
+  },
+  {
+    value: 15,
+    description: 'Not processed due to deep ocean or clouds',
+  },
+];
+
+{
+  summaries: {
+    gsd: [
+      500.0,
+    ],
+    'gee:schema': [
+      {
+        name: 'num_tiles',
+        description:
+          'The number of source tiles that were mosaicked to create this image.',
+        type: ee_const.var_type.int,
+      },
+    ],
+    instruments: [
+      'VIIRS',
+    ],
+    'eo:bands': [
+      {
+        name: 'SurfReflect_I1',
+        description: '500m surface reflectance band I1',
+        center_wavelength: 0.64,
+        'gee:wavelength': '0.600 - 0.680 µm',
+      },
+      {
+        name: 'SurfReflect_I2',
+        description: '500m surface reflectance band I2',
+        center_wavelength: 0.865,
+        'gee:wavelength': '0.850 - 0.880 µm',
+      },
+      {
+        name: 'SurfReflect_I3',
+        description: '500m surface reflectance band I3',
+        center_wavelength: 1.61,
+        'gee:wavelength': '1.580 - 1.640 µm',
+      },
+      {
+        name: 'SurfReflect_QC_500m',
+        description: 'Surface Reflectance Band Quality Control (QC)',
+        'gee:bitmask': {
+          bitmask_parts: [
+            {
+              description: 'MODLAND QA bits',
+              bit_count: 2,
+              values: [
+                {
+                  description: |||
+                    Corrected product produced at ideal quality all bands
+                  |||,
+                  value: 0,
+                },
+                {
+                  value: 1,
+                  description: |||
+                    Corrected product produced at less than ideal quality some
+                    or all bands
+                  |||,
+                },
+                {
+                  value: 2,
+                  description: |||
+                    Corrected product not produced due to cloud effects all
+                    bands
+                  |||,
+                },
+                {
+                  value: 3,
+                  description: |||
+                    Corrected product not produced due to other reasons some or
+                    all bands may be fill value [Note that a value of (11)
+                    overrides a value of (01)].
+                  |||,
+                },
+              ],
+              first_bit: 0,
+            },
+            {
+              description: 'Cloud state',
+              first_bit: 2,
+              bit_count: 2,
+              values: [
+                {
+                  description: |||
+                    Always set at 11. Users should use Cloud state of
+                    SurfReflect_State_500m.
+                  |||,
+                  value: 3,
+                },
+              ],
+            },
+            {
+              description: 'Band 1 data quality four bit range',
+              first_bit: 4,
+              bit_count: 4,
+              values: band_qa_values,
+            },
+            {
+              description: 'Band 2 data quality four bit range',
+              first_bit: 8,
+              bit_count: 4,
+              values: band_qa_values,
+            },
+            {
+              description: 'Atmospheric correction performed',
+              first_bit: 12,
+              bit_count: 1,
+              values: [
+                {
+                  description: 'No',
+                  value: 0,
+                },
+                {
+                  value: 1,
+                  description: 'Yes',
+                },
+              ],
+            },
+            {
+              description: 'Adjacency correction performed',
+              first_bit: 13,
+              bit_count: 1,
+              values: [
+                {
+                  description: 'No',
+                  value: 0,
+                },
+                {
+                  value: 1,
+                  description: 'Yes',
+                },
+              ],
+            },
+            {
+              description: 'Different orbit from 500m',
+              first_bit: 14,
+              bit_count: 1,
+              values: [
+                {
+                  description: 'No',
+                  value: 0,
+                },
+                {
+                  value: 1,
+                  description: 'Yes',
+                },
+              ],
+            },
+          ],
+          total_bit_count: 15,
+        },
+      },
+      {
+        name: 'SurfReflect_State_500m',
+        description: 'Surface Reflectance State Quality Assurance (QA)',
+        'gee:bitmask': {
+          bitmask_parts: [
+            {
+              description: 'Cloud state',
+              bit_count: 2,
+              values: [
+                {
+                  description: 'Clear',
+                  value: 0,
+                },
+                {
+                  value: 1,
+                  description: 'Cloudy',
+                },
+                {
+                  value: 2,
+                  description: 'Mixed',
+                },
+                {
+                  value: 3,
+                  description: 'Not set, assumed clear',
+                },
+              ],
+              first_bit: 0,
+            },
+            {
+              description: 'Cloud shadow',
+              first_bit: 2,
+              bit_count: 1,
+              values: [
+                {
+                  description: 'No',
+                  value: 0,
+                },
+                {
+                  value: 1,
+                  description: 'Yes',
+                },
+              ],
+            },
+            {
+              description: 'Land/water flag',
+              first_bit: 3,
+              bit_count: 3,
+              values: [
+                {
+                  description: 'Shallow ocean',
+                  value: 0,
+                },
+                {
+                  value: 1,
+                  description: 'Land',
+                },
+                {
+                  value: 2,
+                  description: 'Ocean coastlines and lake shorelines',
+                },
+                {
+                  value: 3,
+                  description: 'Shallow inland water',
+                },
+                {
+                  value: 4,
+                  description: 'Ephemeral water',
+                },
+                {
+                  value: 5,
+                  description: 'Deep inland water',
+                },
+                {
+                  value: 6,
+                  description: 'Continental/moderate ocean',
+                },
+                {
+                  value: 7,
+                  description: 'Deep ocean',
+                },
+              ],
+            },
+            {
+              description:
+                'Aerosol quantity: level of uncertainty in aerosol correction',
+              first_bit: 6,
+              bit_count: 2,
+              values: [
+                {
+                  description: 'Climatology',
+                  value: 0,
+                },
+                {
+                  value: 1,
+                  description: 'Low',
+                },
+                {
+                  value: 2,
+                  description: 'Average',
+                },
+                {
+                  value: 3,
+                  description: 'High',
+                },
+              ],
+            },
+            {
+              description: 'Cirrus detected',
+              first_bit: 8,
+              bit_count: 2,
+              values: [
+                {
+                  description: 'None',
+                  value: 0,
+                },
+                {
+                  value: 1,
+                  description: 'Small',
+                },
+                {
+                  value: 2,
+                  description: 'Average',
+                },
+                {
+                  value: 3,
+                  description: 'High',
+                },
+              ],
+            },
+            {
+              description: 'Spare (unused)',
+              first_bit: 10,
+              bit_count: 2,
+            },
+            {
+              description: 'Snow/ice flag',
+              first_bit: 12,
+              bit_count: 1,
+              values: [
+                {
+                  description: 'No',
+                  value: 0,
+                },
+                {
+                  value: 1,
+                  description: 'Yes',
+                },
+              ],
+            },
+            {
+              description: 'Pixel is adjacent to cloud',
+              first_bit: 13,
+              bit_count: 1,
+              values: [
+                {
+                  description: 'No',
+                  value: 0,
+                },
+                {
+                  value: 1,
+                  description: 'Yes',
+                },
+              ],
+            },
+          ],
+          total_bit_count: 14,
+        },
+      },
+    ],
+    SurfReflect_I1: {
+      minimum: -0.01,
+      maximum: 1.6,
+      'gee:estimated_range': false,
+    },
+    SurfReflect_I2: {
+      minimum: -0.01,
+      maximum: 1.6,
+      'gee:estimated_range': false,
+    },
+    SurfReflect_I3: {
+      minimum: -0.01,
+      maximum: 1.6,
+      'gee:estimated_range': false,
+    },
+    SurfReflect_State_500m: {
+      minimum: 0.0,
+      maximum: 13311.0,
+      'gee:estimated_range': false,
+    },
+    SurfReflect_QC_500m: {
+      minimum: 0.0,
+      maximum: 32767.0,
+      'gee:estimated_range': false,
+    },
+  },
+}
