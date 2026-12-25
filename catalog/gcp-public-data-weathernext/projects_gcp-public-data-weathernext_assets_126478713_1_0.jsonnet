@@ -58,17 +58,15 @@ local license = spdx.proprietary;
     research model and which was used to generate the results in the above paper
     can be found at `gs://weathernext/weathernext_gen_research_2019`.
 
-    If you have any questions on using this experimental dataset, or would
-    like to use it for purposes not currently permitted under the terms of use
-    set out below, please contact weathernext@google.com.
+    If you have questions about using this experimental dataset, please
+    [consult our FAQ](https://developers.google.com/weathernext/guides/faq).
 
     **Dissemination Schedule**
 
     All 50 members of the ensemble forecast are released to BigQuery and Earth
     Engine. All members are released at the same time. All times are in the UTC
     time zone and are rough estimates (with typical ± 15 minutes variance). On
-    occasion, times may vary up to ± 60 minutes or more. If data delivery
-    exceeds +60 minutes, please inform us via weathernext@google.com.
+    occasion, times may vary up to ± 60 minutes or more.
 
     Forecast runs (init time) | Forecast dissemination schedule
     :------------------------ | :------------------------------

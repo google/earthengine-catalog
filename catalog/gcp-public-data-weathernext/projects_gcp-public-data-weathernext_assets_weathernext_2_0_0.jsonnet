@@ -54,10 +54,8 @@ local license = spdx.proprietary;
     To learn more about WeatherNext, including model specifications and
     technical documentation, please visit our [WeatherNext developer's guide](http://developers.google.com/weathernext).
 
-    If you have any questions on using this experimental dataset, or would
-    like to use it for purposes not currently permitted under the terms of use
-    set out below, please contact weathernext@google.com. Any information collected
-    via email will be used in accordance with [Google's privacy policy](https://policies.google.com/privacy).
+    If you experience issues accessing the datasets or have questions, please
+    [consult our FAQ](https://developers.google.com/weathernext/guides/faq).
 
 
     **Dissemination Schedule**
@@ -66,7 +64,8 @@ local license = spdx.proprietary;
     Engine. All members are released at the same time. All times are in the UTC
     time zone and are rough estimates (with typical ± 15 minutes variance). On
     occasion, times may vary up to ± 60 minutes or more. If data delivery
-    exceeds +60 minutes, please inform us via weathernext@google.com.
+    exceeds +60 minutes, please [consult our FAQ](https://developers.google.com/weathernext/guides/faq#schedule-delays)
+    for how to report delivery delays.
 
     Forecast runs (init time) | Forecast dissemination schedule
     :------------------------ | :------------------------------

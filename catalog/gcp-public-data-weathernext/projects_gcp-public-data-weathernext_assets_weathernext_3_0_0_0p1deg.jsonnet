@@ -87,9 +87,8 @@ local license = spdx.proprietary;
         the accuracy of this operational model may not directly correspond to the
         accuracy reported for the research model, and that additional variables
         may be included in this forecast dataset.
-    *   **Contact**: For questions or usage outside permitted terms,
-        contact weathernext@google.com. Any information collected via email will
-        be used in accordance with [Google's Privacy Policy](https://policies.google.com/privacy).
+    *   **FAQ**: If you experience issues accessing the datasets or have
+        questions, please [consult our FAQ](https://developers.google.com/weathernext/guides/faq).
 
     **Dissemination Schedule**
 

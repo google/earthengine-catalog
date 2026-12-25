@@ -19,8 +19,8 @@ local self_url = base_url + base_filename;
   'gee:publisher': {
     type: 'PUBLISHER',
     link: 'https://developers.google.com/weathernext',
-    contactDisplay: 'weathernext@google.com',
-    contactLink: 'mailto:weathernext@google.com'
+    contactDisplay: 'WeatherNext',
+    contactLink: 'https://developers.google.com/weathernext/guides/faq'
   },
   links: [
     ee.link.root(),
