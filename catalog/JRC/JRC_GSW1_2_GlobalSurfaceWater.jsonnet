@@ -1,6 +1,6 @@
 local id = 'JRC/GSW1_2/GlobalSurfaceWater';
 local versions = import 'versions.libsonnet';
-local version_table = import 'templates/jrc_globalsurfacewater.libsonnet';
+local version_table = import 'JRC_GSW_GlobalSurfaceWater_version_map.libsonnet';
 
 local subdir = 'JRC';
 
@@ -9,7 +9,6 @@ local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
 local units = import 'units.libsonnet';
 local version_config = versions(subdir, version_table, id);
-local version = version_config.version;
 
 local license = spdx.proprietary;
 
@@ -23,7 +22,7 @@ local license = spdx.proprietary;
   ],
   id: id,
   title: 'JRC Global Surface Water Mapping Layers, v1.2 [deprecated]',
-  version: version,
+  version: '1.2',
   'gee:status': 'deprecated',
   'gee:type': ee_const.gee_type.image,
   description: |||
