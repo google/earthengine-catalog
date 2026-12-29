@@ -8,7 +8,7 @@ local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
 
-local license = spdx.odbl_1_0;
+local license = spdx.various;
 
 local basename = std.strReplace(id, '/', '_');
 local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
@@ -46,7 +46,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   |||,
   license: license.id,
   links: ee.standardLinks(subdir, id) + [
-    ee.link.license(license.reference),
+    ee.link.license('https://docs.overturemaps.org/attribution/'),
     {
       rel: ee_const.rel.source,
       href: 'https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=overture_maps&t=place',
@@ -220,6 +220,26 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     ],
   },
   'gee:skip_featureview_generation': true,
-  'gee:unusual_terms_of_use': true,
-  'gee:terms_of_use': ee.gee_terms_of_use(license),
+  'gee:terms_of_use': |||
+    Overture Maps Places is a multi-licensed dataset whose records carry
+    per-source permissive licenses in each feature's `sources` metadata.
+    Unlike other Overture Maps themes, Places does not contain OpenStreetMap
+    data and is not subject to the Open Data Commons Open Database License
+    v1.0 (ODbL-1.0).
+
+    Upstream contributions are licensed under:
+
+    - [CDLA-Permissive-2.0](https://spdx.org/licenses/CDLA-Permissive-2.0.html)
+      (Community Data License Agreement Permissive 2.0): Overture, Meta,
+      BrightQuery, Microsoft, and other listed contributors
+    - [Apache-2.0](https://spdx.org/licenses/Apache-2.0.html)
+      (Apache License 2.0): Foursquare
+    - [CC0-1.0](https://spdx.org/licenses/CC0-1.0.html)
+      (Creative Commons Zero v1.0 Universal): AllThePlaces
+
+    Inspect each record's `sources` field and consult the
+    [Overture Maps attribution and licensing guide](https://docs.overturemaps.org/attribution/)
+    for the complete, current list of data providers, licenses, and required
+    attribution notices.
+  |||,
 }
