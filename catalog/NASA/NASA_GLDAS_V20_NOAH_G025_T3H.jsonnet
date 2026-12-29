@@ -83,7 +83,8 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   'gee:provider_ids': [
     'C1233767545-GES_DISC',
   ],
-  extent: ee.extent_global('1948-01-01T03:00:00Z', '2014-12-31T21:00:00Z'),
+  extent: ee.extent(-180.0, -60.0, 180.0, 90.0,
+                    '1948-01-01T03:00:00Z', '2014-12-31T21:00:00Z'),
   summaries: {
     'gee:schema': [
       {

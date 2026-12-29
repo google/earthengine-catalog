@@ -85,7 +85,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     'C1342986035-GES_DISC',  // CMR concept id for final GLDAS data
     'C1700900626-GES_DISC',  // CMR concept id for early GLDAS data
   ],
-  extent: ee.extent_global('2000-01-01T03:00:00Z', null),
+  extent: ee.extent(-180.0, -60.0, 180.0, 90.0, '2000-01-01T03:00:00Z', null),
   summaries: {
     'gee:schema': [
       {

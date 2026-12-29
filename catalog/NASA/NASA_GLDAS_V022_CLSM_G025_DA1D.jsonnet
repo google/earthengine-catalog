@@ -51,32 +51,25 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
 
     * [GES DISC Hydrology Documentation](https://disc.gsfc.nasa.gov/information/documents?title=Hydrology%20Documentation)
 
-    Provider's Note: the names with extension _tavg are variables
-    averaged over the past 3-hours, the names with extension '_acc' are
-    variables accumulated over the past 3-hours, the names with extension
-    '_inst' are instantaneous variables, and the names with '_f' are
-    forcing variables.
+    Provider's Note: the names with extension `_tavg` are 24-hour averaged
+    variables.
   |||,
   license: license.id,
   links: ee.standardLinks(subdir, id) + [
   ],
   'gee:categories': ['cryosphere', 'precipitation', 'soil', 'water-vapor', 'weather-and-climate'],
   keywords: [
-    '3_hourly',
     'climate',
+    'daily',
     'evaporation',
-    'forcing',
     'geophysical',
     'gldas',
-    'humidity',
     'ldas',
     'nasa',
-    'pressure',
     'radiation',
     'soil_moisture',
     'surface',
     'temperature',
-    'wind',
   ],
   providers: [
     ee.producer_provider('NASA GES DISC at NASA Goddard Earth Sciences Data and Information Services Center', 'https://doi.org/10.5067/TXBMLX370XX8'),
@@ -85,7 +78,7 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
   'gee:provider_ids': [
     'C1700900796-GES_DISC',
   ],
-  extent: ee.extent_global('2003-01-01T03:00:00Z', null),
+  extent: ee.extent(-180.0, -60.0, 180.0, 90.0, '2003-02-01T00:00:00Z', null),
   summaries: {
     'gee:schema': [
       {
