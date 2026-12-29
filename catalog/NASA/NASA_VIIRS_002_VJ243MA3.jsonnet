@@ -4,12 +4,11 @@ local subdir = 'NASA';
 local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
-local quality_bands = ['M1', 'M2', 'M3', 'M4', 'M5', 'M7', 'M8', 'M10', 'M11', 'Vis', 'NIR', 'Shortwave'];
+local template = import 'templates/NASA_VIIRS_002_VNP43MA3.libsonnet';
 
 local license = spdx.proprietary;
 
 local basename = std.strReplace(id, '/', '_');
-local base_filename = basename + '.json';
 local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
 
 {
@@ -81,48 +80,9 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     'C2843638860-LPCLOUD',
   ],
   extent: ee.extent_global('2023-02-07T00:00:00Z', null),
-  summaries: {
-    gsd: [
-      1000.0,
-    ],
-    'gee:schema': [
-      {
-        name: 'num_tiles',
-        description: |||
-          The number of source tiles that were mosaicked to create this image.
-        |||,
-        type: ee_const.var_type.int,
-      },
-    ],
+  summaries: template.summaries {
     platform: [
       'NOAA-21',
-    ],
-    instruments: [
-      'VIIRS',
-    ],
-    'eo:bands': [
-      {
-        name: 'BRDF_Albedo_Band_Mandatory_Quality_' + band,
-        description: |||
-          BRDF/Albedo mandatory quality for band %s:
-
-          * 0: full BRDF inversions
-          * 1: magnitude BRDF inversions
-        ||| % band,
-      }
-      for band in quality_bands
-    ] + [
-      {
-        name: 'Albedo_BSA_' + band,
-        description: 'Black-sky albedo at local solar noon for band ' + band,
-      }
-      for band in quality_bands
-    ] + [
-      {
-        name: 'Albedo_WSA_' + band,
-        description: 'White-sky albedo at local solar noon for band ' + band,
-      }
-      for band in quality_bands
     ],
     'gee:visualizations': [
       {
