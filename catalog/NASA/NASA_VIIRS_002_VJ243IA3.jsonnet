@@ -4,12 +4,11 @@ local subdir = 'NASA';
 local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
-local quality_bands = ['I1', 'I2', 'I3'];
+local template = import 'templates/NASA_VIIRS_002_VNP43IA3.libsonnet';
 
 local license = spdx.proprietary;
 
 local basename = std.strReplace(id, '/', '_');
-local base_filename = basename + '.json';
 local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
 
 {
@@ -81,79 +80,9 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     'C2843634490-LPCLOUD',
   ],
   extent: ee.extent_global('2023-02-07T00:00:00Z', null),
-  summaries: {
-    gsd: [
-      500.0,
-    ],
-    'gee:schema': [
-      {
-        name: 'num_tiles',
-        description: |||
-          The number of source tiles that were mosaicked to create this image.
-        |||,
-        type: ee_const.var_type.int,
-      },
-    ],
+  summaries: template.summaries {
     platform: [
       'NOAA-21',
-    ],
-    instruments: [
-      'VIIRS',
-    ],
-    'eo:bands': [
-      {
-        name: 'BRDF_Albedo_Band_Mandatory_Quality_' + band,
-        description: |||
-          BRDF/Albedo mandatory quality for band %s:
-
-          * 0: full BRDF inversions
-          * 1: magnitude BRDF inversions
-        ||| % band,
-      }
-      for band in quality_bands
-    ] + [
-      {
-        name: 'Albedo_BSA_' + band,
-        description: 'Black-sky albedo for band ' + band,
-      }
-      for band in quality_bands
-    ] + [
-      {
-        name: 'Albedo_WSA_' + band,
-        description: 'White-sky albedo for band ' + band,
-      }
-      for band in quality_bands
-    ],
-    'gee:visualizations': [
-      {
-        display_name: 'Black-sky albedo for band I1',
-        lookat: {
-          lat: 38.0,
-          lon: -98.0,
-          zoom: 4,
-        },
-        image_visualization: {
-          band_vis: {
-            min: [
-              0.0,
-            ],
-            max: [
-              0.3,
-            ],
-            palette: [
-              '440154',
-              '414487',
-              '2a788e',
-              '22a884',
-              '7ad151',
-              'fde725',
-            ],
-            bands: [
-              'Albedo_BSA_I1',
-            ],
-          },
-        },
-      },
     ],
   },
   'sci:doi': '10.5067/VIIRS/VJ243IA3.002',
