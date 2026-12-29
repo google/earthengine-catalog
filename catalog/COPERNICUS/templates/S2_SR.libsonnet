@@ -37,7 +37,7 @@ local license = spdx.proprietary;
         as well as observation of inland waterways and coastal areas.
 
         The Sentinel-2 L2 data are downloaded from CDSE. They were
-        computed by running sen2cor. WARNING: 2017-2018 L2 coverage
+        computed by running sen2cor. WARNING: 2015-2018 L2 coverage
         in the EE collection is not yet global.
 
         The assets contain
@@ -82,7 +82,7 @@ local license = spdx.proprietary;
         ee.producer_provider('European Union/ESA/Copernicus', 'https://sentinel.esa.int/web/sentinel/user-guides/sentinel-2-msi/processing-levels/level-2'),
         ee.host_provider(version_config.ee_catalog_url),
       ],
-      extent: ee.extent(-180.0, -56.0, 180.0, 83.0, '2017-03-28T00:00:00Z', null),
+      extent: ee.extent(-180.0, -56.0, 180.0, 83.0, '2015-07-04T00:00:00Z', null),
       summaries: {
         'gee:schema': [
           {
