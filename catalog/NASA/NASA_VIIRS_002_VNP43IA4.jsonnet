@@ -4,13 +4,11 @@ local subdir = 'NASA';
 local ee_const = import 'earthengine_const.libsonnet';
 local ee = import 'earthengine.libsonnet';
 local spdx = import 'spdx.libsonnet';
-local units = import 'units.libsonnet';
-local quality_bands = ['I1', 'I2', 'I3'];
+local template = import 'templates/NASA_VIIRS_002_VNP43IA4.libsonnet';
 
 local license = spdx.proprietary;
 
 local basename = std.strReplace(id, '/', '_');
-local base_filename = basename + '.json';
 local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
 
 {
@@ -82,30 +80,9 @@ local self_ee_catalog_url = ee_const.ee_catalog_url + basename;
     'C2545314592-LPCLOUD',
   ],
   extent: ee.extent_global('2012-01-17T00:00:00Z', null),
-  summaries: {
-    gsd: [
-      500.0,
-    ],
+  summaries: template.summaries {
     platform: [
       'Suomi NPP',
-    ],
-    instruments: [
-      'VIIRS',
-    ],
-    'eo:bands': [
-      {
-        name: 'BRDF_Albedo_Band_Mandatory_Quality_' + band,
-        description: 'BRDF/Albedo mandatory quality for band ' + band,
-      }
-      for band in quality_bands
-    ] + [
-      {
-        name: 'Nadir_Reflectance_' + band,
-        description: |||
-          Nadir BRDF/Albedo Reflectance at local solar noon for band
-        ||| + band,
-      }
-      for band in quality_bands
     ],
     'gee:visualizations': [
       {
